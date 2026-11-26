@@ -59,6 +59,15 @@ public class RpFixes {
             MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.fix.CraftedCoreSync::onDimension);
             MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.fix.CraftedCoreSync::onStartTracking);
         }
+        // TaCZ: осечка и «один заряд» у ружей из списков конфига (пневматика пака S5 Guns).
+        if (mods.isLoaded("tacz")) {
+            MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, false,
+                    com.tacz.guns.api.event.common.GunReloadEvent.class, faygolover.rpfixes.s5.TaczMisfire::onReload);
+            MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.HIGH, false,
+                    com.tacz.guns.api.event.common.GunShootEvent.class, faygolover.rpfixes.s5.TaczMisfire::onShoot);
+            MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.HIGHEST, false,
+                    com.tacz.guns.api.event.common.GunFireEvent.class, faygolover.rpfixes.s5.TaczMisfire::onFire);
+        }
         if (mods.isLoaded("walkers")) MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.fix.WalkersCooldownSync::onDimension);
         // MCreator (SCP:O, Mekanism Explosives), [CS] Augmentations: память «последнего отправленного» сбрасывается при смене
         // измерения раньше, чем мод сам шлёт данные (HIGHEST).

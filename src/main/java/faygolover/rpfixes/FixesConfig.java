@@ -63,6 +63,10 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.BooleanValue EMOTE_CONFIG_RETRY;
     public static final ForgeConfigSpec.BooleanValue EMOTE_NO_CLIENT_REPEAT;
     public static final ForgeConfigSpec.BooleanValue CARRYON_HAND;
+    public static final ForgeConfigSpec.BooleanValue TACZ_MISFIRE;
+    public static final ForgeConfigSpec.DoubleValue TACZ_MISFIRE_CHANCE;
+    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> TACZ_MISFIRE_GUNS;
+    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> TACZ_SINGLE_LOAD_GUNS;
 
     static {
         B.comment("Исправления чужих модов. Срабатывают, только если такой мод установлен.").push("fixes");
@@ -225,6 +229,18 @@ public final class FixesConfig {
         CARRYON_HAND = B.comment("Carry On, клиент: ношу от 1-го лица рисовать раньше «Пустой руки» RP Core (было: при неудачном порядке загрузки",
                         "модов ноша пропадала из рук и была видна только на взмахе).")
                 .define("carryon_hand", true);
+        TACZ_MISFIRE = B.comment("TaCZ: осечка у ружей из tacz_misfire_guns (пневматика S5 Guns). Исход выстрела бросается при заряжании;",
+                        "при осечке пули нет, звучит jam, шарик остаётся, ружьё надо взвести ещё раз.")
+                .define("tacz_misfire", true);
+        TACZ_MISFIRE_CHANCE = B.comment("TaCZ: шанс осечки на один заряд (0..1).")
+                .defineInRange("tacz_misfire_chance", 0.08, 0.0, 1.0);
+        TACZ_MISFIRE_GUNS = B.comment("TaCZ: id ружей с осечкой (GunId, например s5guns:air_rifle). Ружью нужен затвор manual_action и звук jam в дисплее.")
+                .defineListAllowEmpty(java.util.List.of("tacz_misfire_guns"), () -> java.util.List.of("s5guns:air_rifle"),
+                        o -> o instanceof String);
+        TACZ_SINGLE_LOAD_GUNS = B.comment("TaCZ: однозарядные ружья с затвором manual_action: пока ствол заряжен, перезарядка не начинается",
+                        "(иначе TaCZ кладёт второй заряд в магазин). Пустой список — выключено.")
+                .defineListAllowEmpty(java.util.List.of("tacz_single_load_guns"), () -> java.util.List.of("s5guns:air_rifle"),
+                        o -> o instanceof String);
         B.pop();
         SPEC = B.build();
     }

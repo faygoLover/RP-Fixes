@@ -1,6 +1,6 @@
 # RP Fixes — карта
 
-Версия на момент написания: 1.5.9 (16.11.2026). Факты по 107 классам и всем миксинам с их целями — `docs/INDEX.md`.
+Версия на момент написания: 1.5.10 (26.11.2026). Факты по 107 классам и всем миксинам с их целями — `docs/INDEX.md`.
 
 ## 1. Что делает и чего не делает
 
@@ -34,7 +34,8 @@
 - **анимации и эмоции:** `EmoteFixes`, `EmoteStale`, `EmoteConfigRetry`, `LazyBends`, `CuffedEmotes`, `HmiAutoExclude`;
 - **вход на сервер и миры:** `AGoodPlaceTags`, `WorldEditLazyStates`, `CnpcScheduler`;
 - **правила сервера S5** (пакет `s5`): `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`,
-  `PerkLocks`, `LsoThermometerHud`, `TerralithIntro`;
+  `PerkLocks`, `LsoThermometerHud`, `TerralithIntro`, `TaczMisfire` (осечка и «один заряд» у ружей TaCZ из списков
+  конфига — пневматика пака `S5 Guns`);
 - **вид и интерфейс:** `FiguraInventoryScissor`, `CarryOnHand`, `AnomalyPostEffect`,
   фонарь Survivor's Arsenal (`mixin/saflashlight`, с FL Render — `compat/FlRenderCompat`), `SaWeaponPoses`.
 
@@ -44,7 +45,7 @@
 |---|---|---|
 | `rpfixes` | вход, конфиг, свой канал | `RpFixes`, `FixesConfig`, `FixesNet` |
 | `fix` | логика заплаток чужих модов (27 классов), по одному классу на заплатку | класс с именем чужого мода или явления |
-| `s5` | правила и вкус сервера S5 — не исправления ошибок, а решения сервера | `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`, `LsoThermometerHud`, `TerralithIntro`, `PerkLocks` |
+| `s5` | правила и вкус сервера S5 — не исправления ошибок, а решения сервера | `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`, `LsoThermometerHud`, `TerralithIntro`, `PerkLocks`, `TaczMisfire` |
 | `compat` | мягкая связь с FL Render | `FlRenderCompat` |
 | `mixin` | плагин: применять ли миксин | `RpFixesMixinPlugin` |
 | `mixin.<мод>` | миксины, сгруппированные по чужому моду: `agoodplace`, `anomaly`, `bendy`, `breaching`, `butchery`, `carryon`, `clanginghowl`, `craftedcore`, `csaug`, `cuffed`, `cufflocks`, `customnpcs`, `debuglimits`, `effortless`, `emotecraft`, `farmandcharm`, `figura`, `glowsticks`, `ihs`, `mcreator`, `remorphed`, `saflashlight`, `salocks`, `saweapons`, `sbw`, `scpo`, `securitycraft`, `simpleradio`, `terralith`, `tips`, `vanilla`, `walkers`, `worldedit`, `zerocontact` | имя пакета = чужой мод |
@@ -61,7 +62,8 @@
 
 ## 5. Данные
 
-Мод ничего не хранит ни у игрока, ни в мире. Состояние заплаток («что уже отправлено игроку») — в памяти,
+Мод почти ничего не хранит ни у игрока, ни в мире. Исключение — флаг `RpfMisfire` в NBT ружья TaCZ (`s5/TaczMisfire`):
+«следующий выстрел — осечка», бросается при заряжании. Состояние заплаток («что уже отправлено игроку») — в памяти,
 сбрасывается на выходе игрока.
 
 ## 6. Связи
@@ -72,7 +74,9 @@
 
 ## 7. Конфиги
 
-`config/rpfixes-common.toml` — `FixesConfig` (тип COMMON): выключатель на каждую заплатку и её числа. На живом
+`config/rpfixes-common.toml` — `FixesConfig` (тип COMMON): выключатель на каждую заплатку и её числа.
+Осечка TaCZ (1.5.10): `tacz_misfire`, `tacz_misfire_chance`, `tacz_misfire_guns`, `tacz_single_load_guns`. Списки читает
+и клиент (свой файл), поэтому значения по умолчанию совпадают с сервером S5. На живом
 сервере действует файл сервера плюс слой S5 Packs; ключи не переименовывать.
 
 ## 8. Сеть
@@ -88,6 +92,9 @@
 - **Заплатки привязаны к версиям чужих модов** (в описании класса обычно указано, к какой). Обновление мода в
   сборке — повод перечитать его заплатку.
 - **Меню-терминал S5 чинится не здесь** (`Menu Concepts/fm/gen.py`).
+- **Осечка TaCZ привязана к TaCZ 1.1.8:** события `GunReloadEvent`/`GunShootEvent`/`GunFireEvent`, флаг «шарик в
+  стволе» и пакет `ServerMessageSound`. Ружью из списка нужен затвор `manual_action` (повторный взвод — штатный bolt) и
+  ключ `jam` в `sounds` дисплея.
 - Классы MCreator-модов правятся двумя путями: здесь (логика отправки) и в `flperf` (`MCreatorTransformer`) — не дублировать.
 
 ## 10. Тесты

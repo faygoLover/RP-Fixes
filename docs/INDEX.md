@@ -1,16 +1,16 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.5.9-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.5.10-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 108 файлов, 4413 строк Java.
+Всего: 109 файлов, 4547 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 398 |
+| `faygolover.rpfixes` | 3 | 423 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
 | `faygolover.rpfixes.fix` | 27 | 1540 |
 | `faygolover.rpfixes.mixin` | 1 | 64 |
@@ -48,14 +48,14 @@
 | `faygolover.rpfixes.mixin.walkers` | 1 | 18 |
 | `faygolover.rpfixes.mixin.worldedit` | 2 | 48 |
 | `faygolover.rpfixes.mixin.zerocontact` | 2 | 33 |
-| `faygolover.rpfixes.s5` | 8 | 407 |
+| `faygolover.rpfixes.s5` | 9 | 516 |
 
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 232 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 248 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 63 — Свой сетевой канал RP Fixes (с 1.5.4).
-- `RpFixes`, 103 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
+- `RpFixes`, 112 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
 ### `faygolover.rpfixes.compat`
 - `FlRenderCompat`, 31 — FL Render (необязательный): светит ли сейчас настоящий свет фонаря.
@@ -235,10 +235,11 @@
 - `PaintingsGmOnly`, 99 — Immersive Paintings: картины и граффити — инструмент ГМа.
 - `PerkLocks`, 63 — Особенности RP Perks в чужих модах (решения Алекса 06.11, RP Perks 2.8.1): «Взлом» — только он вскрывает замки отмычкой: Survivor's Arsenal (ящики, двери, навесные замки) и Cuffed (замки, двери камер и сейфы, наручники).
 - `PlayerDebugLimits`, 50 — Игрокам без op 2 на сервере — без отладочных подсказок, которые дают лишнее знание: хитбоксы (F3+B, видны и невидимые сущности), расширенные подсказки предметов (F3+H), границы чанков (F3+G), субтитры (сторона источника звука за с…
+- `TaczMisfire`, 109 — TaCZ: осечка и «один заряд» для ружей из списков конфига (пневматика пака S5 Guns).
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 108.
+Классов без описания: 1 из 109.
 
 ## 3. Подписки на события
 
@@ -250,6 +251,9 @@
 | `ClientPlayerNetworkEvent.LoggingOut` | `EmoteConfigRetry.onLogout` |
 | `EntityJoinLevelEvent` | `PaintingsGmOnly.onJoin`, `ScpoTicks.onJoin` |
 | `EntityLeaveLevelEvent` | `ScpoTicks.onLeave` |
+| `GunFireEvent` | `TaczMisfire.onFire` |
+| `GunReloadEvent` | `TaczMisfire.onReload` |
+| `GunShootEvent` | `TaczMisfire.onShoot` |
 | `PlayerEvent` | `CraftedCoreSync.forget` |
 | `PlayerEvent.Clone` | `SaBowSync.onClone` |
 | `PlayerEvent.PlayerChangedDimensionEvent` | `CraftedCoreSync.onDimension`, `CsAugSync.onDimension`, `McreatorSync.onDimension`, `WalkersCooldownSync.onDimension` |
@@ -287,7 +291,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 54
+- common: `FixesConfig`, вызовов define 58
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -295,7 +299,7 @@
 
 ## 9. Связи с другими модами
 
-Проверки `isLoaded`: `a_good_place` (AGoodPlaceTags); `carryon` (RpFixes); `craftedcore` (RpFixes); `csaugmentations` (RpFixes); `cuffed` (RpFixes); `customnpcs` (CnpcScheduler); `effortlessbuilding` (EffortlessKeys); `emotecraft` (RpFixes); `entity_model_features` (EmoteFixes); `flrender` (FlRenderCompat); `holdmyitems` (HmiAutoExclude); `legendarysurvivaloverhaul` (LsoThermometerHud, RpFixes); `mekanismexplosives` (RpFixes); `playeranimator` (EmoteFixes); `rpcore` (LsoThermometerHud, RpFixes); `rpperks` (PerkLocks); `sa_combat` (RpFixes); `scpo` (RpFixes); `taa` (LeakFixes); `terralith` (TerralithIntro); `walkers` (RpFixes); `worldedit` (EffortlessKeys).
+Проверки `isLoaded`: `a_good_place` (AGoodPlaceTags); `carryon` (RpFixes); `craftedcore` (RpFixes); `csaugmentations` (RpFixes); `cuffed` (RpFixes); `customnpcs` (CnpcScheduler); `effortlessbuilding` (EffortlessKeys); `emotecraft` (RpFixes); `entity_model_features` (EmoteFixes); `flrender` (FlRenderCompat); `holdmyitems` (HmiAutoExclude); `legendarysurvivaloverhaul` (LsoThermometerHud, RpFixes); `mekanismexplosives` (RpFixes); `playeranimator` (EmoteFixes); `rpcore` (LsoThermometerHud, RpFixes); `rpperks` (PerkLocks); `sa_combat` (RpFixes); `scpo` (RpFixes); `taa` (LeakFixes); `tacz` (RpFixes); `terralith` (TerralithIntro); `walkers` (RpFixes); `worldedit` (EffortlessKeys).
 
 Отражение (`Class.forName`):
 - `AGoodPlaceTags` → `nl.enjarai.a_good_place.pack.AnimationsManager`

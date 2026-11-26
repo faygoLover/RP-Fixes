@@ -102,6 +102,8 @@ dependencies {
     compileOnly files('libs/securitycraft-1.10.1.jar', 'libs/butchery-5.1-forge-1.20.1.jar')
     // Carry On — NPE при потерянном пассажире (03.11).
     compileOnly files('libs/carryon-forge-1.20.1-2.1.2.7.jar')
+    // TaCZ 1.1.8 — осечка пневматики (26.11).
+    compileOnly files('libs/tacz-1.20.1-1.1.8-hotfix.jar')
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
