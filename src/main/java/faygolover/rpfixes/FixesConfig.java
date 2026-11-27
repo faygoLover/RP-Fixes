@@ -67,6 +67,7 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.DoubleValue TACZ_MISFIRE_CHANCE;
     public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> TACZ_MISFIRE_GUNS;
     public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> TACZ_SINGLE_LOAD_GUNS;
+    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> TACZ_NO_CASING_GUNS;
 
     static {
         B.comment("Исправления чужих модов. Срабатывают, только если такой мод установлен.").push("fixes");
@@ -240,6 +241,10 @@ public final class FixesConfig {
         TACZ_SINGLE_LOAD_GUNS = B.comment("TaCZ: однозарядные ружья с затвором manual_action: пока ствол заряжен, перезарядка не начинается",
                         "(иначе TaCZ кладёт второй заряд в магазин). Пустой список — выключено.")
                 .defineListAllowEmpty(java.util.List.of("tacz_single_load_guns"), () -> java.util.List.of("s5guns:air_rifle"),
+                        o -> o instanceof String);
+        TACZ_NO_CASING_GUNS = B.comment("TaCZ Tactical Breaching: ружья без гильз (GunId). Без настроенной гильзы мод бросал золотой самородок.",
+                        "Пустой список — гильзы у всех, как в моде.")
+                .defineListAllowEmpty(java.util.List.of("tacz_no_casing_guns"), () -> java.util.List.of("s5guns:air_rifle"),
                         o -> o instanceof String);
         B.pop();
         SPEC = B.build();

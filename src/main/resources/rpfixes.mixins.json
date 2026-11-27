@@ -48,7 +48,10 @@
     "carryon.LostPassengerMixin",
     "salocks.SaLockpickMixin",
     "cufflocks.CuffedLockpickMixin",
-    "simpleradio.RadioTuneMixin"
+    "simpleradio.RadioTuneMixin",
+    "glowsticks.GlowStickNoCollisionMixin",
+    "glowsticks.CreativeGlowStickNoCollisionMixin",
+    "breaching.NoCasingMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -73,8 +76,6 @@
     "saflashlight.FlashlightShaderMixin",
     "glowsticks.GlowStickLightMixin",
     "glowsticks.GlowStickTrailLightMixin",
-    "glowsticks.GlowStickNoCollisionMixin",
-    "glowsticks.CreativeGlowStickNoCollisionMixin",
     "agoodplace.AGoodPlaceLoginMixin",
     "saweapons.PlayerRendererArmPoseMixin",
     "customnpcs.PlayerSoundMixin",

@@ -1,23 +1,23 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.5.10-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.5.11-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 109 файлов, 4547 строк Java.
+Всего: 110 файлов, 4594 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 423 |
+| `faygolover.rpfixes` | 3 | 428 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
 | `faygolover.rpfixes.fix` | 27 | 1540 |
 | `faygolover.rpfixes.mixin` | 1 | 64 |
 | `faygolover.rpfixes.mixin.agoodplace` | 1 | 25 |
 | `faygolover.rpfixes.mixin.anomaly` | 1 | 20 |
 | `faygolover.rpfixes.mixin.bendy` | 2 | 67 |
-| `faygolover.rpfixes.mixin.breaching` | 1 | 62 |
+| `faygolover.rpfixes.mixin.breaching` | 2 | 104 |
 | `faygolover.rpfixes.mixin.butchery` | 1 | 23 |
 | `faygolover.rpfixes.mixin.carryon` | 1 | 32 |
 | `faygolover.rpfixes.mixin.clanginghowl` | 2 | 59 |
@@ -53,7 +53,7 @@
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 248 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 253 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 63 — Свой сетевой канал RP Fixes (с 1.5.4).
 - `RpFixes`, 112 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
@@ -104,6 +104,7 @@
 
 ### `faygolover.rpfixes.mixin.breaching`
 - `NightstickLightsMixin`, 62 — TaCZ Tactical Breaching 1.0.5: фонарик на дубинке (Nightstick) светит настоящими блоками minecraft:light.
+- `NoCasingMixin`, 42 — TaCZ Tactical Breaching 1.0.5: гильза вылетает из любого ружья TaCZ.
 
 ### `faygolover.rpfixes.mixin.butchery`
 - `MeatGrinderSyncMixin`, 23 — Butchery, мясорубка (MCreator): процедура каждого тика после каждой записи в блок зовёт sendBlockUpdated — пустая мясорубка дважды за тик шлёт весь блок всем, кто видит чанк.
@@ -239,7 +240,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 109.
+Классов без описания: 1 из 110.
 
 ## 3. Подписки на события
 
@@ -291,7 +292,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 58
+- common: `FixesConfig`, вызовов define 59
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -313,7 +314,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (68):
+Миксины (69):
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
 - `terralith.WorldDimensionsMixin` (mixins) → WorldDimensions.class
@@ -357,6 +358,9 @@
 - `salocks.SaLockpickMixin` (mixins) → targets = "com.ogaba.sa_decor.common.loot.DecorLockpickManager", remap = false
 - `cufflocks.CuffedLockpickMixin` (mixins) → CuffedAPI.Networking.class, remap = false
 - `simpleradio.RadioTuneMixin` (mixins) → targets = "com.codinglitch.simpleradio.core.networking.SimpleRadioNetworking", remap = false
+- `glowsticks.GlowStickNoCollisionMixin` (mixins) → targets = "de.markusbordihn.glowsticks.block.GlowStickBlock"
+- `glowsticks.CreativeGlowStickNoCollisionMixin` (mixins) → targets = "de.markusbordihn.glowsticks.block.CreativeGlowStickBlock"
+- `breaching.NoCasingMixin` (mixins) → targets = "com.victoriomods.taczballisticbreaching.ShellCasingSpawner", remap = false
 - `bendy.BendHelperMixin` (client) → BendHelper.class, remap = false
 - `bendy.AnimationApplierBendMixin` (client) → AnimationApplier.class, remap = false
 - `cuffed.PlayerModelCuffedMixin` (client) → PlayerModel.class
@@ -376,8 +380,6 @@
 - `saflashlight.FlashlightShaderMixin` (client) → FlashlightShader.class, remap = false
 - `glowsticks.GlowStickLightMixin` (client) → targets = "de.markusbordihn.glowsticks.block.glowstick.BlockStateManager", remap = false
 - `glowsticks.GlowStickTrailLightMixin` (client) → targets = "de.markusbordihn.glowsticks.block.GlowStickBlockProperties", remap = false
-- `glowsticks.GlowStickNoCollisionMixin` (client) → targets = "de.markusbordihn.glowsticks.block.GlowStickBlock"
-- `glowsticks.CreativeGlowStickNoCollisionMixin` (client) → targets = "de.markusbordihn.glowsticks.block.CreativeGlowStickBlock"
 - `agoodplace.AGoodPlaceLoginMixin` (client) → targets = "nl.enjarai.a_good_place.forge.AGoodPlaceImpl", remap = false
 - `saweapons.PlayerRendererArmPoseMixin` (client) → PlayerRenderer.class
 - `customnpcs.PlayerSoundMixin` (client) → targets = "noppes.npcs.client.ClientEventHandler", remap = false
