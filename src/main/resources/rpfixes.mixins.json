@@ -79,6 +79,7 @@
     "agoodplace.AGoodPlaceLoginMixin",
     "saweapons.PlayerRendererArmPoseMixin",
     "customnpcs.PlayerSoundMixin",
-    "emotecraft.ClientRepeatMixin"
+    "emotecraft.ClientRepeatMixin",
+    "vanilla.NauseaStretchMixin"
   ]
 }

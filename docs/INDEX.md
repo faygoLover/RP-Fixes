@@ -1,16 +1,16 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.5.11-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.5.12-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 110 файлов, 4594 строк Java.
+Всего: 111 файлов, 4620 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 428 |
+| `faygolover.rpfixes` | 3 | 431 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
 | `faygolover.rpfixes.fix` | 27 | 1540 |
 | `faygolover.rpfixes.mixin` | 1 | 64 |
@@ -44,7 +44,7 @@
 | `faygolover.rpfixes.mixin.simpleradio` | 1 | 21 |
 | `faygolover.rpfixes.mixin.terralith` | 1 | 56 |
 | `faygolover.rpfixes.mixin.tips` | 1 | 35 |
-| `faygolover.rpfixes.mixin.vanilla` | 1 | 29 |
+| `faygolover.rpfixes.mixin.vanilla` | 2 | 52 |
 | `faygolover.rpfixes.mixin.walkers` | 1 | 18 |
 | `faygolover.rpfixes.mixin.worldedit` | 2 | 48 |
 | `faygolover.rpfixes.mixin.zerocontact` | 2 | 33 |
@@ -53,7 +53,7 @@
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 253 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 256 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 63 — Свой сетевой канал RP Fixes (с 1.5.4).
 - `RpFixes`, 112 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
@@ -216,6 +216,7 @@
 - `TipRenderHandlerMixin`, 35 — Tips 12.1.9, клиент: свои цветные подсказки мод рисует поверх загрузки мира, подключения, отключения, сохранения, паузы и экрана смерти.
 
 ### `faygolover.rpfixes.mixin.vanilla`
+- `NauseaStretchMixin`, 23 — Ванилла, тошнота (Nausea): растяжение экрана слишком сильное (просьба Алекса 03.12).
 - `TeamRejoinMixin`, 29 — Ванилла: «добавить в команду» того, кто уже в ней, выводит его из команды и добавляет снова — два пакета всем игрокам.
 
 ### `faygolover.rpfixes.mixin.walkers`
@@ -240,7 +241,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 110.
+Классов без описания: 1 из 111.
 
 ## 3. Подписки на события
 
@@ -292,7 +293,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 59
+- common: `FixesConfig`, вызовов define 60
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -314,7 +315,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (69):
+Миксины (70):
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
 - `terralith.WorldDimensionsMixin` (mixins) → WorldDimensions.class
@@ -384,6 +385,7 @@
 - `saweapons.PlayerRendererArmPoseMixin` (client) → PlayerRenderer.class
 - `customnpcs.PlayerSoundMixin` (client) → targets = "noppes.npcs.client.ClientEventHandler", remap = false
 - `emotecraft.ClientRepeatMixin` (client) → targets = "io.github.kosmx.emotes.main.network.ClientEmotePlay", remap = false
+- `vanilla.NauseaStretchMixin` (client) → GameRenderer.class
 
 ## 10. Зарегистрированные id
 

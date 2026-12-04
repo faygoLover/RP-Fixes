@@ -46,6 +46,7 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.BooleanValue CSAUG_ON_CHANGE;
     public static final ForgeConfigSpec.BooleanValue ZEROCONTACT_STAMINA_ON_CHANGE;
     public static final ForgeConfigSpec.BooleanValue TEAM_REJOIN_NOOP;
+    public static final ForgeConfigSpec.DoubleValue NAUSEA_STRETCH;
     public static final ForgeConfigSpec.DoubleValue EMOTE_STOP_DISTANCE;
     public static final ForgeConfigSpec.BooleanValue EMOTE_RESYNC;
     public static final ForgeConfigSpec.IntValue EMOTE_RESYNC_INTERVAL;
@@ -182,6 +183,8 @@ public final class FixesConfig {
         TEAM_REJOIN_NOOP = B.comment("Ванилла: «добавить в команду» того, кто уже в ней, ничего не делает (было: вывод и повторный вход — два",
                         "пакета всем игрокам; SCP: Overtime делает так каждый тик для шлемов SCP-178 и ПНВ, Mal-O, существ SCP-178).")
                 .define("team_rejoin_noop", true);
+        NAUSEA_STRETCH = B.comment("Ванилла, клиент: сила растяжения экрана при тошноте (Nausea), доля от ванильной. 1 — как в ванилле, 0 — без растяжения.")
+                .defineInRange("nausea_stretch", 0.3, 0.0, 1.0);
         EMOTE_STOP_DISTANCE = B.comment("Emotecraft, сервер: игрок отошёл дальше стольких блоков от места, где начал эмоцию, — сервер заканчивает её",
                         "и рассылает «стоп» всем (иначе при потерянном «стопе» другие видят его застывшим в эмоции, хотя он ходит). 0 — выкл.")
                 .defineInRange("emote_stop_distance", 2.0, 0.0, 64.0);
