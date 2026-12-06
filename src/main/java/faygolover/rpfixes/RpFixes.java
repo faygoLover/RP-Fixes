@@ -53,7 +53,7 @@ public class RpFixes {
             MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.fix.CraftedCoreSync::onDimension);
             MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.fix.CraftedCoreSync::onStartTracking);
         }
-        // TaCZ: осечка и «один заряд» у ружей из списков конфига (пневматика пака S5 Guns).
+        // TaCZ: осечка и «один заряд» у ружей из списков конфига (пневматика пака S5 Guns), Погибель.
         if (mods.isLoaded("tacz")) {
             MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, false,
                     com.tacz.guns.api.event.common.GunReloadEvent.class, faygolover.rpfixes.s5.TaczMisfire::onReload);
@@ -61,6 +61,14 @@ public class RpFixes {
                     com.tacz.guns.api.event.common.GunShootEvent.class, faygolover.rpfixes.s5.TaczMisfire::onShoot);
             MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.HIGHEST, false,
                     com.tacz.guns.api.event.common.GunFireEvent.class, faygolover.rpfixes.s5.TaczMisfire::onFire);
+            // Погибель (S5 Guns): сильная отдача первых выстрелов и ор при стрельбе — только клиент.
+            if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
+                MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOW, false,
+                        com.tacz.guns.api.event.common.GunFireEvent.class, faygolover.rpfixes.s5.TaczBane::onFire);
+                MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.TaczBane::onCamera);
+                MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.TaczBane::onClientTick);
+                MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.TaczBane::onLogout);
+            }
         }
         if (mods.isLoaded("walkers")) MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.fix.WalkersCooldownSync::onDimension);
         // MCreator (SCP:O, Mekanism Explosives), [CS] Augmentations: память «последнего отправленного» сбрасывается при смене

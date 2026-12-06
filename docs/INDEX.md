@@ -1,16 +1,16 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.6.1-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.0-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 106 файлов, 4479 строк Java.
+Всего: 108 файлов, 4855 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 418 |
+| `faygolover.rpfixes` | 3 | 445 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
 | `faygolover.rpfixes.fix` | 24 | 1400 |
 | `faygolover.rpfixes.mixin` | 1 | 64 |
@@ -48,14 +48,14 @@
 | `faygolover.rpfixes.mixin.walkers` | 1 | 18 |
 | `faygolover.rpfixes.mixin.worldedit` | 2 | 48 |
 | `faygolover.rpfixes.mixin.zerocontact` | 1 | 22 |
-| `faygolover.rpfixes.s5` | 9 | 516 |
+| `faygolover.rpfixes.s5` | 11 | 865 |
 
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 249 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 268 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 63 — Свой сетевой канал RP Fixes (с 1.5.4).
-- `RpFixes`, 106 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
+- `RpFixes`, 114 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
 ### `faygolover.rpfixes.compat`
 - `FlRenderCompat`, 31 — FL Render (необязательный): светит ли сейчас настоящий свет фонаря.
@@ -226,17 +226,19 @@
 - `StaminaSyncMixin`, 22 — ZeroContact: PlayerStamina.staminaTick шлёт игроку выносливость каждый тик — и когда его выносливость выключена (staminaState = false, у нас своя RP Stamina).
 
 ### `faygolover.rpfixes.s5`
+- `BaneYell`, 219 — Ор Погибели (клиент).
 - `EffortlessKeys`, 41 — Клиентская половина EffortlessQuiet: в сборке игрока снять клавиши Effortless Building.
 - `EffortlessQuiet`, 23 — Effortless Building у игроков (20.10.2026): в survival он и так выключен (allowInSurvival=false), но писал в чат на Alt, Ctrl+Z и т.
 - `LsoThermometerHud`, 94 — Legendary Survival Overhaul, клиент: термометр (значок температуры над хотбаром или градусник с цифрами, если термометр надет в Curios) — элемент общего HUD RP Core.
 - `PaintingsGmOnly`, 99 — Immersive Paintings: картины и граффити — инструмент ГМа.
 - `PerkLocks`, 63 — Особенности RP Perks в чужих модах (решения Алекса 06.11, RP Perks 2.8.1): «Взлом» — только он вскрывает замки отмычкой: Survivor's Arsenal (ящики, двери, навесные замки) и Cuffed (замки, двери камер и сейфы, наручники).
 - `PlayerDebugLimits`, 50 — Игрокам без op 2 на сервере — без отладочных подсказок, которые дают лишнее знание: хитбоксы (F3+B, видны и невидимые сущности), расширенные подсказки предметов (F3+H), границы чанков (F3+G), субтитры (сторона источника звука за с…
+- `TaczBane`, 130 — TaCZ, клиент: Погибель (S5 Guns, s5guns:bane) и другие ружья из tacz_bane_guns.
 - `TaczMisfire`, 109 — TaCZ: осечка и «один заряд» для ружей из списков конфига (пневматика пака S5 Guns).
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 106.
+Классов без описания: 1 из 108.
 
 ## 3. Подписки на события
 
@@ -245,10 +247,10 @@
 | `AttackEntityEvent` | `PaintingsGmOnly.onAttack` |
 | `BlockEvent.BreakEvent` | `PaintingsGmOnly.onBreak` |
 | `ClientPlayerNetworkEvent.LoggingIn` | `EmoteConfigRetry.onLogin` |
-| `ClientPlayerNetworkEvent.LoggingOut` | `EmoteConfigRetry.onLogout` |
+| `ClientPlayerNetworkEvent.LoggingOut` | `EmoteConfigRetry.onLogout`, `TaczBane.onLogout` |
 | `EntityJoinLevelEvent` | `PaintingsGmOnly.onJoin`, `ScpoTicks.onJoin` |
 | `EntityLeaveLevelEvent` | `ScpoTicks.onLeave` |
-| `GunFireEvent` | `TaczMisfire.onFire` |
+| `GunFireEvent` | `TaczBane.onFire`, `TaczMisfire.onFire` |
 | `GunReloadEvent` | `TaczMisfire.onReload` |
 | `GunShootEvent` | `TaczMisfire.onShoot` |
 | `PlayerEvent` | `CraftedCoreSync.forget` |
@@ -266,8 +268,9 @@
 | `RenderHandEvent` | `CarryOnHand.onRenderHand` |
 | `ServerStartedEvent` | `TerralithIntro.onServerStarted` |
 | `TagsUpdatedEvent` | `AGoodPlaceTags.onTags` |
-| `TickEvent.ClientTickEvent` | `EffortlessKeys.onClientTick`, `EmoteConfigRetry.onClientTick`, `HmiAutoExclude.onClientTick` |
+| `TickEvent.ClientTickEvent` | `EffortlessKeys.onClientTick`, `EmoteConfigRetry.onClientTick`, `HmiAutoExclude.onClientTick`, `TaczBane.onClientTick` |
 | `TickEvent.ServerTickEvent` | `EmoteStale.onServerTick` |
+| `ViewportEvent.ComputeCameraAngles` | `TaczBane.onCamera` |
 
 ## 4. Сеть
 
@@ -287,7 +290,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 58
+- common: `FixesConfig`, вызовов define 63
 
 ## 8. Что берёт из RP Core и что ему даёт
 
