@@ -103,7 +103,7 @@ dependencies {
     // Carry On — NPE при потерянном пассажире (03.11).
     compileOnly files('libs/carryon-forge-1.20.1-2.1.2.7.jar')
     // TaCZ 1.1.8 — осечка пневматики (26.11).
-    compileOnly files('libs/tacz-1.20.1-1.1.8-hotfix.jar')
+    compileOnly files('libs/tacz-forge-1.20.1-1.2.0-hotfix.jar')
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 

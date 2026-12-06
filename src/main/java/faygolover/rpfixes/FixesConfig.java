@@ -9,7 +9,6 @@ public final class FixesConfig {
     private static final ForgeConfigSpec.Builder B = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
 
-    public static final ForgeConfigSpec.BooleanValue FIX_TAA_LEAK;
     public static final ForgeConfigSpec.ConfigValue<String> EMF_EMOTE_MODE;
     public static final ForgeConfigSpec.BooleanValue WORLDEDIT_LAZY_STATES;
     public static final ForgeConfigSpec.BooleanValue SAFE_BENDS;
@@ -26,8 +25,6 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.BooleanValue TERRALITH_KEEP_WORLD_TYPE;
     public static final ForgeConfigSpec.BooleanValue TERRALITH_NO_INTRO;
     public static final ForgeConfigSpec.BooleanValue EFFORTLESS_QUIET;
-    public static final ForgeConfigSpec.BooleanValue CNPC_KEEP_PLAYER_SKIN;
-    public static final ForgeConfigSpec.BooleanValue CNPC_SCHEDULER_SHUTDOWN;
     public static final ForgeConfigSpec.BooleanValue FIGURA_INVENTORY_SCISSOR;
     public static final ForgeConfigSpec.BooleanValue ANOMALY_OWN_POST_EFFECT;
     public static final ForgeConfigSpec.BooleanValue PLAYER_DEBUG_LIMITS;
@@ -72,9 +69,6 @@ public final class FixesConfig {
 
     static {
         B.comment("Исправления чужих модов. Срабатывают, только если такой мод установлен.").push("fixes");
-        FIX_TAA_LEAK = B.comment("Tacz Attribute Add (taa): не держать в памяти вышедших игроков и убранных стрелков",
-                        "(ShooterContext хранит последнего стрелка каждого потока сервера).")
-                .define("taa_shooter_leak", true);
         EMF_EMOTE_MODE = B.comment("Эмоции Emotecraft и анимации RP Sports с Fresh Animations (Entity Model Features), клиент:",
                         "vanilla — пока играет эмоция, игрок рисуется обычной моделью; pause — модель Fresh Animations, но её",
                         "анимации стоят; off — не трогать.")
@@ -119,11 +113,6 @@ public final class FixesConfig {
         EFFORTLESS_QUIET = B.comment("Effortless Building: вне творческого режима его сообщения не показываются; в сборке игрока",
                         "(без WorldEdit) все его клавиши при запуске снимаются.")
                 .define("effortless_quiet", true);
-        CNPC_KEEP_PLAYER_SKIN = B.comment("Custom NPCs, клиент: не затирать настоящий скин игрока (Ely.by) стандартным. Скин, заданный ГМом через CNPC, работает.")
-                .define("cnpc_keep_player_skin", true);
-        CNPC_SCHEDULER_SHUTDOWN = B.comment("Custom NPCs, сервер: закрывать его пул задач после остановки сервера (иначе процесс висел на выключении).",
-                        "Потоки пула фоновые всегда.")
-                .define("cnpc_scheduler_shutdown", true);
         FIGURA_INVENTORY_SCISSOR = B.comment("Figura, клиент: игрок в окне инвентаря обрезается по ванильному окошку (рамка Figura 0.1.5 стоит",
                         "как в творческом инвентаре и срезала голову по уровню глаз в обычном).")
                 .define("figura_inventory_scissor", true);

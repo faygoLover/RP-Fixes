@@ -1,7 +1,6 @@
 package faygolover.rpfixes;
 
 import com.mojang.logging.LogUtils;
-import faygolover.rpfixes.fix.LeakFixes;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -21,8 +20,6 @@ public class RpFixes {
     public RpFixes() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, FixesConfig.SPEC);
         FixesNet.init();
-        MinecraftForge.EVENT_BUS.addListener(LeakFixes::onLogout);
-        MinecraftForge.EVENT_BUS.addListener(LeakFixes::onServerTick);
         // Immersive Paintings: картины — только ГМу.
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.PaintingsGmOnly::onJoin);
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.PaintingsGmOnly::onInteract);
@@ -31,9 +28,6 @@ public class RpFixes {
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.PaintingsGmOnly::onUseOnBlock);
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.PaintingsGmOnly::onBreak);
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.PerkLocks::onUseBlock);
-        // Custom NPCs: его пул задач не держит процесс после остановки сервера.
-        faygolover.rpfixes.fix.CnpcScheduler.init();
-        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.fix.CnpcScheduler::onServerStopped);
         // Terralith: без рекламы в чате при первом запуске мира.
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.TerralithIntro::onServerStarted);
         // SCP: Overtime / CraftedCore / Walkers: меньше пакетов и команд каждый тик (классы грузятся только при своём моде).

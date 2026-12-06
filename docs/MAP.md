@@ -26,13 +26,13 @@
 5. все миксины перечислены в `resources/rpfixes.mixins.json`.
 
 **Запуск.** `RpFixes` — вход: регистрирует конфиг, подписки заплаток без миксинов (события Forge), свой канал
-`FixesNet`. Заплатки от утечек — `fix/LeakFixes`.
+`FixesNet`.
 
 **Группы заплаток** (подробно — по описанию класса в `docs/INDEX.md`):
 - **трафик «только при изменении»:** `McreatorSync`, `ScpoTicks` (SCP: Overtime), `CraftedCoreSync`, `CsAugSync`,
   `SbwSync`, `ZeroContactSync`, `FarmCharmSync`, `WalkersCooldownSync`, `BlockSyncOnChange`;
 - **анимации и эмоции:** `EmoteFixes`, `EmoteStale`, `EmoteConfigRetry`, `LazyBends`, `CuffedEmotes`, `HmiAutoExclude`;
-- **вход на сервер и миры:** `AGoodPlaceTags`, `WorldEditLazyStates`, `CnpcScheduler`;
+- **вход на сервер и миры:** `AGoodPlaceTags`, `WorldEditLazyStates`;
 - **правила сервера S5** (пакет `s5`): `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`,
   `PerkLocks`, `LsoThermometerHud`, `TerralithIntro`, `TaczMisfire` (осечка и «один заряд» у ружей TaCZ из списков
   конфига — пневматика пака `S5 Guns`);
