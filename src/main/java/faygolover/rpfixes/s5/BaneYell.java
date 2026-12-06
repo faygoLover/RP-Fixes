@@ -2,10 +2,10 @@ package faygolover.rpfixes.s5;
 
 import com.mojang.logging.LogUtils;
 import faygolover.rpfixes.FixesConfig;
-import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 
 import javax.sound.sampled.AudioFormat;
@@ -22,9 +22,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * Голос Погибели (клиент). Играет мимо звукового движка Minecraft — своим выводом Java ({@code javax.sound}), поэтому
- * громкость игры и выключенный звук на него не действуют. Громкость падает с расстоянием до стрелка
- * ({@code tacz_bane_yell_distance}), сторона (лево/право) — по направлению на стрелка от камеры.
+ * Голос Погибели (клиент). Слышит только тот, кто её держит: зовут только для своего игрока, чужим — обычные звуки
+ * ружья от TaCZ. Играет своим выводом Java ({@code javax.sound}), мимо звукового движка Minecraft. Ор при стрельбе
+ * идёт мимо громкости игры ({@code tacz_bane_yell_volume}), остальные фразы — с громкостью игры, как звуки ружей
+ * TaCZ (общая × «Игроки»).
  *
  * <p>Фразы — WAV PCM 16 бит (любая частота, моно или стерео) в jar мода: {@code assets/rpfixes/bane/<вид>_1.wav},
  * {@code _2.wav}… по порядку до первого пропуска. Виды: {@code yell} — ор при стрельбе, {@code reload} — перезарядка,
@@ -80,7 +81,7 @@ final class BaneYell {
         ALL.removeIf(x -> x.done);
         if (ALL.size() >= MAX_VOICES) return null;
         Voice v = new Voice(who.getId(), list, loop);
-        v.updateGains(who);
+        v.updateGain();
         ALL.add(v);
         Thread t = new Thread(v, "rpfixes-bane-" + kind);
         t.setDaemon(true);
@@ -88,7 +89,7 @@ final class BaneYell {
         return v;
     }
 
-    /** Каждый тик клиента: громкость и сторона по текущему положению говорящих. */
+    /** Каждый тик клиента: громкость (ползунки игры могли сдвинуть), пропавший говорящий — молчит. */
     static void tick() {
         if (ALL.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
@@ -97,7 +98,7 @@ final class BaneYell {
         for (Voice v : ALL) {
             Entity e = mc.level == null ? null : mc.level.getEntity(v.entityId);
             if (e == null) v.stop = true;          // говорящий пропал — замолчать
-            else v.updateGains(e);
+            else v.updateGain();
         }
     }
 
@@ -164,7 +165,7 @@ final class BaneYell {
         volatile long lastFire;
         volatile boolean stop;
         volatile boolean done;
-        volatile float gainL, gainR;
+        volatile float gain;
 
         Voice(int entityId, List<float[]> clips, boolean loop) {
             this.entityId = entityId;
@@ -172,19 +173,14 @@ final class BaneYell {
             this.loop = loop;
         }
 
-        void updateGains(Entity e) {
-            Camera cam = Minecraft.getInstance().gameRenderer.getMainCamera();
-            Vec3 rel = e.getEyePosition().subtract(cam.getPosition());
-            double d = rel.length();
-            double max = FixesConfig.TACZ_BANE_YELL_DISTANCE.get();
-            float g = (float) (FixesConfig.TACZ_BANE_YELL_VOLUME.get() * Math.max(0.0, 1.0 - d / max));
-            float pan = 0f;
-            if (d > 1.0) {
-                Vec3 left = new Vec3(cam.getLeftVector());
-                pan = (float) Math.max(-1.0, Math.min(1.0, -rel.normalize().dot(left)));   // +1 — справа
+        /** Ор — мимо громкости игры; прочие фразы — как звуки ружей TaCZ (общая × «Игроки»). */
+        void updateGain() {
+            if (loop) {
+                gain = FixesConfig.TACZ_BANE_YELL_VOLUME.get().floatValue();
+                return;
             }
-            gainL = g * (float) Math.min(1.0, Math.sqrt(1.0 - pan));
-            gainR = g * (float) Math.min(1.0, Math.sqrt(1.0 + pan));
+            Options o = Minecraft.getInstance().options;
+            gain = o.getSoundSourceVolume(SoundSource.MASTER) * o.getSoundSourceVolume(SoundSource.PLAYERS);
         }
 
         private boolean silenced() {
@@ -200,7 +196,7 @@ final class BaneYell {
                 line.open(fmt, CHUNK * 4 * 8);
                 line.start();
                 byte[] buf = new byte[CHUNK * 4];
-                float curL = gainL, curR = gainR;
+                float cur = gain;
                 int last = -1;
                 int fadeLeft = -1;                  // кадров затухания осталось; -1 — не затухаем
                 while (fadeLeft != 0) {
@@ -213,17 +209,17 @@ final class BaneYell {
                         if (fadeLeft < 0 && silenced()) fadeLeft = FADE_FRAMES;
                         int n = Math.min(CHUNK, clip.length - pos);
                         if (fadeLeft > 0) n = Math.min(n, fadeLeft);
-                        float tL = gainL, tR = gainR;
+                        float tg = gain;
                         for (int i = 0; i < n; i++) {
                             float k = (i + 1) / (float) n;
                             float s = clip[pos + i];
                             if (fadeLeft > 0) s *= (fadeLeft - i) / (float) FADE_FRAMES;
-                            put(buf, i * 4, s * (curL + (tL - curL) * k));
-                            put(buf, i * 4 + 2, s * (curR + (tR - curR) * k));
+                            float v = s * (cur + (tg - cur) * k);
+                            put(buf, i * 4, v);
+                            put(buf, i * 4 + 2, v);
                         }
                         if (fadeLeft > 0) fadeLeft -= n;
-                        curL = tL;
-                        curR = tR;
+                        cur = tg;
                         line.write(buf, 0, n * 4);
                         pos += n;
                     }

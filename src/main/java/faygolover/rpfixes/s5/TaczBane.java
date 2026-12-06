@@ -28,9 +28,9 @@ import net.minecraftforge.event.TickEvent;
  * обычной отдачи и линейно сходит на нет к выстрелу номер {@code heat.max / heat.per_shot}. Дальше остаётся обычная
  * отдача, пока очередь не прервётся на {@code heat.cooling_delay} мс (спуск отпущен) — тогда счёт с начала.
  *
- * <p><b>Голос.</b> Каждый выстрел любого игрока из такого ружья (свой — от TaCZ на клиенте, чужой — из пакета
- * {@code ServerMessageGunFire}) продлевает ор этого стрелка; перезарядка и смена оружия — разовые фразы
- * (события TaCZ тоже приходят и от своего игрока, и от чужих). См. {@link BaneYell}.
+ * <p><b>Голос.</b> Только для того, кто держит: свой выстрел продлевает ор, своя перезарядка и смена оружия — разовые
+ * фразы. Чужие игроки голоса не слышат, им — обычные звуки ружья TaCZ (события от чужих здесь пропускаются).
+ * См. {@link BaneYell}.
  *
  * <p>Классы TaCZ и клиента — только здесь; подписки ставит {@code RpFixes} на клиенте при загруженном {@code tacz}.
  */
@@ -54,15 +54,14 @@ public final class TaczBane {
         return id != null && FixesConfig.TACZ_BANE_GUNS.get().contains(id.toString());
     }
 
-    /** Клиент, LOW (после отдачи самого TaCZ): толчок отдачи своего выстрела и ор любого стрелка. */
+    /** Клиент, LOW (после отдачи самого TaCZ): толчок отдачи и ор — только своего выстрела. */
     public static void onFire(GunFireEvent e) {
         if (e.getLogicalSide().isServer()) return;
         ItemStack stack = e.getGunItemStack();
         if (!isBane(stack)) return;
-        LivingEntity shooter = e.getShooter();
-        if (FixesConfig.TACZ_BANE_YELL.get()) BaneYell.fire(shooter);
         LocalPlayer me = Minecraft.getInstance().player;
-        if (me == null || shooter != me) return;
+        if (me == null || e.getShooter() != me) return;
+        if (FixesConfig.TACZ_BANE_YELL.get()) BaneYell.fire(me);
         ResourceLocation gunId = ((IGun) stack.getItem()).getGunId(stack);
         GunData data = TimelessAPI.getClientGunIndex(gunId).map(i -> i.getGunData()).orElse(null);
         if (data == null) return;
@@ -87,18 +86,22 @@ public final class TaczBane {
         pendingYaw += baseYaw * extra * 1.5f * (me.getRandom().nextFloat() * 2f - 1f);
     }
 
-    /** Клиент, LOWEST: фраза перезарядки (отменённая перезарядка — без фразы). */
+    /** Клиент, LOWEST: фраза своей перезарядки (отменённая перезарядка — без фразы). */
     public static void onReload(GunReloadEvent e) {
-        if (e.getLogicalSide().isServer() || e.isCanceled()) return;
+        if (e.getLogicalSide().isServer() || e.isCanceled() || !isMe(e.getEntity())) return;
         if (FixesConfig.TACZ_BANE_YELL.get() && isBane(e.getGunItemStack())) BaneYell.say(e.getEntity(), BaneYell.RELOAD);
     }
 
     /** Клиент: смена предмета в руке — фраза «убрал» или «достал». */
     public static void onDraw(GunDrawEvent e) {
-        if (e.getLogicalSide().isServer() || !FixesConfig.TACZ_BANE_YELL.get()) return;
+        if (e.getLogicalSide().isServer() || !FixesConfig.TACZ_BANE_YELL.get() || !isMe(e.getEntity())) return;
         boolean was = isBane(e.getPreviousGunItem()), now = isBane(e.getCurrentGunItem());
         if (was && !now) BaneYell.say(e.getEntity(), BaneYell.UNEQUIP);
         else if (now && !was) BaneYell.say(e.getEntity(), BaneYell.DRAW);
+    }
+
+    private static boolean isMe(LivingEntity e) {
+        return e != null && e == Minecraft.getInstance().player;
     }
 
     /** Наибольшее по модулю значение первого ключа отдачи (градусы). */

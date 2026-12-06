@@ -70,7 +70,6 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> TACZ_BANE_GUNS;
     public static final ForgeConfigSpec.DoubleValue TACZ_BANE_RECOIL_START;
     public static final ForgeConfigSpec.BooleanValue TACZ_BANE_YELL;
-    public static final ForgeConfigSpec.IntValue TACZ_BANE_YELL_DISTANCE;
     public static final ForgeConfigSpec.DoubleValue TACZ_BANE_YELL_VOLUME;
 
     static {
@@ -255,12 +254,11 @@ public final class FixesConfig {
                         "выстрелов подряд, сколько нужно «нагреву» до максимума (heat.max / heat.per_shot), и держится, пока жмут спуск.")
                 .defineInRange("tacz_bane_recoil_start", 4.0, 1.0, 20.0);
         TACZ_BANE_YELL = B.comment("TaCZ, клиент: голос Погибели — орёт, пока из неё стреляют, говорит при перезарядке и когда её убирают.",
-                        "Звук идёт мимо громкости игры (свой вывод Java), поэтому выключенный звук не помогает.",
+                        "Слышит только тот, кто держит, остальным — обычные звуки ружья. Ор идёт мимо громкости игры,",
+                        "фразы перезарядки и прочие — с громкостью игры, как звуки ружей.",
                         "Файлы — assets/rpfixes/bane/yell_N.wav, reload_N.wav, unequip_N.wav, draw_N.wav в jar мода.")
                 .define("tacz_bane_yell", true);
-        TACZ_BANE_YELL_DISTANCE = B.comment("TaCZ, клиент: с какого расстояния (блоков) слышно ор Погибели. Громкость падает к краю, сторона — по стрелку.")
-                .defineInRange("tacz_bane_yell_distance", 32, 4, 128);
-        TACZ_BANE_YELL_VOLUME = B.comment("TaCZ, клиент: громкость ора Погибели рядом со стрелком (1 — как в файле).")
+        TACZ_BANE_YELL_VOLUME = B.comment("TaCZ, клиент: громкость ора Погибели у стрелка, мимо громкости игры (1 — как в файле).")
                 .defineInRange("tacz_bane_yell_volume", 1.0, 0.0, 2.0);
         B.pop();
         SPEC = B.build();

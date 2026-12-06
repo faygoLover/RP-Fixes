@@ -86,6 +86,8 @@
   (`heat` + Lua `s5guns:bane_logic`); число выстрелов до нормы отдачи берётся оттуда же (`heat.max / heat.per_shot`).
   Голос — `assets/rpfixes/bane/{yell,reload,unequip,draw}_N.wav` в jar: фразы Погибели из Borderlands 2
   (`Play_VOCT_AnnoyingGun_Fire/Reloading/Unequip`, достаёт `S5 Guns/tools/bl2_bane_sounds.py`); `draw` в BL2 нет.
+- 1.7.2: голос Погибели слышит только тот, кто её держит (чужие — обычные звуки MP5 от TaCZ). Ор мимо громкости игры,
+  фразы перезарядки/убрал — с громкостью игры (общая × «Игроки», как ружья TaCZ). Ключ `tacz_bane_yell_distance` убран.
 - 1.5.11: `tacz_no_casing_guns` (ружья без гильз TaCZ Tactical Breaching, миксин `breaching/NoCasingMixin`).
   Коллизия ХИС (`glowsticks.*NoCollisionMixin`) перенесена из клиентских миксинов в общие: на сервере коллизия была,
   игрока дёргало и замедляло.
