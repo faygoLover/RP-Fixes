@@ -1,18 +1,18 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.5.12-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.6.0-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 111 файлов, 4620 строк Java.
+Всего: 105 файлов, 4415 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 431 |
+| `faygolover.rpfixes` | 3 | 414 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
-| `faygolover.rpfixes.fix` | 27 | 1540 |
+| `faygolover.rpfixes.fix` | 24 | 1400 |
 | `faygolover.rpfixes.mixin` | 1 | 64 |
 | `faygolover.rpfixes.mixin.agoodplace` | 1 | 25 |
 | `faygolover.rpfixes.mixin.anomaly` | 1 | 20 |
@@ -25,7 +25,7 @@
 | `faygolover.rpfixes.mixin.csaug` | 1 | 80 |
 | `faygolover.rpfixes.mixin.cuffed` | 2 | 44 |
 | `faygolover.rpfixes.mixin.cufflocks` | 1 | 32 |
-| `faygolover.rpfixes.mixin.customnpcs` | 3 | 62 |
+| `faygolover.rpfixes.mixin.customnpcs` | 1 | 25 |
 | `faygolover.rpfixes.mixin.debuglimits` | 5 | 92 |
 | `faygolover.rpfixes.mixin.effortless` | 1 | 21 |
 | `faygolover.rpfixes.mixin.emotecraft` | 3 | 100 |
@@ -47,15 +47,15 @@
 | `faygolover.rpfixes.mixin.vanilla` | 2 | 52 |
 | `faygolover.rpfixes.mixin.walkers` | 1 | 18 |
 | `faygolover.rpfixes.mixin.worldedit` | 2 | 48 |
-| `faygolover.rpfixes.mixin.zerocontact` | 2 | 33 |
+| `faygolover.rpfixes.mixin.zerocontact` | 1 | 22 |
 | `faygolover.rpfixes.s5` | 9 | 516 |
 
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 256 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 245 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 63 — Свой сетевой канал RP Fixes (с 1.5.4).
-- `RpFixes`, 112 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
+- `RpFixes`, 106 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
 ### `faygolover.rpfixes.compat`
 - `FlRenderCompat`, 31 — FL Render (необязательный): светит ли сейчас настоящий свет фонаря.
@@ -66,8 +66,6 @@
 - `BlockSyncOnChange`, 28 — Butchery, мясорубка: отпечаток последнего отправленного состояния блока (данные блока + состояние).
 - `CarryOnHand`, 24 — Carry On, клиент: ношу от 1-го лица Carry On рисует в RenderHandEvent обычного приоритета, отменённое событие он не получает.
 - `ClangingHowlClient`, 22 — Clanging Howl, клиент: «двигаюсь» серверу — только про себя, при смене и раз в 5 с на всякий случай.
-- `CnpcPlayerSkins`, 47 — Custom NPCs и скины игроков (Ely.by).
-- `CnpcScheduler`, 51 — Custom NPCs держит свой пул задач (CustomNPCsScheduler, Executors.newScheduledThreadPool(1)): его поток — не фоновый, и пул никто не закрывает.
 - `CraftedCoreSync`, 84 — CraftedCore / Walkers (морфы): данные игрока уходят только при изменении, а не каждый тик.
 - `CsAugSync`, 51 — [CS] Augmentations: пакет органов и модификаторы — только при изменении (см.
 - `CuffedEmotes`, 47 — Эмоции (player-animation-lib: Emotecraft, RP Sports, Better Combat) на связанном игроке (Cuffed): анимация играет, но связанные части остаются как их держит Cuffed.
@@ -79,7 +77,6 @@
 - `FiguraInventoryScissor`, 28 — Figura 0.1.5 рисует игрока в окне инвентаря сама и обрезает его рамкой (x-15, y-39)…(x+17, y+4) — это окошко творческого инвентаря (там size = 20).
 - `HmiAutoExclude`, 135 — Hold My Items рисует руку и предмет в 1-м лице по-своему и спорит с модами, у которых свой вид предмета в руке (оружие TaCZ/Superb Warfare/LesRaisins, предметы GeckoLib и т.п.).
 - `LazyBends`, 9 — Часть тела, которую сейчас ставит эмоция (AnimationApplier.updatePart), — для направления сгиба в BendHelperMixin.
-- `LeakFixes`, 72 — Заплатки от утечек памяти чужих модов (найдены по дампу кучи сервера «Департамент S5» 07.10.2026): Tacz Attribute Add 1.4.0 — ShooterContext.shooterContext (Map&lt;Thread, LivingEntity&gt;) держит последнего стрелка каждого потока…
 - `McreatorSync`, 55 — Моды MCreator (SCP: Overtime, Mekanism Explosives): переменные игрока (syncPlayerVariables) и мира (syncData — всем игрокам сервера или измерения) процедуры шлют каждый тик, даже если ничего не поменялось.
 - `SaBowSync`, 62 — Survivor's Arsenal 1.0.0, сервер: блочный лук (CompoundBowItem) ставит позу «натягиваю» только своему игроку и по своему клиентскому состоянию — другие видят лук у ног.
 - `SaWeaponPoses`, 62 — Survivor's Arsenal 1.0.0, клиент: поза рук с оружием мода у игроков в виде от 3-го лица.
@@ -87,7 +84,7 @@
 - `ScpoTicks`, 246 — SCP: Overtime 2.1 (MCreator): процедуры, которые каждый тик выполняли команды или слали пакеты всем.
 - `WalkersCooldownSync`, 31 — Walkers: откат способности уходит игроку, только когда изменился (грузится только при установленном Walkers).
 - `WorldEditLazyStates`, 95 — Ленивые состояния блоков WorldEdit.
-- `ZeroContactSync`, 26 — ZeroContact: последнее отправленное игроку значение выносливости и её «вкл/выкл».
+- `ZeroContactSync`, 56 — ZeroContact: последнее отправленное игроку значение выносливости и её «вкл/выкл».
 
 ### `faygolover.rpfixes.mixin`
 - `RpFixesMixinPlugin`, 64 — Вставки в чужие моды применяются, только если этот мод есть в сборке (иначе Mixin ругался бы на отсутствующие цели).
@@ -130,9 +127,7 @@
 - `CuffedLockpickMixin`, 32 — Cuffed: взлом отмычкой (навесной замок, дверь камеры и сейф, наручники) — только с особенностью «Взлом».
 
 ### `faygolover.rpfixes.mixin.customnpcs`
-- `CnpcSchedulerAccess` (interface), 18 — Пул задач Custom NPCs — для faygolover.rpfixes.fix.CnpcScheduler.
-- `PlayerSoundMixin`, 23 — Custom NPCs, клиент: каждый звук, который играет у игрока (шаги, удары, музыка), уходил серверу SPacketPlayerSound — ради скриптового события игрока playSound (~60 пакетов/с от каждого).
-- `SkinUtilMixin`, 21 — Custom NPCs не затирает настоящий скин игрока стандартным — см.
+- `PlayerSoundMixin`, 25 — Custom NPCs, клиент: каждый звук, который играет у игрока (шаги, удары, музыка), уходил серверу SPacketPlayerSound(Plays) — ради скриптового события игрока playSound (~60 пакетов/с от каждого).
 
 ### `faygolover.rpfixes.mixin.debuglimits`
 - `DebugRendererAccess` (interface), 13 — Включены ли границы чанков (поле закрыто).
@@ -227,8 +222,7 @@
 - `WorldEditingCapabilityMixin`, 26 — Capability.WORLD_EDITING.ready() (анонимный класс Capability$4) при старте сервера строит и регистрирует все состояния всех блоков — в сборке их ~769 тыс., это ~3 ГБ кучи.
 
 ### `faygolover.rpfixes.mixin.zerocontact`
-- `StaminaPacketAccess` (interface), 12 — ZeroContact: содержимое пакета выносливости — для сравнения с последним отправленным.
-- `StaminaSyncMixin`, 21 — ZeroContact: PlayerStamina.staminaTick шлёт игроку выносливость каждый тик — и когда его выносливость выключена (staminaState = false, у нас своя RP Stamina).
+- `StaminaSyncMixin`, 22 — ZeroContact: PlayerStamina.staminaTick шлёт игроку выносливость каждый тик — и когда его выносливость выключена (staminaState = false, у нас своя RP Stamina).
 
 ### `faygolover.rpfixes.s5`
 - `EffortlessKeys`, 41 — Клиентская половина EffortlessQuiet: в сборке игрока снять клавиши Effortless Building.
@@ -241,7 +235,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 111.
+Классов без описания: 1 из 105.
 
 ## 3. Подписки на события
 
@@ -260,7 +254,7 @@
 | `PlayerEvent.Clone` | `SaBowSync.onClone` |
 | `PlayerEvent.PlayerChangedDimensionEvent` | `CraftedCoreSync.onDimension`, `CsAugSync.onDimension`, `McreatorSync.onDimension`, `WalkersCooldownSync.onDimension` |
 | `PlayerEvent.PlayerLoggedInEvent` | `CraftedCoreSync.onLogin` |
-| `PlayerEvent.PlayerLoggedOutEvent` | `CraftedCoreSync.onLogout`, `LeakFixes.onLogout`, `SaBowSync.onLogout` |
+| `PlayerEvent.PlayerLoggedOutEvent` | `CraftedCoreSync.onLogout`, `SaBowSync.onLogout` |
 | `PlayerEvent.PlayerRespawnEvent` | `CraftedCoreSync.onRespawn` |
 | `PlayerEvent.StartTracking` | `CraftedCoreSync.onStartTracking`, `SaBowSync.onStartTracking` |
 | `PlayerInteractEvent.EntityInteract` | `PaintingsGmOnly.onInteract` |
@@ -270,10 +264,9 @@
 | `RenderGuiOverlayEvent.Pre` | `LsoThermometerHud.onOverlay` |
 | `RenderHandEvent` | `CarryOnHand.onRenderHand` |
 | `ServerStartedEvent` | `TerralithIntro.onServerStarted` |
-| `ServerStoppedEvent` | `CnpcScheduler.onServerStopped` |
 | `TagsUpdatedEvent` | `AGoodPlaceTags.onTags` |
 | `TickEvent.ClientTickEvent` | `EffortlessKeys.onClientTick`, `EmoteConfigRetry.onClientTick`, `HmiAutoExclude.onClientTick` |
-| `TickEvent.ServerTickEvent` | `EmoteStale.onServerTick`, `LeakFixes.onServerTick` |
+| `TickEvent.ServerTickEvent` | `EmoteStale.onServerTick` |
 
 ## 4. Сеть
 
@@ -293,7 +286,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 60
+- common: `FixesConfig`, вызовов define 57
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -301,11 +294,10 @@
 
 ## 9. Связи с другими модами
 
-Проверки `isLoaded`: `a_good_place` (AGoodPlaceTags); `carryon` (RpFixes); `craftedcore` (RpFixes); `csaugmentations` (RpFixes); `cuffed` (RpFixes); `customnpcs` (CnpcScheduler); `effortlessbuilding` (EffortlessKeys); `emotecraft` (RpFixes); `entity_model_features` (EmoteFixes); `flrender` (FlRenderCompat); `holdmyitems` (HmiAutoExclude); `legendarysurvivaloverhaul` (LsoThermometerHud, RpFixes); `mekanismexplosives` (RpFixes); `playeranimator` (EmoteFixes); `rpcore` (LsoThermometerHud, RpFixes); `rpperks` (PerkLocks); `sa_combat` (RpFixes); `scpo` (RpFixes); `taa` (LeakFixes); `tacz` (RpFixes); `terralith` (TerralithIntro); `walkers` (RpFixes); `worldedit` (EffortlessKeys).
+Проверки `isLoaded`: `a_good_place` (AGoodPlaceTags); `carryon` (RpFixes); `craftedcore` (RpFixes); `csaugmentations` (RpFixes); `cuffed` (RpFixes); `effortlessbuilding` (EffortlessKeys); `emotecraft` (RpFixes); `entity_model_features` (EmoteFixes); `flrender` (FlRenderCompat); `holdmyitems` (HmiAutoExclude); `legendarysurvivaloverhaul` (LsoThermometerHud, RpFixes); `mekanismexplosives` (RpFixes); `playeranimator` (EmoteFixes); `rpcore` (LsoThermometerHud, RpFixes); `rpperks` (PerkLocks); `sa_combat` (RpFixes); `scpo` (RpFixes); `tacz` (RpFixes); `terralith` (TerralithIntro); `walkers` (RpFixes); `worldedit` (EffortlessKeys).
 
 Отражение (`Class.forName`):
 - `AGoodPlaceTags` → `nl.enjarai.a_good_place.pack.AnimationsManager`
-- `CnpcPlayerSkins` → `noppes.npcs.controllers.PlayerSkinController`
 - `EmoteFixes` → `dev.kosmx.playerAnim.api.IPlayer`
 - `EmoteFixes` → `dev.kosmx.playerAnim.api.layered.AnimationStack`
 - `EmoteFixes` → `traben.entity_model_features.EMFAnimationApi`
@@ -315,11 +307,10 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (70):
+Миксины (67):
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
 - `terralith.WorldDimensionsMixin` (mixins) → WorldDimensions.class
-- `customnpcs.CnpcSchedulerAccess` (mixins) → targets = "noppes.npcs.util.CustomNPCsScheduler", remap = false
 - `effortless.EffortlessLogMixin` (mixins) → targets = "nl.requios.effortlessbuilding.EffortlessBuilding", remap = false
 - `breaching.NightstickLightsMixin` (mixins) → targets = "com.victoriomods.taczballisticbreaching.NightstickFlashlightLightHandler", remap = false
 - `scpo.ScpoChaseThemeMixin` (mixins) → targets = "net.scpo.procedures.ChaseThemeProcedure", remap = false
@@ -340,7 +331,6 @@
 - `mcreator.MekWorldVarsSyncMixin` (mixins) → targets = "net.mcreator.mekanismexplosives.network.MekanismexplosivesModVariables$WorldVariables", remap = fal
 - `mcreator.MekTimersMixin` (mixins) → targets = "net.mcreator.mekanismexplosives.procedures.TimersProcedure", remap = false
 - `csaug.OrganDataMixin` (mixins) → targets = "net.corespring.csaugmentations.Capability.OrganCap$OrganData", remap = false
-- `zerocontact.StaminaPacketAccess` (mixins) → targets = "net.zerocontact.network.NetworkHandler$SyncStaminaPacket", remap = false
 - `zerocontact.StaminaSyncMixin` (mixins) → targets = "net.zerocontact.network.ModMessages", remap = false
 - `vanilla.TeamRejoinMixin` (mixins) → Scoreboard.class
 - `emotecraft.EmoteServerNetworkAccess` (mixins) → targets = "io.github.kosmx.emotes.forge.network.ServerNetwork", remap = false
@@ -367,7 +357,6 @@
 - `cuffed.PlayerModelCuffedMixin` (client) → PlayerModel.class
 - `cuffed.AnimationApplierCuffedMixin` (client) → AnimationApplier.class, remap = false
 - `securitycraft.FogRendererFrameFeedMixin` (client) → FogRenderer.class
-- `customnpcs.SkinUtilMixin` (client) → targets = "noppes.npcs.client.SkinUtil", remap = false
 - `figura.UIHelperInventoryScissorMixin` (client) → targets = "org.figuramc.figura.utils.ui.UIHelper", remap = false
 - `anomaly.PlayerCanSeeAnomalyPostEffectMixin` (client) → targets = "net.mcreator.anomalyrephased.procedures.PlayerCanSeeAnomalyProcedure", remap = false
 - `debuglimits.DebugRendererAccess` (client) → DebugRenderer.class
