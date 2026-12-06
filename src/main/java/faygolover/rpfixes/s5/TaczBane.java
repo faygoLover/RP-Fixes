@@ -1,7 +1,9 @@
 package faygolover.rpfixes.s5;
 
 import com.tacz.guns.api.TimelessAPI;
+import com.tacz.guns.api.event.common.GunDrawEvent;
 import com.tacz.guns.api.event.common.GunFireEvent;
+import com.tacz.guns.api.event.common.GunReloadEvent;
 import com.tacz.guns.api.item.IGun;
 import com.tacz.guns.resource.pojo.data.gun.GunData;
 import com.tacz.guns.resource.pojo.data.gun.GunHeatData;
@@ -26,8 +28,9 @@ import net.minecraftforge.event.TickEvent;
  * обычной отдачи и линейно сходит на нет к выстрелу номер {@code heat.max / heat.per_shot}. Дальше остаётся обычная
  * отдача, пока очередь не прервётся на {@code heat.cooling_delay} мс (спуск отпущен) — тогда счёт с начала.
  *
- * <p><b>Ор.</b> Каждый выстрел любого игрока из такого ружья (свой — от TaCZ на клиенте, чужой — из пакета
- * {@code ServerMessageGunFire}) продлевает ор этого стрелка, см. {@link BaneYell}.
+ * <p><b>Голос.</b> Каждый выстрел любого игрока из такого ружья (свой — от TaCZ на клиенте, чужой — из пакета
+ * {@code ServerMessageGunFire}) продлевает ор этого стрелка; перезарядка и смена оружия — разовые фразы
+ * (события TaCZ тоже приходят и от своего игрока, и от чужих). См. {@link BaneYell}.
  *
  * <p>Классы TaCZ и клиента — только здесь; подписки ставит {@code RpFixes} на клиенте при загруженном {@code tacz}.
  */
@@ -82,6 +85,20 @@ public final class TaczBane {
         float baseYaw = firstFrame(data.getRecoil() == null ? null : data.getRecoil().getYaw(), 0.275f);
         pendingPitch += basePitch * extra;
         pendingYaw += baseYaw * extra * 1.5f * (me.getRandom().nextFloat() * 2f - 1f);
+    }
+
+    /** Клиент, LOWEST: фраза перезарядки (отменённая перезарядка — без фразы). */
+    public static void onReload(GunReloadEvent e) {
+        if (e.getLogicalSide().isServer() || e.isCanceled()) return;
+        if (FixesConfig.TACZ_BANE_YELL.get() && isBane(e.getGunItemStack())) BaneYell.say(e.getEntity(), BaneYell.RELOAD);
+    }
+
+    /** Клиент: смена предмета в руке — фраза «убрал» или «достал». */
+    public static void onDraw(GunDrawEvent e) {
+        if (e.getLogicalSide().isServer() || !FixesConfig.TACZ_BANE_YELL.get()) return;
+        boolean was = isBane(e.getPreviousGunItem()), now = isBane(e.getCurrentGunItem());
+        if (was && !now) BaneYell.say(e.getEntity(), BaneYell.UNEQUIP);
+        else if (now && !was) BaneYell.say(e.getEntity(), BaneYell.DRAW);
     }
 
     /** Наибольшее по модулю значение первого ключа отдачи (градусы). */

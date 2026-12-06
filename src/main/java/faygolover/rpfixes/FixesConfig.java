@@ -254,8 +254,9 @@ public final class FixesConfig {
         TACZ_BANE_RECOIL_START = B.comment("TaCZ, клиент: отдача первого выстрела Погибели во столько раз сильнее обычной. К норме приходит за столько",
                         "выстрелов подряд, сколько нужно «нагреву» до максимума (heat.max / heat.per_shot), и держится, пока жмут спуск.")
                 .defineInRange("tacz_bane_recoil_start", 4.0, 1.0, 20.0);
-        TACZ_BANE_YELL = B.comment("TaCZ, клиент: Погибель орёт, пока из неё стреляют. Звук идёт мимо громкости игры (свой вывод Java),",
-                        "поэтому выключенный звук не помогает. Файлы — assets/rpfixes/bane/yell_1.wav, yell_2.wav… в jar мода.")
+        TACZ_BANE_YELL = B.comment("TaCZ, клиент: голос Погибели — орёт, пока из неё стреляют, говорит при перезарядке и когда её убирают.",
+                        "Звук идёт мимо громкости игры (свой вывод Java), поэтому выключенный звук не помогает.",
+                        "Файлы — assets/rpfixes/bane/yell_N.wav, reload_N.wav, unequip_N.wav, draw_N.wav в jar мода.")
                 .define("tacz_bane_yell", true);
         TACZ_BANE_YELL_DISTANCE = B.comment("TaCZ, клиент: с какого расстояния (блоков) слышно ор Погибели. Громкость падает к краю, сторона — по стрелку.")
                 .defineInRange("tacz_bane_yell_distance", 32, 4, 128);

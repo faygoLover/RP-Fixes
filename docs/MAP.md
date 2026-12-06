@@ -36,7 +36,8 @@
 - **правила сервера S5** (пакет `s5`): `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`,
   `PerkLocks`, `LsoThermometerHud`, `TerralithIntro`, `TaczMisfire` (осечка и «один заряд» у ружей TaCZ из списков
   конфига — пневматика пака `S5 Guns`), `TaczBane` + `BaneYell` (Погибель пака `S5 Guns`, только клиент: сильная
-  отдача первых выстрелов очереди и ор при стрельбе мимо громкости игры, своим выводом `javax.sound`);
+  отдача первых выстрелов очереди; голос — ор при стрельбе, фразы перезарядки и «убрал из рук» мимо громкости
+  игры, своим выводом `javax.sound`);
 - **вид и интерфейс:** `FiguraInventoryScissor`, `CarryOnHand`, `AnomalyPostEffect`,
   фонарь Survivor's Arsenal (`mixin/saflashlight`, с FL Render — `compat/FlRenderCompat`), `SaWeaponPoses`.
 
@@ -83,7 +84,8 @@
 - 1.7.0: Погибель — `tacz_bane_guns`, `tacz_bane_recoil_start`, `tacz_bane_yell`, `tacz_bane_yell_distance`,
   `tacz_bane_yell_volume` (все клиентские). Разгон точности — не здесь, а «нагрев» самого ружья в паке S5 Guns
   (`heat` + Lua `s5guns:bane_logic`); число выстрелов до нормы отдачи берётся оттуда же (`heat.max / heat.per_shot`).
-  Ор — файлы `assets/rpfixes/bane/yell_N.wav` в jar (нет файлов — молчит, строка в лог).
+  Голос — `assets/rpfixes/bane/{yell,reload,unequip,draw}_N.wav` в jar: фразы Погибели из Borderlands 2
+  (`Play_VOCT_AnnoyingGun_Fire/Reloading/Unequip`, достаёт `S5 Guns/tools/bl2_bane_sounds.py`); `draw` в BL2 нет.
 - 1.5.11: `tacz_no_casing_guns` (ружья без гильз TaCZ Tactical Breaching, миксин `breaching/NoCasingMixin`).
   Коллизия ХИС (`glowsticks.*NoCollisionMixin`) перенесена из клиентских миксинов в общие: на сервере коллизия была,
   игрока дёргало и замедляло.
@@ -106,7 +108,7 @@
   ключ `jam` в `sounds` дисплея.
 - **Погибель привязана к TaCZ 1.2.0:** «нагрев» ружья (`heat`, Lua `tick_heat`/`handle_shoot_heat`) появился в 1.2.
   Свой выстрел приходит как `GunFireEvent` на клиенте от самого TaCZ, чужой — из `ServerMessageGunFire` (тоже
-  клиентский `GunFireEvent`); на этом держится ор у всех рядом. Толчок отдачи добавляется поверх отдачи TaCZ через
+  клиентский `GunFireEvent`); так же `GunReloadEvent` и `GunDrawEvent`. На этом держится голос у всех рядом. Толчок отдачи добавляется поверх отдачи TaCZ через
   `ViewportEvent.ComputeCameraAngles`, а не подменой её сплайнов.
 - Классы MCreator-модов правятся двумя путями: здесь (логика отправки) и в `flperf` (`MCreatorTransformer`) — не дублировать.
 

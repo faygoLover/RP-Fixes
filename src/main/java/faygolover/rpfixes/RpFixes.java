@@ -61,10 +61,14 @@ public class RpFixes {
                     com.tacz.guns.api.event.common.GunShootEvent.class, faygolover.rpfixes.s5.TaczMisfire::onShoot);
             MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.HIGHEST, false,
                     com.tacz.guns.api.event.common.GunFireEvent.class, faygolover.rpfixes.s5.TaczMisfire::onFire);
-            // Погибель (S5 Guns): сильная отдача первых выстрелов и ор при стрельбе — только клиент.
+            // Погибель (S5 Guns): сильная отдача первых выстрелов, ор при стрельбе, фразы перезарядки и смены — только клиент.
             if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
                 MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOW, false,
                         com.tacz.guns.api.event.common.GunFireEvent.class, faygolover.rpfixes.s5.TaczBane::onFire);
+                MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, true,
+                        com.tacz.guns.api.event.common.GunReloadEvent.class, faygolover.rpfixes.s5.TaczBane::onReload);
+                MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false,
+                        com.tacz.guns.api.event.common.GunDrawEvent.class, faygolover.rpfixes.s5.TaczBane::onDraw);
                 MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.TaczBane::onCamera);
                 MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.TaczBane::onClientTick);
                 MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.TaczBane::onLogout);
