@@ -55,6 +55,7 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.IntValue SECURITYCRAFT_CAMERA_SYNC_SECONDS;
     public static final ForgeConfigSpec.BooleanValue BUTCHERY_GRINDER_ON_CHANGE;
     public static final ForgeConfigSpec.BooleanValue CNPC_NO_PLAYER_SOUNDS;
+    public static final ForgeConfigSpec.BooleanValue CNPC_PRETTY_NBT_BOOK;
     public static final ForgeConfigSpec.BooleanValue CLANGINGHOWL_QUIET;
     public static final ForgeConfigSpec.BooleanValue FARMCHARM_SATURATION_ON_CHANGE;
     public static final ForgeConfigSpec.BooleanValue CARRYON_LOST_PASSENGER;
@@ -66,6 +67,11 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> TACZ_MISFIRE_GUNS;
     public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> TACZ_SINGLE_LOAD_GUNS;
     public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> TACZ_NO_CASING_GUNS;
+    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> TACZ_BANE_GUNS;
+    public static final ForgeConfigSpec.DoubleValue TACZ_BANE_RECOIL_START;
+    public static final ForgeConfigSpec.BooleanValue TACZ_BANE_YELL;
+    public static final ForgeConfigSpec.IntValue TACZ_BANE_YELL_DISTANCE;
+    public static final ForgeConfigSpec.DoubleValue TACZ_BANE_YELL_VOLUME;
 
     static {
         B.comment("Исправления чужих модов. Срабатывают, только если такой мод установлен.").push("fixes");
@@ -204,6 +210,9 @@ public final class FixesConfig {
                 .define("butchery_grinder_on_change", true);
         CNPC_NO_PLAYER_SOUNDS = B.comment("Custom NPCs, клиент: не слать серверу каждый свой звук (нужно только скриптам игрока на playSound, у нас их нет).")
                 .define("customnpcs_no_player_sounds", true);
+        CNPC_PRETTY_NBT_BOOK = B.comment("Custom NPCs GBPort, клиент: NBT-книжка открывает NBT деревом по строкам, с отступами, как в BetaZavr",
+                        "(было: одна строка). Очень большой NBT — по-прежнему одной строкой.")
+                .define("customnpcs_pretty_nbt_book", true);
         CLANGINGHOWL_QUIET = B.comment("Clanging Howl: клиент шлёт «двигаюсь» только про себя и при смене (было: каждый тик про каждое видимое существо),",
                         "мобам с эффектами это считает сервер; счётчик «в воздухе» сервер не рассылает каждый тик — клиент считает его сам.")
                 .define("clanginghowl_quiet", true);
@@ -238,6 +247,20 @@ public final class FixesConfig {
                         "Пустой список — гильзы у всех, как в моде.")
                 .defineListAllowEmpty(java.util.List.of("tacz_no_casing_guns"), () -> java.util.List.of("s5guns:air_rifle"),
                         o -> o instanceof String);
+        TACZ_BANE_GUNS = B.comment("TaCZ, клиент: ружья «как Погибель» (S5 Guns, s5guns:bane). Разгон точности делает «нагрев» самого ружья,",
+                        "здесь — сильная отдача первых выстрелов и ор при стрельбе. Пустой список — выключено.")
+                .defineListAllowEmpty(java.util.List.of("tacz_bane_guns"), () -> java.util.List.of("s5guns:bane"),
+                        o -> o instanceof String);
+        TACZ_BANE_RECOIL_START = B.comment("TaCZ, клиент: отдача первого выстрела Погибели во столько раз сильнее обычной. К норме приходит за столько",
+                        "выстрелов подряд, сколько нужно «нагреву» до максимума (heat.max / heat.per_shot), и держится, пока жмут спуск.")
+                .defineInRange("tacz_bane_recoil_start", 4.0, 1.0, 20.0);
+        TACZ_BANE_YELL = B.comment("TaCZ, клиент: Погибель орёт, пока из неё стреляют. Звук идёт мимо громкости игры (свой вывод Java),",
+                        "поэтому выключенный звук не помогает. Файлы — assets/rpfixes/bane/yell_1.wav, yell_2.wav… в jar мода.")
+                .define("tacz_bane_yell", true);
+        TACZ_BANE_YELL_DISTANCE = B.comment("TaCZ, клиент: с какого расстояния (блоков) слышно ор Погибели. Громкость падает к краю, сторона — по стрелку.")
+                .defineInRange("tacz_bane_yell_distance", 32, 4, 128);
+        TACZ_BANE_YELL_VOLUME = B.comment("TaCZ, клиент: громкость ора Погибели рядом со стрелком (1 — как в файле).")
+                .defineInRange("tacz_bane_yell_volume", 1.0, 0.0, 2.0);
         B.pop();
         SPEC = B.build();
     }

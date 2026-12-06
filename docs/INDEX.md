@@ -1,16 +1,16 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.6.0-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.6.1-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 105 файлов, 4415 строк Java.
+Всего: 106 файлов, 4479 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 414 |
+| `faygolover.rpfixes` | 3 | 418 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
 | `faygolover.rpfixes.fix` | 24 | 1400 |
 | `faygolover.rpfixes.mixin` | 1 | 64 |
@@ -25,7 +25,7 @@
 | `faygolover.rpfixes.mixin.csaug` | 1 | 80 |
 | `faygolover.rpfixes.mixin.cuffed` | 2 | 44 |
 | `faygolover.rpfixes.mixin.cufflocks` | 1 | 32 |
-| `faygolover.rpfixes.mixin.customnpcs` | 1 | 25 |
+| `faygolover.rpfixes.mixin.customnpcs` | 2 | 85 |
 | `faygolover.rpfixes.mixin.debuglimits` | 5 | 92 |
 | `faygolover.rpfixes.mixin.effortless` | 1 | 21 |
 | `faygolover.rpfixes.mixin.emotecraft` | 3 | 100 |
@@ -53,7 +53,7 @@
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 245 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 249 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 63 — Свой сетевой канал RP Fixes (с 1.5.4).
 - `RpFixes`, 106 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
@@ -127,6 +127,7 @@
 - `CuffedLockpickMixin`, 32 — Cuffed: взлом отмычкой (навесной замок, дверь камеры и сейф, наручники) — только с особенностью «Взлом».
 
 ### `faygolover.rpfixes.mixin.customnpcs`
+- `NbtBookPrettyMixin`, 60 — Custom NPCs GBPort, клиент: NBT-книжка («Редактировать NBT») открывала редактор одной строкой CompoundTag.toString().
 - `PlayerSoundMixin`, 25 — Custom NPCs, клиент: каждый звук, который играет у игрока (шаги, удары, музыка), уходил серверу SPacketPlayerSound(Plays) — ради скриптового события игрока playSound (~60 пакетов/с от каждого).
 
 ### `faygolover.rpfixes.mixin.debuglimits`
@@ -235,7 +236,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 105.
+Классов без описания: 1 из 106.
 
 ## 3. Подписки на события
 
@@ -286,7 +287,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 57
+- common: `FixesConfig`, вызовов define 58
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -301,13 +302,14 @@
 - `EmoteFixes` → `dev.kosmx.playerAnim.api.IPlayer`
 - `EmoteFixes` → `dev.kosmx.playerAnim.api.layered.AnimationStack`
 - `EmoteFixes` → `traben.entity_model_features.EMFAnimationApi`
+- `NbtBookPrettyMixin` → `noppes.npcs.util.NBTJsonUtil`
 - `FogRendererFrameFeedMixin` → `net.geforcemods.securitycraft.entity.camera.FrameFeedHandler`
 - `FogRendererFrameFeedMixin` → `net.geforcemods.securitycraft.blockentities.FrameBlockEntity`
 - `EffortlessKeys` → `nl.requios.effortlessbuilding.ClientEvents`
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (67):
+Миксины (68):
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
 - `terralith.WorldDimensionsMixin` (mixins) → WorldDimensions.class
@@ -373,6 +375,7 @@
 - `agoodplace.AGoodPlaceLoginMixin` (client) → targets = "nl.enjarai.a_good_place.forge.AGoodPlaceImpl", remap = false
 - `saweapons.PlayerRendererArmPoseMixin` (client) → PlayerRenderer.class
 - `customnpcs.PlayerSoundMixin` (client) → targets = "noppes.npcs.client.ClientEventHandler", remap = false
+- `customnpcs.NbtBookPrettyMixin` (client) → targets = "noppes.npcs.client.gui.GuiNbtBook", remap = false
 - `emotecraft.ClientRepeatMixin` (client) → targets = "io.github.kosmx.emotes.main.network.ClientEmotePlay", remap = false
 - `vanilla.NauseaStretchMixin` (client) → GameRenderer.class
 
