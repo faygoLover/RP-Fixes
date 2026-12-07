@@ -92,6 +92,20 @@ public class RpFixes {
             });
             // Hold My Items: исключить предметы со своим видом в руке — когда все моды загружены.
             modBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent e) -> e.enqueueWork(faygolover.rpfixes.fix.HmiAutoExclude::init));
+            // Встроенный ресурспак поверх модов (3D-модель сигареты Tobacconist и др.).
+            if (mods.isLoaded("tobacconistmod")) {
+                modBus.addListener((net.minecraftforge.event.AddPackFindersEvent e) -> {
+                    if (e.getPackType() != net.minecraft.server.packs.PackType.CLIENT_RESOURCES) return;
+                    java.nio.file.Path path = net.minecraftforge.fml.ModList.get().getModFileById(MODID).getFile().findResource("resourcepacks/rpfixes_models");
+                    net.minecraft.server.packs.repository.Pack pack = net.minecraft.server.packs.repository.Pack.readMetaAndCreate(
+                            "builtin/rpfixes_models", net.minecraft.network.chat.Component.literal("S5: 3D-модели (RP Fixes)"), true,
+                            id -> new net.minecraft.server.packs.PathPackResources(id, path, true),
+                            net.minecraft.server.packs.PackType.CLIENT_RESOURCES,
+                            net.minecraft.server.packs.repository.Pack.Position.TOP,
+                            net.minecraft.server.packs.repository.PackSource.BUILT_IN);
+                    if (pack != null) e.addRepositorySource(add -> add.accept(pack));
+                });
+            }
             MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.fix.HmiAutoExclude::onClientTick);
             // Effortless Building: в сборке игрока без клавиш.
             MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.EffortlessKeys::onClientTick);

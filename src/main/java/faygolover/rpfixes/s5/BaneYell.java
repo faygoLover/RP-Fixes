@@ -43,10 +43,15 @@ final class BaneYell {
 
     private static final Logger LOG = LogUtils.getLogger();
     private static final float RATE = 44100f;
-    private static final long STOP_MS = 250;
+    private static final long STOP_MS = 220;
     private static final int FADE_FRAMES = (int) (RATE * 0.06f);
     private static final int CHUNK = 512;
     private static final int MAX_VOICES = 6;
+    private static final int MAX_YELL_LAYERS = 4;
+    private static final int EDGE_FADE = (int) (RATE * 0.015f);
+    private static final int OVERLAP_MIN_FRAMES = (int) (RATE * 0.17f);
+    private static final int OVERLAP_MAX_FRAMES = (int) (RATE * 0.27f);
+    private static final int TAIL_TRIGGER_FRAMES = (int) (RATE * 0.09f);
 
     /** Фразы по видам: моно, 44,1 кГц, -1..1. */
     private static final Map<String, List<float[]>> CLIPS = new HashMap<>();
@@ -116,12 +121,41 @@ final class BaneYell {
             InputStream in = BaneYell.class.getResourceAsStream("/assets/rpfixes/bane/" + kind + "_" + i + ".wav");
             if (in == null) break;
             try (AudioInputStream ais = AudioSystem.getAudioInputStream(new BufferedInputStream(in))) {
-                out.add(toMono44k(ais));
+                float[] pcm = toMono44k(ais);
+                if (YELL.equals(kind)) pcm = trimAndNormalize(pcm);
+                if (pcm.length > 0) out.add(pcm);
             } catch (Exception ex) {
                 LOG.warn("RP Fixes: голос Погибели, {}_{}.wav не прочитан: {}", kind, i, ex.toString());
             }
         }
         CLIPS.put(kind, out);
+        return out;
+    }
+
+    /** Обрезать тишину по краям клипа ора, нормализовать громкость и смягчить края (15 мс), чтобы не было пауз и щелчков. */
+    private static float[] trimAndNormalize(float[] src) {
+        if (src.length == 0) return src;
+        float peak = 0f;
+        for (float v : src) peak = Math.max(peak, Math.abs(v));
+        if (peak < 1e-4f) return new float[0];
+        float thresh = peak * 0.12f;
+        int start = 0;
+        while (start < src.length && Math.abs(src[start]) < thresh) start++;
+        int end = src.length - 1;
+        while (end > start && Math.abs(src[end]) < thresh) end--;
+        int len = end - start + 1;
+        if (len < 100) return new float[0];
+        float norm = 0.85f / peak;
+        float[] out = new float[len];
+        int fade = Math.min(EDGE_FADE, len / 4);
+        for (int i = 0; i < len; i++) {
+            float v = src[start + i] * norm;
+            if (fade > 0) {
+                if (i < fade) v *= i / (float) fade;
+                else if (i >= len - fade) v *= (len - 1 - i) / (float) fade;
+            }
+            out[i] = v;
+        }
         return out;
     }
 
@@ -187,6 +221,43 @@ final class BaneYell {
             return stop || (loop && System.currentTimeMillis() - lastFire > STOP_MS);
         }
 
+        private static final class Layer {
+            final float[] clip;
+            final float speed;
+            float pos;
+
+            Layer(float[] clip, float speed) {
+                this.clip = clip;
+                this.speed = speed;
+            }
+
+            float next() {
+                int i = (int) pos;
+                if (i >= clip.length) return 0f;
+                float t = pos - i;
+                float a = clip[i];
+                float b = i + 1 < clip.length ? clip[i + 1] : 0f;
+                pos += speed;
+                return a + (b - a) * t;
+            }
+
+            boolean done() {
+                return pos >= clip.length;
+            }
+
+            int remainingFrames() {
+                return Math.max(0, (int) ((clip.length - pos) / speed));
+            }
+        }
+
+        private Layer spawnLayer(int[] lastPick) {
+            int pick = (int) (Math.random() * clips.size());
+            if (clips.size() > 1 && pick == lastPick[0]) pick = (pick + 1) % clips.size();
+            lastPick[0] = pick;
+            float speed = 0.92f + (float) Math.random() * 0.20f;
+            return new Layer(clips.get(pick), speed);
+        }
+
         @Override
         public void run() {
             AudioFormat fmt = new AudioFormat(RATE, 16, 2, true, false);
@@ -197,12 +268,10 @@ final class BaneYell {
                 line.start();
                 byte[] buf = new byte[CHUNK * 4];
                 float cur = gain;
-                int last = -1;
+                int[] last = {-1};
                 int fadeLeft = -1;                  // кадров затухания осталось; -1 — не затухаем
-                while (fadeLeft != 0) {
+                if (!loop) {
                     int pick = (int) (Math.random() * clips.size());
-                    if (clips.size() > 1 && pick == last) pick = (pick + 1) % clips.size();
-                    last = pick;
                     float[] clip = clips.get(pick);
                     int pos = 0;
                     while (pos < clip.length && fadeLeft != 0) {
@@ -223,7 +292,40 @@ final class BaneYell {
                         line.write(buf, 0, n * 4);
                         pos += n;
                     }
-                    if (!loop || silenced()) break;     // разовая фраза кончилась, или ор: не стреляют
+                } else {
+                    // Многослойный непрерывный ор в духе The Bane (BL2): слои накладываются каждые ~0.17–0.27 с без пауз.
+                    List<Layer> layers = new ArrayList<>(MAX_YELL_LAYERS);
+                    layers.add(spawnLayer(last));
+                    int untilNext = OVERLAP_MIN_FRAMES + (int) (Math.random() * (OVERLAP_MAX_FRAMES - OVERLAP_MIN_FRAMES));
+                    while (fadeLeft != 0) {
+                        if (fadeLeft < 0 && silenced()) fadeLeft = FADE_FRAMES;
+                        if (fadeLeft < 0) {
+                            int maxRem = 0;
+                            for (Layer l : layers) maxRem = Math.max(maxRem, l.remainingFrames());
+                            if (layers.isEmpty() || maxRem < TAIL_TRIGGER_FRAMES
+                                    || (untilNext <= 0 && layers.size() < MAX_YELL_LAYERS)) {
+                                layers.add(spawnLayer(last));
+                                untilNext = OVERLAP_MIN_FRAMES + (int) (Math.random() * (OVERLAP_MAX_FRAMES - OVERLAP_MIN_FRAMES));
+                            }
+                        }
+                        int n = fadeLeft > 0 ? Math.min(CHUNK, fadeLeft) : CHUNK;
+                        float tg = gain;
+                        for (int i = 0; i < n; i++) {
+                            float sum = 0f;
+                            for (int j = 0; j < layers.size(); j++) sum += layers.get(j).next();
+                            float s = (float) Math.tanh(sum * 0.65f);
+                            if (fadeLeft > 0) s *= (fadeLeft - i) / (float) FADE_FRAMES;
+                            float k = (i + 1) / (float) n;
+                            float v = s * (cur + (tg - cur) * k);
+                            put(buf, i * 4, v);
+                            put(buf, i * 4 + 2, v);
+                        }
+                        layers.removeIf(Layer::done);
+                        untilNext -= n;
+                        if (fadeLeft > 0) fadeLeft -= n;
+                        cur = tg;
+                        line.write(buf, 0, n * 4);
+                    }
                 }
                 line.drain();
             } catch (Exception ex) {

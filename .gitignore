@@ -5,3 +5,9 @@ out/
 *.log
 .idea/
 libs/
+
+# Eclipse / Java LS
+bin/
+.classpath
+.project
+.settings/
