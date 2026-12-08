@@ -1,16 +1,16 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.3-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.4-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 108 файлов, 5019 строк Java.
+Всего: 109 файлов, 5061 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 462 |
+| `faygolover.rpfixes` | 3 | 465 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
 | `faygolover.rpfixes.fix` | 24 | 1400 |
 | `faygolover.rpfixes.mixin` | 1 | 64 |
@@ -29,7 +29,7 @@
 | `faygolover.rpfixes.mixin.debuglimits` | 5 | 92 |
 | `faygolover.rpfixes.mixin.effortless` | 1 | 21 |
 | `faygolover.rpfixes.mixin.emotecraft` | 3 | 100 |
-| `faygolover.rpfixes.mixin.farmandcharm` | 1 | 34 |
+| `faygolover.rpfixes.mixin.farmandcharm` | 2 | 73 |
 | `faygolover.rpfixes.mixin.figura` | 1 | 23 |
 | `faygolover.rpfixes.mixin.glowsticks` | 4 | 91 |
 | `faygolover.rpfixes.mixin.ihs` | 1 | 67 |
@@ -53,7 +53,7 @@
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 267 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 270 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 63 — Свой сетевой канал RP Fixes (с 1.5.4).
 - `RpFixes`, 132 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
@@ -146,6 +146,7 @@
 - `EmoteServerNetworkAccess` (interface), 15 — Emotecraft 2.2.7, сервер: разослать пакет всем, кто видит игрока (кроме него).
 
 ### `faygolover.rpfixes.mixin.farmandcharm`
+- `PetBowlLastFoodMixin`, 39 — farm_and_charm 1.0.14, PetBowlBlock.use: мод сперва забирает корм из руки, а потом кладёт в миску «предмет из руки».
 - `SaturationSyncMixin`, 34 — farm_and_charm, PacketHandler.sendSaturationSync: каждая корова, овца, свинья и курица каждый тик слала свою сытость ВСЕМ игрокам измерения (животные × игроки × 20; всплески у ферм).
 
 ### `faygolover.rpfixes.mixin.figura`
@@ -238,7 +239,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 108.
+Классов без описания: 1 из 109.
 
 ## 3. Подписки на события
 
@@ -291,7 +292,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 62
+- common: `FixesConfig`, вызовов define 63
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -313,7 +314,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (68):
+Миксины (69):
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
 - `terralith.WorldDimensionsMixin` (mixins) → WorldDimensions.class
@@ -351,6 +352,7 @@
 - `clanginghowl.MovingSyncMixin` (mixins) → targets = "com.mongoose.clanginghowl.common.events.CHEvents", remap = false
 - `clanginghowl.AirTicksSyncMixin` (mixins) → targets = "com.mongoose.clanginghowl.common.capabilities.CHCapHelper", remap = false
 - `farmandcharm.SaturationSyncMixin` (mixins) → targets = "net.satisfy.farm_and_charm.core.network.PacketHandler", remap = false
+- `farmandcharm.PetBowlLastFoodMixin` (mixins) → PetBowlBlock.class, remap = false
 - `carryon.LostPassengerMixin` (mixins) → PlacementHandler.class, remap = false
 - `salocks.SaLockpickMixin` (mixins) → targets = "com.ogaba.sa_decor.common.loot.DecorLockpickManager", remap = false
 - `cufflocks.CuffedLockpickMixin` (mixins) → CuffedAPI.Networking.class, remap = false

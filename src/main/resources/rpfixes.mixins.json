@@ -43,6 +43,7 @@
     "clanginghowl.MovingSyncMixin",
     "clanginghowl.AirTicksSyncMixin",
     "farmandcharm.SaturationSyncMixin",
+    "farmandcharm.PetBowlLastFoodMixin",
     "carryon.LostPassengerMixin",
     "salocks.SaLockpickMixin",
     "cufflocks.CuffedLockpickMixin",

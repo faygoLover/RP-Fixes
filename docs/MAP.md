@@ -90,6 +90,9 @@
   фразы перезарядки/убрал — с громкостью игры (общая × «Игроки», как ружья TaCZ). Ключ `tacz_bane_yell_distance` убран.
 - 1.7.3: ор Погибели — до 4 наложенных слоёв без пауз (`BaneYell.spawnLayer`). Встроенный клиентский ресурспак
   `resources/resourcepacks/rpfixes_models` (3D-модель сигареты Tobacconist), подключается в `RpFixes`, если мод стоит.
+- 1.7.4: `farm_and_charm_pet_bowl_last_food` — последняя порция корма не пропадает в миске (миксин `farmandcharm/PetBowlLastFoodMixin`).
+  Сигарета во рту: вид `fixed` моделей `rpfixes_models` — фильтр (z = 16 модели) у рта, огонёк наружу; им же рисует рот
+  Tobacconist (`MouthCurioLayer`) и рамка для предметов.
 - 1.5.11: `tacz_no_casing_guns` (ружья без гильз TaCZ Tactical Breaching, миксин `breaching/NoCasingMixin`).
   Коллизия ХИС (`glowsticks.*NoCollisionMixin`) перенесена из клиентских миксинов в общие: на сервере коллизия была,
   игрока дёргало и замедляло.
