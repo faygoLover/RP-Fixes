@@ -101,6 +101,7 @@
   `tacz:ak47,x,y,z,rx,ry,rz,размер,слот` (сотые блока, градусы, проценты). Этот файл и есть пресет игрока.
 - 1.7.6: `figura_game_login_host` (клиент: для какого бэкенда, пусто — выключено), `figura_login_bridge` (сервер: адрес скрипта
   входа `S5 Packs/panel/sculptor/s5figura_auth.py`, пусто — выключено).
+- 1.7.7: `zerocontact_plate_rollback` — безопасный возврат бронеплиты/маски при снятии плитника/шлема (`fix/ZeroContactPlateRollback`, `mixin/zerocontact/PlateRollbackMixin`), убирает дюп при полном инвентаре.
 - 1.5.11: `tacz_no_casing_guns` (ружья без гильз TaCZ Tactical Breaching, миксин `breaching/NoCasingMixin`).
   Коллизия ХИС (`glowsticks.*NoCollisionMixin`) перенесена из клиентских миксинов в общие: на сервере коллизия была,
   игрока дёргало и замедляло.

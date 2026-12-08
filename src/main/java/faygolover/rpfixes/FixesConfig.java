@@ -44,6 +44,7 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.BooleanValue MEK_EXPLOSIVES_TIMER_LOCAL;
     public static final ForgeConfigSpec.BooleanValue CSAUG_ON_CHANGE;
     public static final ForgeConfigSpec.BooleanValue ZEROCONTACT_STAMINA_ON_CHANGE;
+    public static final ForgeConfigSpec.BooleanValue ZEROCONTACT_PLATE_ROLLBACK;
     public static final ForgeConfigSpec.BooleanValue TEAM_REJOIN_NOOP;
     public static final ForgeConfigSpec.DoubleValue NAUSEA_STRETCH;
     public static final ForgeConfigSpec.DoubleValue EMOTE_STOP_DISTANCE;
@@ -178,6 +179,9 @@ public final class FixesConfig {
         ZEROCONTACT_STAMINA_ON_CHANGE = B.comment("ZeroContact, сервер: выносливость игроку — только когда её значение или «вкл/выкл» изменились",
                         "(было: каждый тик, и при выключенной выносливости ZeroContact тоже).")
                 .define("zerocontact_stamina_on_change", true);
+        ZEROCONTACT_PLATE_ROLLBACK = B.comment("ZeroContact, сервер: безопасный возврат бронеплиты/маски при снятии плитника/шлема — сначала очистить",
+                        "слот Curios, потом вернуть копию игроку (без этого при полном инвентаре плита выпадала копиями каждый тик).")
+                .define("zerocontact_plate_rollback", true);
         TEAM_REJOIN_NOOP = B.comment("Ванилла: «добавить в команду» того, кто уже в ней, ничего не делает (было: вывод и повторный вход — два",
                         "пакета всем игрокам; SCP: Overtime делает так каждый тик для шлемов SCP-178 и ПНВ, Mal-O, существ SCP-178).")
                 .define("team_rejoin_noop", true);

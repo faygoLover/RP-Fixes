@@ -1,18 +1,18 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.6-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.7-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 118 файлов, 5739 строк Java.
+Всего: 120 файлов, 5792 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 518 |
+| `faygolover.rpfixes` | 3 | 522 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
-| `faygolover.rpfixes.fix` | 27 | 1806 |
+| `faygolover.rpfixes.fix` | 28 | 1833 |
 | `faygolover.rpfixes.mixin` | 1 | 65 |
 | `faygolover.rpfixes.mixin.agoodplace` | 1 | 25 |
 | `faygolover.rpfixes.mixin.anomaly` | 1 | 20 |
@@ -48,13 +48,13 @@
 | `faygolover.rpfixes.mixin.walkers` | 1 | 18 |
 | `faygolover.rpfixes.mixin.weaponmaster` | 3 | 155 |
 | `faygolover.rpfixes.mixin.worldedit` | 2 | 48 |
-| `faygolover.rpfixes.mixin.zerocontact` | 1 | 22 |
+| `faygolover.rpfixes.mixin.zerocontact` | 2 | 44 |
 | `faygolover.rpfixes.s5` | 11 | 1012 |
 
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 281 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 285 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 105 — Свой сетевой канал RP Fixes (с 1.5.4).
 - `RpFixes`, 132 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
@@ -88,6 +88,7 @@
 - `WalkersCooldownSync`, 31 — Walkers: откат способности уходит игроку, только когда изменился (грузится только при установленном Walkers).
 - `WeaponMasterGuns`, 242 — Weapon Master (YDM) 4.2.3 + TaCZ 1.2.0, клиент: стволы из хотбара видны на теле.
 - `WorldEditLazyStates`, 95 — Ленивые состояния блоков WorldEdit.
+- `ZeroContactPlateRollback`, 27 — ZeroContact: при снятии разгрузки/плитника ArmorUnEquippedHelper.rollBackItem зовёт Inventory.placeItemBackInInventory(stack) прямо на стеке из слота Curios.
 - `ZeroContactSync`, 56 — ZeroContact: последнее отправленное игроку значение выносливости и её «вкл/выкл».
 
 ### `faygolover.rpfixes.mixin`
@@ -236,6 +237,7 @@
 - `WorldEditingCapabilityMixin`, 26 — Capability.WORLD_EDITING.ready() (анонимный класс Capability$4) при старте сервера строит и регистрирует все состояния всех блоков — в сборке их ~769 тыс., это ~3 ГБ кучи.
 
 ### `faygolover.rpfixes.mixin.zerocontact`
+- `PlateRollbackMixin`, 22 — ZeroContact: безопасный возврат бронеплиты/маски при снятии плитника/шлема без дюпа при полном инвентаре.
 - `StaminaSyncMixin`, 22 — ZeroContact: PlayerStamina.staminaTick шлёт игроку выносливость каждый тик — и когда его выносливость выключена (staminaState = false, у нас своя RP Stamina).
 
 ### `faygolover.rpfixes.s5`
@@ -251,7 +253,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 118.
+Классов без описания: 1 из 120.
 
 ## 3. Подписки на события
 
@@ -306,7 +308,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 66
+- common: `FixesConfig`, вызовов define 67
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -328,7 +330,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (75):
+Миксины (76):
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
 - `terralith.WorldDimensionsMixin` (mixins) → WorldDimensions.class
@@ -353,6 +355,7 @@
 - `mcreator.MekTimersMixin` (mixins) → targets = "net.mcreator.mekanismexplosives.procedures.TimersProcedure", remap = false
 - `csaug.OrganDataMixin` (mixins) → targets = "net.corespring.csaugmentations.Capability.OrganCap$OrganData", remap = false
 - `zerocontact.StaminaSyncMixin` (mixins) → targets = "net.zerocontact.network.ModMessages", remap = false
+- `zerocontact.PlateRollbackMixin` (mixins) → targets = "net.zerocontact.events.ArmorUnEquippedHelper", remap = false
 - `vanilla.TeamRejoinMixin` (mixins) → Scoreboard.class
 - `emotecraft.EmoteServerNetworkAccess` (mixins) → targets = "io.github.kosmx.emotes.forge.network.ServerNetwork", remap = false
 - `saweapons.CompoundBowServerStateAccess` (mixins) → targets = "com.ogaba.sa_combat.combat.weapon.CompoundBowServerState", remap = false

@@ -30,6 +30,7 @@
     "mcreator.MekTimersMixin",
     "csaug.OrganDataMixin",
     "zerocontact.StaminaSyncMixin",
+    "zerocontact.PlateRollbackMixin",
     "vanilla.TeamRejoinMixin",
     "emotecraft.EmoteServerNetworkAccess",
     "saweapons.CompoundBowServerStateAccess",
