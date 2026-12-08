@@ -32,6 +32,8 @@
 - **трафик «только при изменении»:** `McreatorSync`, `ScpoTicks` (SCP: Overtime), `CraftedCoreSync`, `CsAugSync`,
   `SbwSync`, `ZeroContactSync`, `FarmCharmSync`, `WalkersCooldownSync`, `BlockSyncOnChange`;
 - **анимации и эмоции:** `EmoteFixes`, `EmoteStale`, `EmoteConfigRetry`, `LazyBends`, `CuffedEmotes`, `HmiAutoExclude`;
+- **бэкенд Figura S5:** `FiguraLoginClient` (клиент) + `FiguraGameLogin` (сервер): вход без аккаунта Ely.by или Mojang через
+  игровой сервер, аватары игроков с offline UUID;
 - **вход на сервер и миры:** `AGoodPlaceTags`, `WorldEditLazyStates`;
 - **правила сервера S5** (пакет `s5`): `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`,
   `PerkLocks`, `LsoThermometerHud`, `TerralithIntro`, `TaczMisfire` (осечка и «один заряд» у ружей TaCZ из списков
@@ -97,6 +99,8 @@
   миксины `mixin/weaponmaster`). Начало — положения авторов ружейных паков (`hotbar_show`, `offhand_show`), поверх — окно
   Weapon Master. Личные настройки по id ствола лежат у игрока в `config/weaponmaster_ydm-common.toml`, ключ `uniqueitems`:
   `tacz:ak47,x,y,z,rx,ry,rz,размер,слот` (сотые блока, градусы, проценты). Этот файл и есть пресет игрока.
+- 1.7.6: `figura_game_login_host` (клиент: для какого бэкенда, пусто — выключено), `figura_login_bridge` (сервер: адрес скрипта
+  входа `S5 Packs/panel/sculptor/s5figura_auth.py`, пусто — выключено).
 - 1.5.11: `tacz_no_casing_guns` (ружья без гильз TaCZ Tactical Breaching, миксин `breaching/NoCasingMixin`).
   Коллизия ХИС (`glowsticks.*NoCollisionMixin`) перенесена из клиентских миксинов в общие: на сервере коллизия была,
   игрока дёргало и замедляло.
@@ -104,6 +108,10 @@
 ## 8. Сеть
 
 Свой канал `FixesNet` (с 1.5.4) — для заплаток, которым нужно сообщение между клиентом и сервером.
+Пакеты: 0 `BowPose` (клиенту), 1 `FiguraLogin` (серверу), 2 `FiguraLoginReply` (клиенту).
+
+Вход в Figura: клиент берёт у бэкенда номер входа → обычный `joinServer` не прошёл → `FiguraLogin` игровому серверу → сервер
+шлёт `POST /confirm` (ник из соединения, номер) скрипту входа на 127.0.0.1 → `FiguraLoginReply` → Figura идёт за токеном.
 
 ## 9. Ловушки
 
@@ -113,6 +121,9 @@
   проверять по логу, что заплатки на месте (план общего отчёта совместимости — `_family/refactor`, T8.4).
 - **Заплатки привязаны к версиям чужих модов** (в описании класса обычно указано, к какой). Обновление мода в
   сборке — повод перечитать его заплатку.
+- **Вход Figura привязан к Figura 0.1.6:** миксин целится в `AuthHandler.lambda$auth$0`, имя лямбды может смениться с версией.
+  Там же две проверки `UUID.version() != 4` (`NetworkStuff.checkUUID`, `EntityUtils.checkInvalidPlayer`): без заплатки чужие
+  аватары на offline-сервере не запрашиваются вообще.
 - **Меню-терминал S5 чинится не здесь** (`Menu Concepts/fm/gen.py`).
 - **Осечка TaCZ привязана к TaCZ 1.1.8:** события `GunReloadEvent`/`GunShootEvent`/`GunFireEvent`, флаг «шарик в
   стволе» и пакет `ServerMessageSound`. Ружью из списка нужен затвор `manual_action` (повторный взвод — штатный bolt) и

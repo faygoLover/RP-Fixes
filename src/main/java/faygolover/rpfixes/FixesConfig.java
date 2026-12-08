@@ -26,6 +26,8 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.BooleanValue TERRALITH_NO_INTRO;
     public static final ForgeConfigSpec.BooleanValue EFFORTLESS_QUIET;
     public static final ForgeConfigSpec.BooleanValue FIGURA_INVENTORY_SCISSOR;
+    public static final ForgeConfigSpec.ConfigValue<String> FIGURA_GAME_LOGIN_HOST;
+    public static final ForgeConfigSpec.ConfigValue<String> FIGURA_LOGIN_BRIDGE;
     public static final ForgeConfigSpec.BooleanValue ANOMALY_OWN_POST_EFFECT;
     public static final ForgeConfigSpec.BooleanValue PLAYER_DEBUG_LIMITS;
     public static final ForgeConfigSpec.BooleanValue BREACHING_KEEP_LIGHTS;
@@ -267,6 +269,11 @@ public final class FixesConfig {
                 .define("tacz_bane_yell", true);
         TACZ_BANE_YELL_VOLUME = B.comment("TaCZ, клиент: громкость ора Погибели у стрелка, мимо громкости игры (1 — как в файле).")
                 .defineInRange("tacz_bane_yell_volume", 1.0, 0.0, 2.0);
+        FIGURA_GAME_LOGIN_HOST = B.comment("Figura, клиент: адрес своего бэкенда (server_ip в figura.json). Для него вход без аккаунта Ely.by или Mojang",
+                        "подтверждает игровой сервер, и грузятся аватары игроков с offline UUID. Пусто — выключено.")
+                .define("figura_game_login_host", "figura.departmentmc.ru");
+        FIGURA_LOGIN_BRIDGE = B.comment("Figura, сервер: куда передать подтверждение входа (s5figura_auth.py на той же машине). Пусто — выключено.")
+                .define("figura_login_bridge", "http://127.0.0.1:6666/confirm");
         B.pop();
         SPEC = B.build();
     }

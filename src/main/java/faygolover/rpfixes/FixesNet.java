@@ -31,6 +31,48 @@ public final class FixesNet {
     public static void init() {
         CHANNEL.registerMessage(0, BowPose.class, BowPose::encode, BowPose::decode, BowPose::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(1, FiguraLogin.class, FiguraLogin::encode, FiguraLogin::decode, FiguraLogin::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(2, FiguraLoginReply.class, FiguraLoginReply::encode, FiguraLoginReply::decode, FiguraLoginReply::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+    }
+
+    /** Figura: клиент просит сервер подтвердить вход на наш бэкенд ({@code fix/FiguraGameLogin}). */
+    public record FiguraLogin(String loginId) {
+        static void encode(FiguraLogin m, FriendlyByteBuf buf) {
+            buf.writeUtf(m.loginId, 64);
+        }
+
+        static FiguraLogin decode(FriendlyByteBuf buf) {
+            return new FiguraLogin(buf.readUtf(64));
+        }
+
+        static void handle(FiguraLogin m, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer sp = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (sp != null) faygolover.rpfixes.fix.FiguraGameLogin.onRequest(sp, m.loginId);
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Figura: ответ сервера на {@link FiguraLogin}. */
+    public record FiguraLoginReply(String loginId, boolean ok) {
+        static void encode(FiguraLoginReply m, FriendlyByteBuf buf) {
+            buf.writeUtf(m.loginId, 64);
+            buf.writeBoolean(m.ok);
+        }
+
+        static FiguraLoginReply decode(FriendlyByteBuf buf) {
+            return new FiguraLoginReply(buf.readUtf(64), buf.readBoolean());
+        }
+
+        static void handle(FiguraLoginReply m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> {
+                if (FMLEnvironment.dist.isClient()) faygolover.rpfixes.fix.FiguraLoginClient.onReply(m.loginId, m.ok);
+            });
+            ctx.get().setPacketHandled(true);
+        }
     }
 
     public static boolean has(ServerPlayer sp) {

@@ -1,18 +1,18 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.5-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.6-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 113 файлов, 5463 строк Java.
+Всего: 118 файлов, 5739 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 469 |
+| `faygolover.rpfixes` | 3 | 518 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
-| `faygolover.rpfixes.fix` | 25 | 1642 |
+| `faygolover.rpfixes.fix` | 27 | 1806 |
 | `faygolover.rpfixes.mixin` | 1 | 65 |
 | `faygolover.rpfixes.mixin.agoodplace` | 1 | 25 |
 | `faygolover.rpfixes.mixin.anomaly` | 1 | 20 |
@@ -30,7 +30,7 @@
 | `faygolover.rpfixes.mixin.effortless` | 1 | 21 |
 | `faygolover.rpfixes.mixin.emotecraft` | 3 | 100 |
 | `faygolover.rpfixes.mixin.farmandcharm` | 2 | 73 |
-| `faygolover.rpfixes.mixin.figura` | 1 | 23 |
+| `faygolover.rpfixes.mixin.figura` | 4 | 86 |
 | `faygolover.rpfixes.mixin.glowsticks` | 4 | 91 |
 | `faygolover.rpfixes.mixin.ihs` | 1 | 67 |
 | `faygolover.rpfixes.mixin.mcreator` | 6 | 129 |
@@ -54,8 +54,8 @@
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 274 — Конфиг RP Fixes: config/rpfixes-common.toml.
-- `FixesNet`, 63 — Свой сетевой канал RP Fixes (с 1.5.4).
+- `FixesConfig`, 281 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesNet`, 105 — Свой сетевой канал RP Fixes (с 1.5.4).
 - `RpFixes`, 132 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
 ### `faygolover.rpfixes.compat`
@@ -75,7 +75,9 @@
 - `EmoteFixes`, 57 — Эмоции Emotecraft и анимации RP Sports (player-animation-lib) с Fresh Animations (Entity Model Features): обе стороны двигают модель игрока, и EMF перекладывает части поверх эмоции — персонаж садится «раком», заваливается набок (н…
 - `EmoteStale`, 106 — Emotecraft, сервер: зацикленная эмоция (лечь, сесть) считается играющей, пока от игрока не придёт «стоп».
 - `FarmCharmSync`, 32 — farm_and_charm: сытость животного — при смене и раз в 10 с, только тем, у кого загружен его чанк.
+- `FiguraGameLogin`, 76 — Figura: вход на наш бэкенд через игровой сервер, сторона сервера (клиент — FiguraLoginClient).
 - `FiguraInventoryScissor`, 28 — Figura 0.1.5 рисует игрока в окне инвентаря сама и обрезает его рамкой (x-15, y-39)…(x+17, y+4) — это окошко творческого инвентаря (там size = 20).
+- `FiguraLoginClient`, 88 — Figura 0.1.6, клиент, только для нашего бэкенда (figura_game_login_host): вход: не прошёл через Ely.by или Mojang (офлайн-профиль) — подтвердить через игровой сервер (FiguraGameLogin); UUID версии 3: сервер S5 в offline-mode, у вс…
 - `HmiAutoExclude`, 135 — Hold My Items рисует руку и предмет в 1-м лице по-своему и спорит с модами, у которых свой вид предмета в руке (оружие TaCZ/Superb Warfare/LesRaisins, предметы GeckoLib и т.п.).
 - `LazyBends`, 9 — Часть тела, которую сейчас ставит эмоция (AnimationApplier.updatePart), — для направления сгиба в BendHelperMixin.
 - `McreatorSync`, 55 — Моды MCreator (SCP: Overtime, Mekanism Explosives): переменные игрока (syncPlayerVariables) и мира (syncData — всем игрокам сервера или измерения) процедуры шлют каждый тик, даже если ничего не поменялось.
@@ -152,6 +154,9 @@
 - `SaturationSyncMixin`, 34 — farm_and_charm, PacketHandler.sendSaturationSync: каждая корова, овца, свинья и курица каждый тик слала свою сытость ВСЕМ игрокам измерения (животные × игроки × 20; всплески у ферм).
 
 ### `faygolover.rpfixes.mixin.figura`
+- `AuthHandlerGameLoginMixin`, 23 — Figura: вход без аккаунта Ely.by или Mojang — через игровой сервер, см.
+- `EntityUtilsOfflineUuidMixin`, 20 — Figura: игрок с offline UUID — настоящий игрок, см.
+- `NetworkStuffOfflineUuidMixin`, 20 — Figura: запросы и подписки по offline UUID не отбрасываются, см.
 - `UIHelperInventoryScissorMixin`, 23 — Figura: рамка игрока в инвентаре выживания — как у ванилы — см.
 
 ### `faygolover.rpfixes.mixin.glowsticks`
@@ -246,7 +251,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 113.
+Классов без описания: 1 из 118.
 
 ## 3. Подписки на события
 
@@ -285,6 +290,8 @@
 
 Канал: `faygolover/rpfixes/FixesNet.java`, имя `main`, версия протокола `не объявлена константой`.
 - `BowPose` (направление не указано в регистрации)
+- `FiguraLogin` (направление не указано в регистрации)
+- `FiguraLoginReply` (направление не указано в регистрации)
 
 Классы с обработчиками пакетов (1): `FixesNet`.
 
@@ -299,7 +306,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 64
+- common: `FixesConfig`, вызовов define 66
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -321,7 +328,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (72):
+Миксины (75):
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
 - `terralith.WorldDimensionsMixin` (mixins) → WorldDimensions.class
@@ -373,6 +380,9 @@
 - `cuffed.AnimationApplierCuffedMixin` (client) → AnimationApplier.class, remap = false
 - `securitycraft.FogRendererFrameFeedMixin` (client) → FogRenderer.class
 - `figura.UIHelperInventoryScissorMixin` (client) → targets = "org.figuramc.figura.utils.ui.UIHelper", remap = false
+- `figura.AuthHandlerGameLoginMixin` (client) → targets = "org.figuramc.figura.backend2.AuthHandler", remap = false
+- `figura.NetworkStuffOfflineUuidMixin` (client) → targets = "org.figuramc.figura.backend2.NetworkStuff", remap = false
+- `figura.EntityUtilsOfflineUuidMixin` (client) → targets = "org.figuramc.figura.utils.EntityUtils", remap = false
 - `anomaly.PlayerCanSeeAnomalyPostEffectMixin` (client) → targets = "net.mcreator.anomalyrephased.procedures.PlayerCanSeeAnomalyProcedure", remap = false
 - `debuglimits.DebugRendererAccess` (client) → DebugRenderer.class
 - `debuglimits.KeyboardDebugKeysMixin` (client) → KeyboardHandler.class
