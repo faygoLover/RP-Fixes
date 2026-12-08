@@ -59,6 +59,7 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.BooleanValue CLANGINGHOWL_QUIET;
     public static final ForgeConfigSpec.BooleanValue FARMCHARM_SATURATION_ON_CHANGE;
     public static final ForgeConfigSpec.BooleanValue FARMCHARM_PET_BOWL_LAST_FOOD;
+    public static final ForgeConfigSpec.BooleanValue WEAPONMASTER_TACZ_GUNS;
     public static final ForgeConfigSpec.BooleanValue CARRYON_LOST_PASSENGER;
     public static final ForgeConfigSpec.BooleanValue EMOTE_CONFIG_RETRY;
     public static final ForgeConfigSpec.BooleanValue EMOTE_NO_CLIENT_REPEAT;
@@ -221,6 +222,9 @@ public final class FixesConfig {
                 .define("farm_and_charm_saturation_on_change", true);
         FARMCHARM_PET_BOWL_LAST_FOOD = B.comment("farm_and_charm, сервер: последняя порция корма из руки ложится в миску (было: пропадала, миска оставалась пустой).")
                 .define("farm_and_charm_pet_bowl_last_food", true);
+        WEAPONMASTER_TACZ_GUNS = B.comment("Weapon Master + TaCZ, клиент: стволы из хотбара видны на теле (длинные на спине, пистолеты на бедре).",
+                        "Двигать и прятать — в окне самого Weapon Master.")
+                .define("weaponmaster_tacz_guns", true);
         CARRYON_LOST_PASSENGER = B.comment("Carry On, сервер: несёт игрока, а пассажира уже нет (вышел, слез, телепортирован) — при ПКМ по сущности ношу",
                         "сбросить (было: NPE в tryStackEntity, и несущий «нёс пустоту», не мог ничего поднять).")
                 .define("carryon_lost_passenger", true);

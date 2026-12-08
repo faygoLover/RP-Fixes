@@ -79,6 +79,9 @@
     "customnpcs.PlayerSoundMixin",
     "customnpcs.NbtBookPrettyMixin",
     "emotecraft.ClientRepeatMixin",
-    "vanilla.NauseaStretchMixin"
+    "vanilla.NauseaStretchMixin",
+    "weaponmaster.OwnGunsMixin",
+    "weaponmaster.OthersGunsMixin",
+    "weaponmaster.UniqueItemScreenMixin"
   ]
 }

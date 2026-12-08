@@ -50,7 +50,7 @@
 | `s5` | правила и вкус сервера S5 — не исправления ошибок, а решения сервера | `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`, `LsoThermometerHud`, `TerralithIntro`, `PerkLocks`, `TaczMisfire` |
 | `compat` | мягкая связь с FL Render | `FlRenderCompat` |
 | `mixin` | плагин: применять ли миксин | `RpFixesMixinPlugin` |
-| `mixin.<мод>` | миксины, сгруппированные по чужому моду: `agoodplace`, `anomaly`, `bendy`, `breaching`, `butchery`, `carryon`, `clanginghowl`, `craftedcore`, `csaug`, `cuffed`, `cufflocks`, `customnpcs`, `debuglimits`, `effortless`, `emotecraft`, `farmandcharm`, `figura`, `glowsticks`, `ihs`, `mcreator`, `remorphed`, `saflashlight`, `salocks`, `saweapons`, `sbw`, `scpo`, `securitycraft`, `simpleradio`, `terralith`, `tips`, `vanilla`, `walkers`, `worldedit`, `zerocontact` | имя пакета = чужой мод |
+| `mixin.<мод>` | миксины, сгруппированные по чужому моду: `agoodplace`, `anomaly`, `bendy`, `breaching`, `butchery`, `carryon`, `clanginghowl`, `craftedcore`, `csaug`, `cuffed`, `cufflocks`, `customnpcs`, `debuglimits`, `effortless`, `emotecraft`, `farmandcharm`, `figura`, `glowsticks`, `ihs`, `mcreator`, `remorphed`, `saflashlight`, `salocks`, `saweapons`, `sbw`, `scpo`, `securitycraft`, `simpleradio`, `terralith`, `tips`, `vanilla`, `walkers`, `weaponmaster`, `worldedit`, `zerocontact` | имя пакета = чужой мод |
 
 ## 4. Хочу добавить… — рецепты
 
@@ -93,6 +93,10 @@
 - 1.7.4: `farm_and_charm_pet_bowl_last_food` — последняя порция корма не пропадает в миске (миксин `farmandcharm/PetBowlLastFoodMixin`).
   Сигарета во рту: вид `fixed` моделей `rpfixes_models` — фильтр (z = 16 модели) у рта, огонёк наружу; им же рисует рот
   Tobacconist (`MouthCurioLayer`) и рамка для предметов.
+- 1.7.5: `weaponmaster_tacz_guns` (клиент) — стволы TaCZ из хотбара на теле через Weapon Master (`fix/WeaponMasterGuns`,
+  миксины `mixin/weaponmaster`). Начало — положения авторов ружейных паков (`hotbar_show`, `offhand_show`), поверх — окно
+  Weapon Master. Личные настройки по id ствола лежат у игрока в `config/weaponmaster_ydm-common.toml`, ключ `uniqueitems`:
+  `tacz:ak47,x,y,z,rx,ry,rz,размер,слот` (сотые блока, градусы, проценты). Этот файл и есть пресет игрока.
 - 1.5.11: `tacz_no_casing_guns` (ружья без гильз TaCZ Tactical Breaching, миксин `breaching/NoCasingMixin`).
   Коллизия ХИС (`glowsticks.*NoCollisionMixin`) перенесена из клиентских миксинов в общие: на сервере коллизия была,
   игрока дёргало и замедляло.

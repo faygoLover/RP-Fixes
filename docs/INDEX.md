@@ -1,19 +1,19 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.4-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.5-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 109 файлов, 5061 строк Java.
+Всего: 113 файлов, 5463 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 465 |
+| `faygolover.rpfixes` | 3 | 469 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
-| `faygolover.rpfixes.fix` | 24 | 1400 |
-| `faygolover.rpfixes.mixin` | 1 | 64 |
+| `faygolover.rpfixes.fix` | 25 | 1642 |
+| `faygolover.rpfixes.mixin` | 1 | 65 |
 | `faygolover.rpfixes.mixin.agoodplace` | 1 | 25 |
 | `faygolover.rpfixes.mixin.anomaly` | 1 | 20 |
 | `faygolover.rpfixes.mixin.bendy` | 2 | 67 |
@@ -46,6 +46,7 @@
 | `faygolover.rpfixes.mixin.tips` | 1 | 35 |
 | `faygolover.rpfixes.mixin.vanilla` | 2 | 52 |
 | `faygolover.rpfixes.mixin.walkers` | 1 | 18 |
+| `faygolover.rpfixes.mixin.weaponmaster` | 3 | 155 |
 | `faygolover.rpfixes.mixin.worldedit` | 2 | 48 |
 | `faygolover.rpfixes.mixin.zerocontact` | 1 | 22 |
 | `faygolover.rpfixes.s5` | 11 | 1012 |
@@ -53,7 +54,7 @@
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 270 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 274 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 63 — Свой сетевой канал RP Fixes (с 1.5.4).
 - `RpFixes`, 132 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
@@ -83,11 +84,12 @@
 - `SbwSync`, 23 — Superb Warfare: положения и «свой/чужой» союзников нужны только тактической карте у того, на ком терминал.
 - `ScpoTicks`, 246 — SCP: Overtime 2.1 (MCreator): процедуры, которые каждый тик выполняли команды или слали пакеты всем.
 - `WalkersCooldownSync`, 31 — Walkers: откат способности уходит игроку, только когда изменился (грузится только при установленном Walkers).
+- `WeaponMasterGuns`, 242 — Weapon Master (YDM) 4.2.3 + TaCZ 1.2.0, клиент: стволы из хотбара видны на теле.
 - `WorldEditLazyStates`, 95 — Ленивые состояния блоков WorldEdit.
 - `ZeroContactSync`, 56 — ZeroContact: последнее отправленное игроку значение выносливости и её «вкл/выкл».
 
 ### `faygolover.rpfixes.mixin`
-- `RpFixesMixinPlugin`, 64 — Вставки в чужие моды применяются, только если этот мод есть в сборке (иначе Mixin ругался бы на отсутствующие цели).
+- `RpFixesMixinPlugin`, 65 — Вставки в чужие моды применяются, только если этот мод есть в сборке (иначе Mixin ругался бы на отсутствующие цели).
 
 ### `faygolover.rpfixes.mixin.agoodplace`
 - `AGoodPlaceLoginMixin`, 25 — A Good Place 1.2.8, клиент: на входе на сервер мод разбирает свои списки блоков с тегами, а теги сервер шлёт позже.
@@ -219,6 +221,11 @@
 ### `faygolover.rpfixes.mixin.walkers`
 - `AbilityCooldownSyncMixin`, 18 — Walkers 5.8.x: откат способности шлётся игроку каждый тик (PlayerEntityTickMixin) — теперь только когда он изменился.
 
+### `faygolover.rpfixes.mixin.weaponmaster`
+- `OthersGunsMixin`, 58 — Weapon Master, клиент: стволы TaCZ на других игроках.
+- `OwnGunsMixin`, 49 — Weapon Master, клиент: стволы TaCZ на своём теле.
+- `UniqueItemScreenMixin`, 48 — Weapon Master, клиент: в окне личных настроек предмета имя ствола уже вписано (первый ствол хотбара, который не в руке), а новая строка сразу получает его слот.
+
 ### `faygolover.rpfixes.mixin.worldedit`
 - `WeBlockStateMixin`, 22 — Состояния одного типа блока построены (лениво, при первом обращении) — регистрируем их ID, как раньше делал ready().
 - `WorldEditingCapabilityMixin`, 26 — Capability.WORLD_EDITING.ready() (анонимный класс Capability$4) при старте сервера строит и регистрирует все состояния всех блоков — в сборке их ~769 тыс., это ~3 ГБ кучи.
@@ -239,7 +246,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 109.
+Классов без описания: 1 из 113.
 
 ## 3. Подписки на события
 
@@ -292,7 +299,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 63
+- common: `FixesConfig`, вызовов define 64
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -314,7 +321,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (69):
+Миксины (72):
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
 - `terralith.WorldDimensionsMixin` (mixins) → WorldDimensions.class
@@ -384,6 +391,9 @@
 - `customnpcs.NbtBookPrettyMixin` (client) → targets = "noppes.npcs.client.gui.GuiNbtBook", remap = false
 - `emotecraft.ClientRepeatMixin` (client) → targets = "io.github.kosmx.emotes.main.network.ClientEmotePlay", remap = false
 - `vanilla.NauseaStretchMixin` (client) → GameRenderer.class
+- `weaponmaster.OwnGunsMixin` (client) → HumanoidItemLayer.class, remap = false
+- `weaponmaster.OthersGunsMixin` (client) → RenderHelper.class, remap = false
+- `weaponmaster.UniqueItemScreenMixin` (client) → UniqueItemSettingScreen.class, remap = false
 
 ## 10. Зарегистрированные id
 
