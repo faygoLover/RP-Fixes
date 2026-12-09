@@ -51,7 +51,8 @@
     "simpleradio.RadioTuneMixin",
     "glowsticks.GlowStickNoCollisionMixin",
     "glowsticks.CreativeGlowStickNoCollisionMixin",
-    "breaching.NoCasingMixin"
+    "breaching.NoCasingMixin",
+    "tacznpcs.AutoGunOperatorAimMixin"
   ],
   "injectors": {
     "defaultRequire": 1

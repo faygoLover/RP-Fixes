@@ -1,19 +1,19 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.7-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.8-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 120 файлов, 5792 строк Java.
+Всего: 122 файлов, 5961 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 522 |
+| `faygolover.rpfixes` | 3 | 534 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
 | `faygolover.rpfixes.fix` | 28 | 1833 |
-| `faygolover.rpfixes.mixin` | 1 | 65 |
+| `faygolover.rpfixes.mixin` | 1 | 66 |
 | `faygolover.rpfixes.mixin.agoodplace` | 1 | 25 |
 | `faygolover.rpfixes.mixin.anomaly` | 1 | 20 |
 | `faygolover.rpfixes.mixin.bendy` | 2 | 67 |
@@ -42,6 +42,7 @@
 | `faygolover.rpfixes.mixin.scpo` | 8 | 251 |
 | `faygolover.rpfixes.mixin.securitycraft` | 2 | 75 |
 | `faygolover.rpfixes.mixin.simpleradio` | 1 | 21 |
+| `faygolover.rpfixes.mixin.tacznpcs` | 1 | 40 |
 | `faygolover.rpfixes.mixin.terralith` | 1 | 56 |
 | `faygolover.rpfixes.mixin.tips` | 1 | 35 |
 | `faygolover.rpfixes.mixin.vanilla` | 2 | 52 |
@@ -49,12 +50,12 @@
 | `faygolover.rpfixes.mixin.weaponmaster` | 3 | 155 |
 | `faygolover.rpfixes.mixin.worldedit` | 2 | 48 |
 | `faygolover.rpfixes.mixin.zerocontact` | 2 | 44 |
-| `faygolover.rpfixes.s5` | 11 | 1012 |
+| `faygolover.rpfixes.s5` | 12 | 1128 |
 
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 285 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 297 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 105 — Свой сетевой канал RP Fixes (с 1.5.4).
 - `RpFixes`, 132 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
@@ -92,7 +93,7 @@
 - `ZeroContactSync`, 56 — ZeroContact: последнее отправленное игроку значение выносливости и её «вкл/выкл».
 
 ### `faygolover.rpfixes.mixin`
-- `RpFixesMixinPlugin`, 65 — Вставки в чужие моды применяются, только если этот мод есть в сборке (иначе Mixin ругался бы на отсутствующие цели).
+- `RpFixesMixinPlugin`, 66 — Вставки в чужие моды применяются, только если этот мод есть в сборке (иначе Mixin ругался бы на отсутствующие цели).
 
 ### `faygolover.rpfixes.mixin.agoodplace`
 - `AGoodPlaceLoginMixin`, 25 — A Good Place 1.2.8, клиент: на входе на сервер мод разбирает свои списки блоков с тегами, а теги сервер шлёт позже.
@@ -214,6 +215,9 @@
 ### `faygolover.rpfixes.mixin.simpleradio`
 - `RadioTuneMixin`, 21 — Simple Radio: «Технофоб» (RP Perks) слушает и говорит, но частоту и модуляцию рации не меняет — сервер пакет пропускает.
 
+### `faygolover.rpfixes.mixin.tacznpcs`
+- `AutoGunOperatorAimMixin`, 40 — Подмена углов выстрела стрелка TacZ: NPCs (2.1.0) на выбранную зону тела цели.
+
 ### `faygolover.rpfixes.mixin.terralith`
 - `WorldDimensionsMixin`, 56 — Terralith кладёт в датапак своё описание верхнего мира (data/minecraft/dimension/overworld.json), а WorldDimensions#bake берёт измерение из датапака раньше выбранного типа мира — суперплоский, «один биом» и отладочный мир превраща…
 
@@ -250,10 +254,11 @@
 - `PlayerDebugLimits`, 50 — Игрокам без op 2 на сервере — без отладочных подсказок, которые дают лишнее знание: хитбоксы (F3+B, видны и невидимые сущности), расширенные подсказки предметов (F3+H), границы чанков (F3+G), субтитры (сторона источника звука за с…
 - `TaczBane`, 150 — TaCZ, клиент: Погибель (S5 Guns, s5guns:bane) и другие ружья из tacz_bane_guns.
 - `TaczMisfire`, 109 — TaCZ: осечка и «один заряд» для ружей из списков конфига (пневматика пака S5 Guns).
+- `TaczNpcAim`, 116 — Выбор точки прицеливания стрелков TacZ: NPCs (правило сервера S5, docs/20_hit_design.md §10).
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 120.
+Классов без описания: 1 из 122.
 
 ## 3. Подписки на события
 
@@ -308,7 +313,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 67
+- common: `FixesConfig`, вызовов define 72
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -330,7 +335,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (76):
+Миксины (77):
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
 - `terralith.WorldDimensionsMixin` (mixins) → WorldDimensions.class
@@ -377,6 +382,7 @@
 - `glowsticks.GlowStickNoCollisionMixin` (mixins) → targets = "de.markusbordihn.glowsticks.block.GlowStickBlock"
 - `glowsticks.CreativeGlowStickNoCollisionMixin` (mixins) → targets = "de.markusbordihn.glowsticks.block.CreativeGlowStickBlock"
 - `breaching.NoCasingMixin` (mixins) → targets = "com.victoriomods.taczballisticbreaching.ShellCasingSpawner", remap = false
+- `tacznpcs.AutoGunOperatorAimMixin` (mixins) → AutoGunOperator.class, remap = false
 - `bendy.BendHelperMixin` (client) → BendHelper.class, remap = false
 - `bendy.AnimationApplierBendMixin` (client) → AnimationApplier.class, remap = false
 - `cuffed.PlayerModelCuffedMixin` (client) → PlayerModel.class

@@ -49,6 +49,7 @@ public final class RpFixesMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".cufflocks.")) return has("cuffed");
         if (mixinClassName.contains(".simpleradio.")) return has("simpleradio");
         if (mixinClassName.contains(".weaponmaster.")) return has("weaponmaster_ydm") && has("tacz");
+        if (mixinClassName.contains(".tacznpcs.")) return has("tacznpcs") && has("tacz");
         return true;
     }
 

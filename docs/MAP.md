@@ -39,7 +39,7 @@
   `PerkLocks`, `LsoThermometerHud`, `TerralithIntro`, `TaczMisfire` (осечка и «один заряд» у ружей TaCZ из списков
   конфига — пневматика пака `S5 Guns`), `TaczBane` + `BaneYell` (Погибель пака `S5 Guns`, только клиент: сильная
   отдача первых выстрелов очереди; голос — ор при стрельбе, фразы перезарядки и «убрал из рук» мимо громкости
-  игры, своим выводом `javax.sound`);
+  игры, своим выводом `javax.sound`), `TaczNpcAim` (выбор зоны тела при стрельбе мобов `TacZ: NPCs` вместо 100 % в глаза);
 - **вид и интерфейс:** `FiguraInventoryScissor`, `CarryOnHand`, `AnomalyPostEffect`,
   фонарь Survivor's Arsenal (`mixin/saflashlight`, с FL Render — `compat/FlRenderCompat`), `SaWeaponPoses`.
 
@@ -49,10 +49,10 @@
 |---|---|---|
 | `rpfixes` | вход, конфиг, свой канал | `RpFixes`, `FixesConfig`, `FixesNet` |
 | `fix` | логика заплаток чужих модов (27 классов), по одному классу на заплатку | класс с именем чужого мода или явления |
-| `s5` | правила и вкус сервера S5 — не исправления ошибок, а решения сервера | `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`, `LsoThermometerHud`, `TerralithIntro`, `PerkLocks`, `TaczMisfire` |
+| `s5` | правила и вкус сервера S5 — не исправления ошибок, а решения сервера | `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`, `LsoThermometerHud`, `TerralithIntro`, `PerkLocks`, `TaczMisfire`, `TaczNpcAim` |
 | `compat` | мягкая связь с FL Render | `FlRenderCompat` |
 | `mixin` | плагин: применять ли миксин | `RpFixesMixinPlugin` |
-| `mixin.<мод>` | миксины, сгруппированные по чужому моду: `agoodplace`, `anomaly`, `bendy`, `breaching`, `butchery`, `carryon`, `clanginghowl`, `craftedcore`, `csaug`, `cuffed`, `cufflocks`, `customnpcs`, `debuglimits`, `effortless`, `emotecraft`, `farmandcharm`, `figura`, `glowsticks`, `ihs`, `mcreator`, `remorphed`, `saflashlight`, `salocks`, `saweapons`, `sbw`, `scpo`, `securitycraft`, `simpleradio`, `terralith`, `tips`, `vanilla`, `walkers`, `weaponmaster`, `worldedit`, `zerocontact` | имя пакета = чужой мод |
+| `mixin.<мод>` | миксины, сгруппированные по чужому моду: `agoodplace`, `anomaly`, `bendy`, `breaching`, `butchery`, `carryon`, `clanginghowl`, `craftedcore`, `csaug`, `cuffed`, `cufflocks`, `customnpcs`, `debuglimits`, `effortless`, `emotecraft`, `farmandcharm`, `figura`, `glowsticks`, `ihs`, `mcreator`, `remorphed`, `saflashlight`, `salocks`, `saweapons`, `sbw`, `scpo`, `securitycraft`, `simpleradio`, `tacznpcs`, `terralith`, `tips`, `vanilla`, `walkers`, `weaponmaster`, `worldedit`, `zerocontact` | имя пакета = чужой мод |
 
 ## 4. Хочу добавить… — рецепты
 
@@ -102,6 +102,7 @@
 - 1.7.6: `figura_game_login_host` (клиент: для какого бэкенда, пусто — выключено), `figura_login_bridge` (сервер: адрес скрипта
   входа `S5 Packs/panel/sculptor/s5figura_auth.py`, пусто — выключено).
 - 1.7.7: `zerocontact_plate_rollback` — безопасный возврат бронеплиты/маски при снятии плитника/шлема (`fix/ZeroContactPlateRollback`, `mixin/zerocontact/PlateRollbackMixin`), убирает дюп при полном инвентаре.
+- 1.7.8: `tacz_npc_body_aim`, `tacz_npc_aim_head`, `tacz_npc_aim_chest`, `tacz_npc_aim_abdomen`, `tacz_npc_aim_legs` — стрелки `TacZ: NPCs` целятся по частям тела на каждую очередь с проверкой укрытий (`s5/TaczNpcAim`, миксин `mixin/tacznpcs/AutoGunOperatorAimMixin`).
 - 1.5.11: `tacz_no_casing_guns` (ружья без гильз TaCZ Tactical Breaching, миксин `breaching/NoCasingMixin`).
   Коллизия ХИС (`glowsticks.*NoCollisionMixin`) перенесена из клиентских миксинов в общие: на сервере коллизия была,
   игрока дёргало и замедляло.

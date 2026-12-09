@@ -76,6 +76,11 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.DoubleValue TACZ_BANE_RECOIL_START;
     public static final ForgeConfigSpec.BooleanValue TACZ_BANE_YELL;
     public static final ForgeConfigSpec.DoubleValue TACZ_BANE_YELL_VOLUME;
+    public static final ForgeConfigSpec.BooleanValue TACZ_NPC_BODY_AIM;
+    public static final ForgeConfigSpec.IntValue TACZ_NPC_AIM_HEAD;
+    public static final ForgeConfigSpec.IntValue TACZ_NPC_AIM_CHEST;
+    public static final ForgeConfigSpec.IntValue TACZ_NPC_AIM_ABDOMEN;
+    public static final ForgeConfigSpec.IntValue TACZ_NPC_AIM_LEGS;
 
     static {
         B.comment("Исправления чужих модов. Срабатывают, только если такой мод установлен.").push("fixes");
@@ -278,6 +283,13 @@ public final class FixesConfig {
                 .define("figura_game_login_host", "figura.departmentmc.ru");
         FIGURA_LOGIN_BRIDGE = B.comment("Figura, сервер: куда передать подтверждение входа (s5figura_auth.py на той же машине). Пусто — выключено.")
                 .define("figura_login_bridge", "http://127.0.0.1:6666/confirm");
+        TACZ_NPC_BODY_AIM = B.comment("TacZ: NPCs, сервер: стрелки (AutoGunOperator) выбирают точку прицеливания на каждую очередь по весам",
+                        "(голова, грудь, живот, ноги), а не бьют 100% в глаза. Если выбранная точка закрыта укрытием, берётся ближайшая видимая.")
+                .define("tacz_npc_body_aim", true);
+        TACZ_NPC_AIM_HEAD = B.comment("TacZ: NPCs: вес прицеливания в голову.").defineInRange("tacz_npc_aim_head", 10, 0, 1000);
+        TACZ_NPC_AIM_CHEST = B.comment("TacZ: NPCs: вес прицеливания в грудь.").defineInRange("tacz_npc_aim_chest", 50, 0, 1000);
+        TACZ_NPC_AIM_ABDOMEN = B.comment("TacZ: NPCs: вес прицеливания в живот.").defineInRange("tacz_npc_aim_abdomen", 20, 0, 1000);
+        TACZ_NPC_AIM_LEGS = B.comment("TacZ: NPCs: вес прицеливания в ноги.").defineInRange("tacz_npc_aim_legs", 20, 0, 1000);
         B.pop();
         SPEC = B.build();
     }
