@@ -103,6 +103,7 @@
   входа `S5 Packs/panel/sculptor/s5figura_auth.py`, пусто — выключено).
 - 1.7.7: `zerocontact_plate_rollback` — безопасный возврат бронеплиты/маски при снятии плитника/шлема (`fix/ZeroContactPlateRollback`, `mixin/zerocontact/PlateRollbackMixin`), убирает дюп при полном инвентаре.
 - 1.7.8: `tacz_npc_body_aim`, `tacz_npc_aim_head`, `tacz_npc_aim_chest`, `tacz_npc_aim_abdomen`, `tacz_npc_aim_legs` — стрелки `TacZ: NPCs` целятся по частям тела на каждую очередь с проверкой укрытий (`s5/TaczNpcAim`, миксин `mixin/tacznpcs/AutoGunOperatorAimMixin`).
+- 1.7.9: `zerocontact_concurrent_modules` (`mixin/zerocontact/SimpleModuleContainerMixin` — `HashMap` → `ConcurrentHashMap`, фикс CME в Netty), `securitycraft_bookshelf_strip_items` (`mixin/securitycraft/BookshelfSyncMixin` — убирает `Items` из `getUpdateTag()` укреплённой книжной полки), `securitycraft_reinforced_warning` (`fix/SecurityCraftTooltip` — красное предупреждение в лоре укреплённых блоков SecurityCraft).
 - 1.5.11: `tacz_no_casing_guns` (ружья без гильз TaCZ Tactical Breaching, миксин `breaching/NoCasingMixin`).
   Коллизия ХИС (`glowsticks.*NoCollisionMixin`) перенесена из клиентских миксинов в общие: на сервере коллизия была,
   игрока дёргало и замедляло.

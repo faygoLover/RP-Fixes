@@ -126,6 +126,10 @@ public class RpFixes {
                 MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> faygolover.rpfixes.fix.SaWeaponPoses.reset());
                 MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ClientPlayerNetworkEvent.Clone e) -> faygolover.rpfixes.fix.SaWeaponPoses.reset());
             }
+            // SecurityCraft: красное предупреждение в подсказке укреплённых блоков (используйте FL Tint).
+            if (mods.isLoaded("securitycraft")) {
+                MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.fix.SecurityCraftTooltip::onTooltip);
+            }
         }
     }
 }

@@ -45,6 +45,7 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.BooleanValue CSAUG_ON_CHANGE;
     public static final ForgeConfigSpec.BooleanValue ZEROCONTACT_STAMINA_ON_CHANGE;
     public static final ForgeConfigSpec.BooleanValue ZEROCONTACT_PLATE_ROLLBACK;
+    public static final ForgeConfigSpec.BooleanValue ZEROCONTACT_CONCURRENT_MODULES;
     public static final ForgeConfigSpec.BooleanValue TEAM_REJOIN_NOOP;
     public static final ForgeConfigSpec.DoubleValue NAUSEA_STRETCH;
     public static final ForgeConfigSpec.DoubleValue EMOTE_STOP_DISTANCE;
@@ -56,6 +57,8 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.BooleanValue IHS_CHAIR_FACING;
     public static final ForgeConfigSpec.BooleanValue SBW_IFF_NEEDED_ONLY;
     public static final ForgeConfigSpec.IntValue SECURITYCRAFT_CAMERA_SYNC_SECONDS;
+    public static final ForgeConfigSpec.BooleanValue SECURITYCRAFT_BOOKSHELF_STRIP_ITEMS;
+    public static final ForgeConfigSpec.BooleanValue SECURITYCRAFT_REINFORCED_WARNING;
     public static final ForgeConfigSpec.BooleanValue BUTCHERY_GRINDER_ON_CHANGE;
     public static final ForgeConfigSpec.BooleanValue CNPC_NO_PLAYER_SOUNDS;
     public static final ForgeConfigSpec.BooleanValue CNPC_PRETTY_NBT_BOOK;
@@ -187,6 +190,9 @@ public final class FixesConfig {
         ZEROCONTACT_PLATE_ROLLBACK = B.comment("ZeroContact, сервер: безопасный возврат бронеплиты/маски при снятии плитника/шлема — сначала очистить",
                         "слот Curios, потом вернуть копию игроку (без этого при полном инвентаре плита выпадала копиями каждый тик).")
                 .define("zerocontact_plate_rollback", true);
+        ZEROCONTACT_CONCURRENT_MODULES = B.comment("ZeroContact, сервер: хранить модули брони (SimpleModuleContainer) в ConcurrentHashMap вместо HashMap,",
+                        "чтобы кодирование пакетов в Netty-потоках не падало с ConcurrentModificationException и не кикало игроков.")
+                .define("zerocontact_concurrent_modules", true);
         TEAM_REJOIN_NOOP = B.comment("Ванилла: «добавить в команду» того, кто уже в ней, ничего не делает (было: вывод и повторный вход — два",
                         "пакета всем игрокам; SCP: Overtime делает так каждый тик для шлемов SCP-178 и ПНВ, Mal-O, существ SCP-178).")
                 .define("team_rejoin_noop", true);
@@ -218,6 +224,11 @@ public final class FixesConfig {
         SECURITYCRAFT_CAMERA_SYNC_SECONDS = B.comment("SecurityCraft, сервер: вращающуюся камеру сверять с игроками раз во столько секунд (клиент крутит её сам).",
                         "0 — как у мода: весь блок каждый тик.")
                 .defineInRange("securitycraft_camera_sync_seconds", 5, 0, 600);
+        SECURITYCRAFT_BOOKSHELF_STRIP_ITEMS = B.comment("SecurityCraft, сервер: не слать тексты всех книг (Items) в getUpdateTag() укреплённой книжной полки",
+                        "(было: 600 КБ на чанк при каждой загрузке; сохранение на диск не меняется, вид полок в BlockState).")
+                .define("securitycraft_bookshelf_strip_items", true);
+        SECURITYCRAFT_REINFORCED_WARNING = B.comment("SecurityCraft, клиент: красное предупреждение в подсказке укреплённых блоков, чтобы вместо них использовали FL Tint.")
+                .define("securitycraft_reinforced_warning", true);
         BUTCHERY_GRINDER_ON_CHANGE = B.comment("Butchery, сервер: мясорубка шлёт обновление блока, только когда он изменился (было: дважды за тик, и пустая тоже).")
                 .define("butchery_grinder_on_change", true);
         CNPC_NO_PLAYER_SOUNDS = B.comment("Custom NPCs, клиент: не слать серверу каждый свой звук (нужно только скриптам игрока на playSound, у нас их нет).")

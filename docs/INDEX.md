@@ -1,18 +1,18 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.8-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.9-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 122 файлов, 5961 строк Java.
+Всего: 125 файлов, 6070 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 534 |
+| `faygolover.rpfixes` | 3 | 549 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
-| `faygolover.rpfixes.fix` | 28 | 1833 |
+| `faygolover.rpfixes.fix` | 29 | 1867 |
 | `faygolover.rpfixes.mixin` | 1 | 66 |
 | `faygolover.rpfixes.mixin.agoodplace` | 1 | 25 |
 | `faygolover.rpfixes.mixin.anomaly` | 1 | 20 |
@@ -40,7 +40,7 @@
 | `faygolover.rpfixes.mixin.saweapons` | 4 | 100 |
 | `faygolover.rpfixes.mixin.sbw` | 1 | 33 |
 | `faygolover.rpfixes.mixin.scpo` | 8 | 251 |
-| `faygolover.rpfixes.mixin.securitycraft` | 2 | 75 |
+| `faygolover.rpfixes.mixin.securitycraft` | 3 | 101 |
 | `faygolover.rpfixes.mixin.simpleradio` | 1 | 21 |
 | `faygolover.rpfixes.mixin.tacznpcs` | 1 | 40 |
 | `faygolover.rpfixes.mixin.terralith` | 1 | 56 |
@@ -49,15 +49,15 @@
 | `faygolover.rpfixes.mixin.walkers` | 1 | 18 |
 | `faygolover.rpfixes.mixin.weaponmaster` | 3 | 155 |
 | `faygolover.rpfixes.mixin.worldedit` | 2 | 48 |
-| `faygolover.rpfixes.mixin.zerocontact` | 2 | 44 |
+| `faygolover.rpfixes.mixin.zerocontact` | 3 | 78 |
 | `faygolover.rpfixes.s5` | 12 | 1128 |
 
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 297 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 308 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 105 — Свой сетевой канал RP Fixes (с 1.5.4).
-- `RpFixes`, 132 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
+- `RpFixes`, 136 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
 ### `faygolover.rpfixes.compat`
 - `FlRenderCompat`, 31 — FL Render (необязательный): светит ли сейчас настоящий свет фонаря.
@@ -86,6 +86,7 @@
 - `SaWeaponPoses`, 62 — Survivor's Arsenal 1.0.0, клиент: поза рук с оружием мода у игроков в виде от 3-го лица.
 - `SbwSync`, 23 — Superb Warfare: положения и «свой/чужой» союзников нужны только тактической карте у того, на ком терминал.
 - `ScpoTicks`, 246 — SCP: Overtime 2.1 (MCreator): процедуры, которые каждый тик выполняли команды или слали пакеты всем.
+- `SecurityCraftTooltip`, 34 — SecurityCraft, клиент: жирная красная надпись в подсказке всех укреплённых блоков (IReinforcedBlock), чтобы ведущие использовали обычные блоки + FL Tint вместо создания тысяч BlockEntity.
 - `WalkersCooldownSync`, 31 — Walkers: откат способности уходит игроку, только когда изменился (грузится только при установленном Walkers).
 - `WeaponMasterGuns`, 242 — Weapon Master (YDM) 4.2.3 + TaCZ 1.2.0, клиент: стволы из хотбара видны на теле.
 - `WorldEditLazyStates`, 95 — Ленивые состояния блоков WorldEdit.
@@ -209,6 +210,7 @@
 - `ScpoSculptureTickMixin`, 20 — SCP: Overtime: function scpo:tick (шесть @e по всем мирам) — только когда такие SCP есть на сервере.
 
 ### `faygolover.rpfixes.mixin.securitycraft`
+- `BookshelfSyncMixin`, 26 — SecurityCraft: ReinforcedChiseledBookshelfBlockEntity.getUpdateTag() возвращал saveWithoutMetadata(), отправляя в сетевом пакете чанка полные тексты всех книг (до 600 КБ на чанк при 24 полках).
 - `CameraRotationSyncMixin`, 25 — SecurityCraft, камера: вращающаяся камера на сервере каждый тик зовёт sendBlockUpdated — весь блок (владелец, опции, модули) всем, кто видит чанк (780 пакетов/с, 341 КБ/с на живом 31.10).
 - `FogRendererFrameFeedMixin`, 50 — SecurityCraft, камера в рамке (frame feed): пока он снимает вид с камеры, туман должен идти по дальности обзора рамки.
 
@@ -242,6 +244,7 @@
 
 ### `faygolover.rpfixes.mixin.zerocontact`
 - `PlateRollbackMixin`, 22 — ZeroContact: безопасный возврат бронеплиты/маски при снятии плитника/шлема без дюпа при полном инвентаре.
+- `SimpleModuleContainerMixin`, 34 — ZeroContact build-79+: SimpleModuleContainer хранит модули брони в обычном HashMap, а Netty IO-потоки итерируют его при кодировании ClientboundSetEquipmentPacket (ModuleStackSync.write) — при одновременной правке это роняет Concur…
 - `StaminaSyncMixin`, 22 — ZeroContact: PlayerStamina.staminaTick шлёт игроку выносливость каждый тик — и когда его выносливость выключена (staminaState = false, у нас своя RP Stamina).
 
 ### `faygolover.rpfixes.s5`
@@ -258,7 +261,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 122.
+Классов без описания: 1 из 125.
 
 ## 3. Подписки на события
 
@@ -274,6 +277,7 @@
 | `GunFireEvent` | `TaczBane.onFire`, `TaczMisfire.onFire` |
 | `GunReloadEvent` | `TaczBane.onReload`, `TaczMisfire.onReload` |
 | `GunShootEvent` | `TaczMisfire.onShoot` |
+| `ItemTooltipEvent` | `SecurityCraftTooltip.onTooltip` |
 | `PlayerEvent` | `CraftedCoreSync.forget` |
 | `PlayerEvent.Clone` | `SaBowSync.onClone` |
 | `PlayerEvent.PlayerChangedDimensionEvent` | `CraftedCoreSync.onDimension`, `CsAugSync.onDimension`, `McreatorSync.onDimension`, `WalkersCooldownSync.onDimension` |
@@ -313,7 +317,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 72
+- common: `FixesConfig`, вызовов define 75
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -321,7 +325,7 @@
 
 ## 9. Связи с другими модами
 
-Проверки `isLoaded`: `a_good_place` (AGoodPlaceTags); `carryon` (RpFixes); `craftedcore` (RpFixes); `csaugmentations` (RpFixes); `cuffed` (RpFixes); `effortlessbuilding` (EffortlessKeys); `emotecraft` (RpFixes); `entity_model_features` (EmoteFixes); `flrender` (FlRenderCompat); `holdmyitems` (HmiAutoExclude); `legendarysurvivaloverhaul` (LsoThermometerHud, RpFixes); `mekanismexplosives` (RpFixes); `playeranimator` (EmoteFixes); `rpcore` (LsoThermometerHud, RpFixes); `rpperks` (PerkLocks); `sa_combat` (RpFixes); `scpo` (RpFixes); `tacz` (RpFixes); `terralith` (TerralithIntro); `tobacconistmod` (RpFixes); `walkers` (RpFixes); `worldedit` (EffortlessKeys).
+Проверки `isLoaded`: `a_good_place` (AGoodPlaceTags); `carryon` (RpFixes); `craftedcore` (RpFixes); `csaugmentations` (RpFixes); `cuffed` (RpFixes); `effortlessbuilding` (EffortlessKeys); `emotecraft` (RpFixes); `entity_model_features` (EmoteFixes); `flrender` (FlRenderCompat); `holdmyitems` (HmiAutoExclude); `legendarysurvivaloverhaul` (LsoThermometerHud, RpFixes); `mekanismexplosives` (RpFixes); `playeranimator` (EmoteFixes); `rpcore` (LsoThermometerHud, RpFixes); `rpperks` (PerkLocks); `sa_combat` (RpFixes); `scpo` (RpFixes); `securitycraft` (RpFixes); `tacz` (RpFixes); `terralith` (TerralithIntro); `tobacconistmod` (RpFixes); `walkers` (RpFixes); `worldedit` (EffortlessKeys).
 
 Отражение (`Class.forName`):
 - `AGoodPlaceTags` → `nl.enjarai.a_good_place.pack.AnimationsManager`
@@ -335,7 +339,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (77):
+Миксины (79):
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
 - `terralith.WorldDimensionsMixin` (mixins) → WorldDimensions.class
@@ -361,6 +365,7 @@
 - `csaug.OrganDataMixin` (mixins) → targets = "net.corespring.csaugmentations.Capability.OrganCap$OrganData", remap = false
 - `zerocontact.StaminaSyncMixin` (mixins) → targets = "net.zerocontact.network.ModMessages", remap = false
 - `zerocontact.PlateRollbackMixin` (mixins) → targets = "net.zerocontact.events.ArmorUnEquippedHelper", remap = false
+- `zerocontact.SimpleModuleContainerMixin` (mixins) → targets = "net.zerocontact.armor.modular.container.SimpleModuleContainer", remap = false
 - `vanilla.TeamRejoinMixin` (mixins) → Scoreboard.class
 - `emotecraft.EmoteServerNetworkAccess` (mixins) → targets = "io.github.kosmx.emotes.forge.network.ServerNetwork", remap = false
 - `saweapons.CompoundBowServerStateAccess` (mixins) → targets = "com.ogaba.sa_combat.combat.weapon.CompoundBowServerState", remap = false
@@ -370,6 +375,7 @@
 - `emotecraft.EmoteSendForPlayerMixin` (mixins) → targets = "io.github.kosmx.emotes.forge.network.ServerNetwork", remap = false
 - `sbw.IffSyncMixin` (mixins) → targets = "com.atsuishio.superbwarfare.item.curio.IffItem$Companion", remap = false
 - `securitycraft.CameraRotationSyncMixin` (mixins) → targets = "net.geforcemods.securitycraft.blockentities.SecurityCameraBlockEntity", remap = false
+- `securitycraft.BookshelfSyncMixin` (mixins) → ReinforcedChiseledBookshelfBlockEntity.class
 - `butchery.MeatGrinderSyncMixin` (mixins) → targets = "net.mcreator.butchery.procedures.MeatgrinderrecipeprocedureProcedure", remap = false
 - `clanginghowl.MovingSyncMixin` (mixins) → targets = "com.mongoose.clanginghowl.common.events.CHEvents", remap = false
 - `clanginghowl.AirTicksSyncMixin` (mixins) → targets = "com.mongoose.clanginghowl.common.capabilities.CHCapHelper", remap = false
