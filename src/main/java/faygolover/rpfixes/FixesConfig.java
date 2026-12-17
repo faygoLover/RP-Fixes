@@ -91,6 +91,9 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.BooleanValue HIDE_ENCHANT_GLINT;
     public static final ForgeConfigSpec.BooleanValue CLEAN_INVISIBILITY;
     public static final ForgeConfigSpec.BooleanValue CLEAN_INVISIBILITY_HIDE_MOB_EQUIPMENT;
+    public static final ForgeConfigSpec.ConfigValue<String> S5_SKIN_BASE_URL;
+    public static final ForgeConfigSpec.ConfigValue<String> S5_PANEL_LOCAL_URL;
+    public static final ForgeConfigSpec.BooleanValue S5_AUTH_REQUIRED;
 
     static {
         B.comment("Исправления чужих модов. Срабатывают, только если такой мод установлен.").push("fixes");
@@ -329,6 +332,13 @@ public final class FixesConfig {
         CLEAN_INVISIBILITY_HIDE_MOB_EQUIPMENT = B.comment("Правила S5 (при clean_invisibility = true): скрывать модель и экипировку невидимых мобов",
                         "от обычных игроков (чтобы не летали броня и оружие в руках).")
                 .define("clean_invisibility_hide_mob_equipment", true);
+        S5_SKIN_BASE_URL = B.comment("Живые скины S5: базовый URL раздачи PNG-текстур с панели (s5panel /auth/textures/). Пусто — команда /s5skin выключена.")
+                .define("s5_skin_base_url", "https://departmentmc.ru/auth/textures/");
+        S5_PANEL_LOCAL_URL = B.comment("Локальный URL s5panel для сервера Minecraft (/api/internal/skins и /api/game/verify). Пусто — выключено.")
+                .define("s5_panel_local_url", "http://127.0.0.1:24581");
+        S5_AUTH_REQUIRED = B.comment("Авторизация через наш мод (S5GameAuth): требовать подтверждённый токен/логин departmentmc.ru при входе на сервер.",
+                        "Работает и с Offline, и с Ely.by профилем. На время переезда держите false, затем включите true.")
+                .define("s5_auth_required", false);
         B.pop();
         SPEC = B.build();
     }

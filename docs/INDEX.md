@@ -1,16 +1,16 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.10-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.11-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 130 файлов, 6512 строк Java.
+Всего: 133 файлов, 7286 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 664 |
+| `faygolover.rpfixes` | 3 | 780 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
 | `faygolover.rpfixes.fix` | 29 | 1867 |
 | `faygolover.rpfixes.mixin` | 1 | 66 |
@@ -45,19 +45,19 @@
 | `faygolover.rpfixes.mixin.tacznpcs` | 1 | 40 |
 | `faygolover.rpfixes.mixin.terralith` | 1 | 56 |
 | `faygolover.rpfixes.mixin.tips` | 1 | 35 |
-| `faygolover.rpfixes.mixin.vanilla` | 5 | 124 |
+| `faygolover.rpfixes.mixin.vanilla` | 6 | 167 |
 | `faygolover.rpfixes.mixin.walkers` | 1 | 18 |
 | `faygolover.rpfixes.mixin.weaponmaster` | 3 | 155 |
 | `faygolover.rpfixes.mixin.worldedit` | 2 | 48 |
 | `faygolover.rpfixes.mixin.zerocontact` | 3 | 78 |
-| `faygolover.rpfixes.s5` | 14 | 1383 |
+| `faygolover.rpfixes.s5` | 16 | 1998 |
 
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 336 — Конфиг RP Fixes: config/rpfixes-common.toml.
-- `FixesNet`, 180 — Свой сетевой канал RP Fixes (с 1.5.4).
-- `RpFixes`, 148 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
+- `FixesConfig`, 346 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesNet`, 276 — Свой сетевой канал RP Fixes (с 1.5.4).
+- `RpFixes`, 158 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
 ### `faygolover.rpfixes.compat`
 - `FlRenderCompat`, 31 — FL Render (необязательный): светит ли сейчас настоящий свет фонаря.
@@ -227,6 +227,7 @@
 - `TipRenderHandlerMixin`, 35 — Tips 12.1.9, клиент: свои цветные подсказки мод рисует поверх загрузки мира, подключения, отключения, сохранения, паузы и экрана смерти.
 
 ### `faygolover.rpfixes.mixin.vanilla`
+- `AbstractClientPlayerSkinMixin`, 43 — Подменяет текстуру и модель скина игрока на лету при получении S5SkinUpdate без перезахода на сервер.
 - `EntityInvisibilityMixin`, 25 — Правила S5, клиент: другие ГМы и сам игрок в F5 видят невидимого игрока полупрозрачным.
 - `ItemStackGlintMixin`, 20 — Правила S5, клиент: скрыть перелив зачарований (заменяет ресурспак No Enchant Glint).
 - `LivingEntityParticlesMixin`, 27 — Правила S5, клиент: скрыть частицы эффектов зелий вокруг существ (заменяет RemovePotionParticles) и у невидимых.
@@ -259,6 +260,8 @@
 - `PaintingsGmOnly`, 99 — Immersive Paintings: картины и граффити — инструмент ГМа.
 - `PerkLocks`, 63 — Особенности RP Perks в чужих модах (решения Алекса 06.11, RP Perks 2.8.1): «Взлом» — только он вскрывает замки отмычкой: Survivor's Arsenal (ящики, двери, навесные замки) и Cuffed (замки, двери камер и сейфы, наручники).
 - `PlayerDebugLimits`, 50 — Игрокам без op 2 на сервере — без отладочных подсказок, которые дают лишнее знание: хитбоксы (F3+B, видны и невидимые сущности), расширенные подсказки предметов (F3+H), границы чанков (F3+G), субтитры (сторона источника звука за с…
+- `S5GameAuth`, 279 — Авторизация через наш мод S5 (работает и с Offline, и с Ely.by профилем в PineconeMC/Prism).
+- `S5LiveSkins`, 336 — Живая смена скинов S5 прямо во время сессии без перезахода на сервер.
 - `S5VisualRules`, 166 — Визуальные правила сервера S5, принудительно синхронизируемые сервером с клиентом (FixesNet.S5ClientRules): скрытие обводки служебных блоков (барьер, push_zone) в выживании/приключении, скрытие прицела (с опцией в креативе), части…
 - `TaczBane`, 150 — TaCZ, клиент: Погибель (S5 Guns, s5guns:bane) и другие ружья из tacz_bane_guns.
 - `TaczMisfire`, 109 — TaCZ: осечка и «один заряд» для ружей из списков конфига (пневматика пака S5 Guns).
@@ -266,7 +269,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 130.
+Классов без описания: 1 из 133.
 
 ## 3. Подписки на события
 
@@ -275,7 +278,7 @@
 | `AttackEntityEvent` | `PaintingsGmOnly.onAttack` |
 | `BlockEvent.BreakEvent` | `PaintingsGmOnly.onBreak` |
 | `ClientPlayerNetworkEvent.LoggingIn` | `EmoteConfigRetry.onLogin` |
-| `ClientPlayerNetworkEvent.LoggingOut` | `EmoteConfigRetry.onLogout`, `S5VisualRules.onLogout`, `TaczBane.onLogout` |
+| `ClientPlayerNetworkEvent.LoggingOut` | `EmoteConfigRetry.onLogout`, `S5GameAuth.onLogout`, `S5LiveSkins.onLogout`, `S5VisualRules.onLogout`, `TaczBane.onLogout` |
 | `EntityJoinLevelEvent` | `PaintingsGmOnly.onJoin`, `ScpoTicks.onJoin` |
 | `EntityLeaveLevelEvent` | `ScpoTicks.onLeave` |
 | `GunDrawEvent` | `TaczBane.onDraw` |
@@ -289,14 +292,16 @@
 | `PlayerEvent` | `CraftedCoreSync.forget` |
 | `PlayerEvent.Clone` | `SaBowSync.onClone` |
 | `PlayerEvent.PlayerChangedDimensionEvent` | `CraftedCoreSync.onDimension`, `CsAugSync.onDimension`, `McreatorSync.onDimension`, `WalkersCooldownSync.onDimension` |
-| `PlayerEvent.PlayerLoggedInEvent` | `CraftedCoreSync.onLogin`, `S5VisualRules.onPlayerLogin` |
-| `PlayerEvent.PlayerLoggedOutEvent` | `CraftedCoreSync.onLogout`, `SaBowSync.onLogout` |
+| `PlayerEvent.PlayerLoggedInEvent` | `CraftedCoreSync.onLogin`, `S5GameAuth.onPlayerLogin`, `S5LiveSkins.onPlayerLogin`, `S5VisualRules.onPlayerLogin` |
+| `PlayerEvent.PlayerLoggedOutEvent` | `CraftedCoreSync.onLogout`, `S5GameAuth.onPlayerLogout`, `SaBowSync.onLogout` |
 | `PlayerEvent.PlayerRespawnEvent` | `CraftedCoreSync.onRespawn` |
 | `PlayerEvent.StartTracking` | `CraftedCoreSync.onStartTracking`, `SaBowSync.onStartTracking` |
+| `PlayerInteractEvent` | `S5GameAuth.onInteract` |
 | `PlayerInteractEvent.EntityInteract` | `PaintingsGmOnly.onInteract` |
 | `PlayerInteractEvent.EntityInteractSpecific` | `PaintingsGmOnly.onInteractSpecific` |
 | `PlayerInteractEvent.RightClickBlock` | `PaintingsGmOnly.onUseOnBlock`, `PerkLocks.onUseBlock` |
 | `PlayerInteractEvent.RightClickItem` | `CuffedSelfKey.onRightClickItem` |
+| `RegisterCommandsEvent` | `S5LiveSkins.onRegisterCommands` |
 | `RenderGuiOverlayEvent.Pre` | `LsoThermometerHud.onOverlay`, `S5VisualRules.onRenderGuiOverlay` |
 | `RenderHandEvent` | `CarryOnHand.onRenderHand` |
 | `RenderHighlightEvent.Block` | `S5VisualRules.onRenderBlockHighlight` |
@@ -304,6 +309,7 @@
 | `ServerStartedEvent` | `TerralithIntro.onServerStarted` |
 | `TagsUpdatedEvent` | `AGoodPlaceTags.onTags` |
 | `TickEvent.ClientTickEvent` | `EffortlessKeys.onClientTick`, `EmoteConfigRetry.onClientTick`, `HmiAutoExclude.onClientTick`, `TaczBane.onClientTick` |
+| `TickEvent.PlayerTickEvent` | `S5GameAuth.onPlayerTick` |
 | `TickEvent.ServerTickEvent` | `EmoteStale.onServerTick` |
 | `ViewportEvent.ComputeCameraAngles` | `TaczBane.onCamera` |
 
@@ -314,21 +320,26 @@
 - `FiguraLogin` (направление не указано в регистрации)
 - `FiguraLoginReply` (направление не указано в регистрации)
 - `S5ClientRules` (направление не указано в регистрации)
+- `S5SkinUpdate` (направление не указано в регистрации)
+- `S5AuthChallenge` (направление не указано в регистрации)
+- `S5AuthSubmit` (направление не указано в регистрации)
+- `S5AuthResult` (направление не указано в регистрации)
 
 Классы с обработчиками пакетов (1): `FixesNet`.
 
 ## 5. Команды
 
-Нет.
+- `faygolover/rpfixes/s5/S5LiveSkins.java`: `skin` `refresh` `s5skin` `reload` `clear`
 
 ## 6. Данные
 
 - свои файлы на диске: `HmiAutoExclude`
 - getPersistentData: `ScpoTicks` ×3
+- свои файлы на диске: `S5GameAuth`
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 82
+- common: `FixesConfig`, вызовов define 85
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -350,7 +361,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (82):
+Миксины (83):
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
 - `terralith.WorldDimensionsMixin` (mixins) → WorldDimensions.class
@@ -430,6 +441,7 @@
 - `vanilla.ItemStackGlintMixin` (client) → ItemStack.class
 - `vanilla.LivingEntityParticlesMixin` (client) → LivingEntity.class
 - `vanilla.EntityInvisibilityMixin` (client) → Entity.class
+- `vanilla.AbstractClientPlayerSkinMixin` (client) → AbstractClientPlayer.class
 - `weaponmaster.OwnGunsMixin` (client) → HumanoidItemLayer.class, remap = false
 - `weaponmaster.OthersGunsMixin` (client) → RenderHelper.class, remap = false
 - `weaponmaster.UniqueItemScreenMixin` (client) → UniqueItemSettingScreen.class, remap = false

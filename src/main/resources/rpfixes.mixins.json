@@ -90,6 +90,7 @@
     "vanilla.ItemStackGlintMixin",
     "vanilla.LivingEntityParticlesMixin",
     "vanilla.EntityInvisibilityMixin",
+    "vanilla.AbstractClientPlayerSkinMixin",
     "weaponmaster.OwnGunsMixin",
     "weaponmaster.OthersGunsMixin",
     "weaponmaster.UniqueItemScreenMixin"

@@ -36,6 +36,14 @@ public class RpFixes {
                 .addListener(faygolover.rpfixes.s5.S5VisualRules::onConfigReload);
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.CleanInvisibility::onChangeTarget);
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.CleanInvisibility::onEffectAdded);
+        // Живые скины S5: /skin refresh, /s5skin reload|clear и рассылка текущих скинов при входе.
+        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5LiveSkins::onRegisterCommands);
+        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5LiveSkins::onPlayerLogin);
+        // Игровая авторизация S5 (Offline + Ely.by, проверка через s5panel /api/game/verify).
+        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5GameAuth::onPlayerLogin);
+        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5GameAuth::onPlayerLogout);
+        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5GameAuth::onPlayerTick);
+        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5GameAuth::onInteract);
         // SCP: Overtime / CraftedCore / Walkers: меньше пакетов и команд каждый тик (классы грузятся только при своём моде).
         var mods = net.minecraftforge.fml.ModList.get();
         // Emotecraft: эмоция с потерянным «стопом» не висит у других вечно.
@@ -138,6 +146,8 @@ public class RpFixes {
             }
             // Правила S5: скрытие обводки служебных блоков, прицела и невидимых игроков/мобов.
             MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5VisualRules.Client::onLogout);
+            MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5LiveSkins.Client::onLogout);
+            MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5GameAuth.Client::onLogout);
             MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5VisualRules.Client::onRenderBlockHighlight);
             MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5VisualRules.Client::onRenderGuiOverlay);
             MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.HIGHEST, false,

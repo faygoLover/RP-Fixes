@@ -13,6 +13,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Supplier;
 
 /**
@@ -22,7 +23,7 @@ import java.util.function.Supplier;
 public final class FixesNet {
     private FixesNet() {}
 
-    private static final String VERSION = "2";
+    private static final String VERSION = "4";
     public static final SimpleChannel CHANNEL = NetworkRegistry.ChannelBuilder
             .named(new ResourceLocation(RpFixes.MODID, "main"))
             .networkProtocolVersion(() -> VERSION)
@@ -38,6 +39,14 @@ public final class FixesNet {
         CHANNEL.registerMessage(2, FiguraLoginReply.class, FiguraLoginReply::encode, FiguraLoginReply::decode, FiguraLoginReply::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, S5ClientRules.class, S5ClientRules::encode, S5ClientRules::decode, S5ClientRules::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(4, S5SkinUpdate.class, S5SkinUpdate::encode, S5SkinUpdate::decode, S5SkinUpdate::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(5, S5AuthChallenge.class, S5AuthChallenge::encode, S5AuthChallenge::decode, S5AuthChallenge::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(6, S5AuthSubmit.class, S5AuthSubmit::encode, S5AuthSubmit::decode, S5AuthSubmit::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(7, S5AuthResult.class, S5AuthResult::encode, S5AuthResult::decode, S5AuthResult::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
@@ -172,6 +181,93 @@ public final class FixesNet {
         static void handle(S5ClientRules m, Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> {
                 if (FMLEnvironment.dist.isClient()) faygolover.rpfixes.s5.S5VisualRules.applyFromServer(m);
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Живые скины S5: сервер сообщает клиентам новый URL/sha256/модель скина игрока на лету. */
+    public record S5SkinUpdate(UUID playerUuid, String skinUrl, String sha256, String model) {
+        static void encode(S5SkinUpdate m, FriendlyByteBuf buf) {
+            buf.writeUUID(m.playerUuid);
+            buf.writeUtf(m.skinUrl != null ? m.skinUrl : "", 512);
+            buf.writeUtf(m.sha256 != null ? m.sha256 : "", 64);
+            buf.writeUtf(m.model != null ? m.model : "", 16);
+        }
+
+        static S5SkinUpdate decode(FriendlyByteBuf buf) {
+            return new S5SkinUpdate(buf.readUUID(), buf.readUtf(512), buf.readUtf(64), buf.readUtf(16));
+        }
+
+        static void handle(S5SkinUpdate m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> {
+                if (FMLEnvironment.dist.isClient()) {
+                    faygolover.rpfixes.s5.S5LiveSkins.Client.onUpdate(m.playerUuid, m.skinUrl, m.sha256, m.model);
+                }
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** S5GameAuth: сервер просит клиента предъявить токен или показать окно входа departmentmc.ru. */
+    public record S5AuthChallenge(boolean required, String message) {
+        static void encode(S5AuthChallenge m, FriendlyByteBuf buf) {
+            buf.writeBoolean(m.required);
+            buf.writeUtf(m.message != null ? m.message : "", 256);
+        }
+
+        static S5AuthChallenge decode(FriendlyByteBuf buf) {
+            return new S5AuthChallenge(buf.readBoolean(), buf.readUtf(256));
+        }
+
+        static void handle(S5AuthChallenge m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> {
+                if (FMLEnvironment.dist.isClient()) {
+                    faygolover.rpfixes.s5.S5GameAuth.Client.onChallenge(m.required, m.message);
+                }
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** S5GameAuth: клиент отправляет сохранённый токен или логин/пароль S5 на проверку серверу. */
+    public record S5AuthSubmit(String token, String login, String password) {
+        static void encode(S5AuthSubmit m, FriendlyByteBuf buf) {
+            buf.writeUtf(m.token != null ? m.token : "", 256);
+            buf.writeUtf(m.login != null ? m.login : "", 64);
+            buf.writeUtf(m.password != null ? m.password : "", 128);
+        }
+
+        static S5AuthSubmit decode(FriendlyByteBuf buf) {
+            return new S5AuthSubmit(buf.readUtf(256), buf.readUtf(64), buf.readUtf(128));
+        }
+
+        static void handle(S5AuthSubmit m, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer sp = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (sp != null) faygolover.rpfixes.s5.S5GameAuth.onSubmit(sp, m.token, m.login, m.password);
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** S5GameAuth: результат проверки входа (при успехе клиент сохраняет свежий токен). */
+    public record S5AuthResult(boolean ok, String token, String message) {
+        static void encode(S5AuthResult m, FriendlyByteBuf buf) {
+            buf.writeBoolean(m.ok);
+            buf.writeUtf(m.token != null ? m.token : "", 256);
+            buf.writeUtf(m.message != null ? m.message : "", 256);
+        }
+
+        static S5AuthResult decode(FriendlyByteBuf buf) {
+            return new S5AuthResult(buf.readBoolean(), buf.readUtf(256), buf.readUtf(256));
+        }
+
+        static void handle(S5AuthResult m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> {
+                if (FMLEnvironment.dist.isClient()) {
+                    faygolover.rpfixes.s5.S5GameAuth.Client.onResult(m.ok, m.token, m.message);
+                }
             });
             ctx.get().setPacketHandled(true);
         }
