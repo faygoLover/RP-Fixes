@@ -84,6 +84,13 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.IntValue TACZ_NPC_AIM_CHEST;
     public static final ForgeConfigSpec.IntValue TACZ_NPC_AIM_ABDOMEN;
     public static final ForgeConfigSpec.IntValue TACZ_NPC_AIM_LEGS;
+    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> HIDE_OUTLINE_BLOCKS;
+    public static final ForgeConfigSpec.BooleanValue HIDE_CROSSHAIR;
+    public static final ForgeConfigSpec.BooleanValue SHOW_CROSSHAIR_IN_CREATIVE;
+    public static final ForgeConfigSpec.BooleanValue HIDE_POTION_PARTICLES;
+    public static final ForgeConfigSpec.BooleanValue HIDE_ENCHANT_GLINT;
+    public static final ForgeConfigSpec.BooleanValue CLEAN_INVISIBILITY;
+    public static final ForgeConfigSpec.BooleanValue CLEAN_INVISIBILITY_HIDE_MOB_EQUIPMENT;
 
     static {
         B.comment("Исправления чужих модов. Срабатывают, только если такой мод установлен.").push("fixes");
@@ -301,6 +308,27 @@ public final class FixesConfig {
         TACZ_NPC_AIM_CHEST = B.comment("TacZ: NPCs: вес прицеливания в грудь.").defineInRange("tacz_npc_aim_chest", 50, 0, 1000);
         TACZ_NPC_AIM_ABDOMEN = B.comment("TacZ: NPCs: вес прицеливания в живот.").defineInRange("tacz_npc_aim_abdomen", 20, 0, 1000);
         TACZ_NPC_AIM_LEGS = B.comment("TacZ: NPCs: вес прицеливания в ноги.").defineInRange("tacz_npc_aim_legs", 20, 0, 1000);
+        HIDE_OUTLINE_BLOCKS = B.comment("Правила S5 (сервер шлёт клиенту): id блоков, у которых в выживании и приключении скрыта обводка при наведении",
+                        "(в творческом режиме и режиме наблюдателя обводка видна). Пустой список — выключено.")
+                .defineListAllowEmpty(java.util.List.of("hide_outline_blocks"),
+                        () -> java.util.List.of("minecraft:barrier", "push_zone:push_zone"),
+                        o -> o instanceof String);
+        HIDE_CROSSHAIR = B.comment("Правила S5 (сервер шлёт клиенту): скрыть прицел (крестик по центру экрана). Заменяет ресурспак RemoveCrosshair.")
+                .define("hide_crosshair", true);
+        SHOW_CROSSHAIR_IN_CREATIVE = B.comment("Правила S5 (сервер шлёт клиенту): показывать прицел в творческом режиме и режиме наблюдателя,",
+                        "даже если hide_crosshair = true (удобно ГМам при стройке).")
+                .define("show_crosshair_in_creative", true);
+        HIDE_POTION_PARTICLES = B.comment("Правила S5 (сервер шлёт клиенту): скрыть частицы эффектов зелий вокруг существ. Заменяет ресурспак RemovePotionParticles.")
+                .define("hide_potion_particles", true);
+        HIDE_ENCHANT_GLINT = B.comment("Правила S5 (сервер шлёт клиенту): скрыть перелив зачарований на предметах и броне. Заменяет ресурспак No Enchant Glint.")
+                .define("hide_enchant_glint", true);
+        CLEAN_INVISIBILITY = B.comment("Правила S5 (замена Better Invisibility): невидимые игроки полностью скрыты от обычных игроков",
+                        "(модель, броня, оружие, Curios, тень, ник, частицы), мобы не агрятся и теряют цель; эффект не слетает при приближении или атаке.",
+                        "Другие ГМы (op 2 / креатив / наблюдатель) и сам игрок в F5 видят невидимого игрока полупрозрачным.")
+                .define("clean_invisibility", true);
+        CLEAN_INVISIBILITY_HIDE_MOB_EQUIPMENT = B.comment("Правила S5 (при clean_invisibility = true): скрывать модель и экипировку невидимых мобов",
+                        "от обычных игроков (чтобы не летали броня и оружие в руках).")
+                .define("clean_invisibility_hide_mob_equipment", true);
         B.pop();
         SPEC = B.build();
     }

@@ -87,6 +87,9 @@
     "customnpcs.NbtBookPrettyMixin",
     "emotecraft.ClientRepeatMixin",
     "vanilla.NauseaStretchMixin",
+    "vanilla.ItemStackGlintMixin",
+    "vanilla.LivingEntityParticlesMixin",
+    "vanilla.EntityInvisibilityMixin",
     "weaponmaster.OwnGunsMixin",
     "weaponmaster.OthersGunsMixin",
     "weaponmaster.UniqueItemScreenMixin"

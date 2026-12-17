@@ -30,6 +30,12 @@ public class RpFixes {
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.PerkLocks::onUseBlock);
         // Terralith: без рекламы в чате при первом запуске мира.
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.TerralithIntro::onServerStarted);
+        // Правила S5: синхронизация визуальных настроек с сервером и чистая невидимость.
+        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5VisualRules::onPlayerLogin);
+        net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus()
+                .addListener(faygolover.rpfixes.s5.S5VisualRules::onConfigReload);
+        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.CleanInvisibility::onChangeTarget);
+        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.CleanInvisibility::onEffectAdded);
         // SCP: Overtime / CraftedCore / Walkers: меньше пакетов и команд каждый тик (классы грузятся только при своём моде).
         var mods = net.minecraftforge.fml.ModList.get();
         // Emotecraft: эмоция с потерянным «стопом» не висит у других вечно.
@@ -130,6 +136,12 @@ public class RpFixes {
             if (mods.isLoaded("securitycraft")) {
                 MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.fix.SecurityCraftTooltip::onTooltip);
             }
+            // Правила S5: скрытие обводки служебных блоков, прицела и невидимых игроков/мобов.
+            MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5VisualRules.Client::onLogout);
+            MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5VisualRules.Client::onRenderBlockHighlight);
+            MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5VisualRules.Client::onRenderGuiOverlay);
+            MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.HIGHEST, false,
+                    net.minecraftforge.client.event.RenderLivingEvent.Pre.class, faygolover.rpfixes.s5.CleanInvisibility.Client::onRenderLivingPre);
         }
     }
 }

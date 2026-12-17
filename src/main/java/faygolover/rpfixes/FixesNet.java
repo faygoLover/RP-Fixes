@@ -10,6 +10,8 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 
@@ -20,7 +22,7 @@ import java.util.function.Supplier;
 public final class FixesNet {
     private FixesNet() {}
 
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     public static final SimpleChannel CHANNEL = NetworkRegistry.ChannelBuilder
             .named(new ResourceLocation(RpFixes.MODID, "main"))
             .networkProtocolVersion(() -> VERSION)
@@ -34,6 +36,8 @@ public final class FixesNet {
         CHANNEL.registerMessage(1, FiguraLogin.class, FiguraLogin::encode, FiguraLogin::decode, FiguraLogin::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(2, FiguraLoginReply.class, FiguraLoginReply::encode, FiguraLoginReply::decode, FiguraLoginReply::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(3, S5ClientRules.class, S5ClientRules::encode, S5ClientRules::decode, S5ClientRules::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
@@ -97,6 +101,77 @@ public final class FixesNet {
         static void handle(BowPose m, Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> {
                 if (FMLEnvironment.dist.isClient()) faygolover.rpfixes.fix.SaWeaponPoses.setBow(m.entityId, m.active);
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Правила S5: сервер присылает клиенту визуальные настройки, чтобы их нельзя было выключить локально. */
+    public record S5ClientRules(
+            boolean hideCrosshair,
+            boolean showCrosshairInCreative,
+            boolean hidePotionParticles,
+            boolean hideEnchantGlint,
+            boolean cleanInvisibility,
+            boolean cleanInvisibilityHideMobEquipment,
+            List<String> hideOutlineBlocks
+    ) {
+        public static S5ClientRules fromConfig() {
+            List<String> blocks = new ArrayList<>();
+            for (String s : FixesConfig.HIDE_OUTLINE_BLOCKS.get()) {
+                if (s != null && !s.isBlank()) blocks.add(s.trim());
+            }
+            return new S5ClientRules(
+                    FixesConfig.HIDE_CROSSHAIR.get(),
+                    FixesConfig.SHOW_CROSSHAIR_IN_CREATIVE.get(),
+                    FixesConfig.HIDE_POTION_PARTICLES.get(),
+                    FixesConfig.HIDE_ENCHANT_GLINT.get(),
+                    FixesConfig.CLEAN_INVISIBILITY.get(),
+                    FixesConfig.CLEAN_INVISIBILITY_HIDE_MOB_EQUIPMENT.get(),
+                    List.copyOf(blocks)
+            );
+        }
+
+        static void encode(S5ClientRules m, FriendlyByteBuf buf) {
+            buf.writeBoolean(m.hideCrosshair);
+            buf.writeBoolean(m.showCrosshairInCreative);
+            buf.writeBoolean(m.hidePotionParticles);
+            buf.writeBoolean(m.hideEnchantGlint);
+            buf.writeBoolean(m.cleanInvisibility);
+            buf.writeBoolean(m.cleanInvisibilityHideMobEquipment);
+            int n = Math.min(m.hideOutlineBlocks.size(), 256);
+            buf.writeVarInt(n);
+            for (int i = 0; i < n; i++) {
+                buf.writeUtf(m.hideOutlineBlocks.get(i), 128);
+            }
+        }
+
+        static S5ClientRules decode(FriendlyByteBuf buf) {
+            boolean hideCrosshair = buf.readBoolean();
+            boolean showCrosshairInCreative = buf.readBoolean();
+            boolean hidePotionParticles = buf.readBoolean();
+            boolean hideEnchantGlint = buf.readBoolean();
+            boolean cleanInvisibility = buf.readBoolean();
+            boolean cleanInvisibilityHideMobEquipment = buf.readBoolean();
+            int n = Math.min(Math.max(buf.readVarInt(), 0), 256);
+            List<String> blocks = new ArrayList<>(n);
+            for (int i = 0; i < n; i++) {
+                blocks.add(buf.readUtf(128));
+            }
+            return new S5ClientRules(
+                    hideCrosshair,
+                    showCrosshairInCreative,
+                    hidePotionParticles,
+                    hideEnchantGlint,
+                    cleanInvisibility,
+                    cleanInvisibilityHideMobEquipment,
+                    List.copyOf(blocks)
+            );
+        }
+
+        static void handle(S5ClientRules m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> {
+                if (FMLEnvironment.dist.isClient()) faygolover.rpfixes.s5.S5VisualRules.applyFromServer(m);
             });
             ctx.get().setPacketHandled(true);
         }
