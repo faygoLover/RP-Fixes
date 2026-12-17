@@ -14,9 +14,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Ванильная ChiseledBookShelfBlockEntity не шлёт Items клиенту — вид занятых слотов хранится в BlockState.
  * Оставляем owner/modules, вырезаем только Items из сетевого тега (saveAdditional на диск не трогаем).
  */
-@Mixin(ReinforcedChiseledBookshelfBlockEntity.class)
+@Mixin(value = ReinforcedChiseledBookshelfBlockEntity.class, remap = false)
 public abstract class BookshelfSyncMixin {
-    @Inject(method = "getUpdateTag", at = @At("RETURN"))
+    @Inject(method = {"m_5995_", "getUpdateTag"}, at = @At("RETURN"))
     private void rpf$stripBooks(CallbackInfoReturnable<CompoundTag> cir) {
         if (!FixesConfig.SECURITYCRAFT_BOOKSHELF_STRIP_ITEMS.get()) return;
         CompoundTag tag = cir.getReturnValue();
