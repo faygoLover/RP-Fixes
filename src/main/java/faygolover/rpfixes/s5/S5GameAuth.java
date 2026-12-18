@@ -91,6 +91,8 @@ public final class S5GameAuth {
         String endpoint = (panelUrl.endsWith("/") ? panelUrl.substring(0, panelUrl.length() - 1) : panelUrl)
                 + "/api/game/verify";
         JsonObject req = new JsonObject();
+        req.addProperty("mc_uuid", sp.getUUID().toString());
+        req.addProperty("mc_username", sp.getGameProfile().getName());
         if (token != null && !token.isBlank()) {
             req.addProperty("token", token.trim());
         } else {
