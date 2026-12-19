@@ -19,6 +19,9 @@ public final class RpFixesMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".bendy.")) return has("bendylib") && has("playeranimator");
         if (mixinClassName.contains(".cuffed.")) return has("cuffed") && has("playeranimator");
         if (mixinClassName.contains(".securitycraft.")) return has("securitycraft");
+        if (mixinClassName.contains(".decocraft.")) return has("decocraft");
+        if (mixinClassName.contains(".journeymap.")) return has("journeymap");
+        if (mixinClassName.contains(".emf.")) return has("entity_model_features") && has("entity_texture_features");
         if (mixinClassName.contains(".terralith.")) return has("terralith");
         if (mixinClassName.contains(".customnpcs.")) return has("customnpcs");
         if (mixinClassName.contains(".figura.")) return has("figura");

@@ -56,6 +56,18 @@
 
 ## 4. Хочу добавить… — рецепты
 
+1.7.14 · Decocraft 3.0.4-s5.2. Ключ `fixes.decocraft_animation_sync` в `rpfixes-common.toml` включён по умолчанию.
+Общий миксин `mixin/decocraft/AnimatedTileEntityMixin` на сервере пропускает tick в двух состояниях покоя
+автомата и колеса. При смене анимации сверяет итоговое имя после выбора any/any_other с предыдущим.
+`fix/DecocraftAnimations` отправляет штатный пакет наблюдателям уже загруженного чанка. До привязки к миру
+пакетов нет, первичный animName приходит в update tag. Клиентские часы и формат пакета сохранены.
+При обновлении Decocraft проверить items.json, длины и правила animation_end обеих моделей, а также
+точку вызова SimpleChannel.send. При выключенной настройке остаются обычный tick и исходный получатель ALL.
+
+Клиентские заплатки 1.7.13 (обе включены по умолчанию, цели через `@Pseudo`):
+- `journeymap_skin_keys` — `mixin/journeymap/IgnSkinMixin` меняет ключи get и обоих put в getImageFromUrl (6.0.6). Загрузка по исходному URL остаётся асинхронной.
+- `fa_player_offhand` — `mixin/emf/OffhandMixin` и `fix/FaPlayerOffhand` для ASM в EMF 3.3.7. Два выражения FA+Player 1.1 проверяют ID предмета второй руки, совпадения только в посторонних NBT-тегах игнорируются. При недоступном API сохраняется штатный путь.
+
 | Что | Где | Образец | Не забыть |
 |---|---|---|---|
 | заплатку чужого мода | 1) миксин в `mixin/<мод>/` (новый мод — новый пакет); 2) логика в `fix/<Имя>`; 3) выключатель в `FixesConfig`; 4) строка в `rpfixes.mixins.json`; 5) **ветка в `RpFixesMixinPlugin`** для нового пакета; 6) jar чужого мода в `libs/` и `compileOnly` в `build.gradle` | `mixin/farmandcharm` + `fix/FarmCharmSync` | чужой класс — `remap = false`; по возможности `require = 0`, чтобы обновление чужого мода не роняло запуск; проверить на версии мода из сборки |

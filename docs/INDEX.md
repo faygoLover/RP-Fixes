@@ -1,19 +1,19 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.11-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.14-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 133 файлов, 7286 строк Java.
+Всего: 138 файлов, 7500 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 780 |
+| `faygolover.rpfixes` | 3 | 790 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
-| `faygolover.rpfixes.fix` | 29 | 1867 |
-| `faygolover.rpfixes.mixin` | 1 | 66 |
+| `faygolover.rpfixes.fix` | 31 | 1960 |
+| `faygolover.rpfixes.mixin` | 1 | 69 |
 | `faygolover.rpfixes.mixin.agoodplace` | 1 | 25 |
 | `faygolover.rpfixes.mixin.anomaly` | 1 | 20 |
 | `faygolover.rpfixes.mixin.bendy` | 2 | 67 |
@@ -27,12 +27,15 @@
 | `faygolover.rpfixes.mixin.cufflocks` | 1 | 32 |
 | `faygolover.rpfixes.mixin.customnpcs` | 2 | 85 |
 | `faygolover.rpfixes.mixin.debuglimits` | 5 | 92 |
+| `faygolover.rpfixes.mixin.decocraft` | 1 | 54 |
 | `faygolover.rpfixes.mixin.effortless` | 1 | 21 |
+| `faygolover.rpfixes.mixin.emf` | 1 | 20 |
 | `faygolover.rpfixes.mixin.emotecraft` | 3 | 100 |
 | `faygolover.rpfixes.mixin.farmandcharm` | 2 | 73 |
 | `faygolover.rpfixes.mixin.figura` | 4 | 86 |
 | `faygolover.rpfixes.mixin.glowsticks` | 4 | 91 |
 | `faygolover.rpfixes.mixin.ihs` | 1 | 67 |
+| `faygolover.rpfixes.mixin.journeymap` | 1 | 32 |
 | `faygolover.rpfixes.mixin.mcreator` | 6 | 129 |
 | `faygolover.rpfixes.mixin.remorphed` | 1 | 23 |
 | `faygolover.rpfixes.mixin.saflashlight` | 3 | 130 |
@@ -50,12 +53,12 @@
 | `faygolover.rpfixes.mixin.weaponmaster` | 3 | 155 |
 | `faygolover.rpfixes.mixin.worldedit` | 2 | 48 |
 | `faygolover.rpfixes.mixin.zerocontact` | 3 | 78 |
-| `faygolover.rpfixes.s5` | 16 | 1998 |
+| `faygolover.rpfixes.s5` | 16 | 2000 |
 
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 346 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 356 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 276 — Свой сетевой канал RP Fixes (с 1.5.4).
 - `RpFixes`, 158 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
@@ -72,9 +75,11 @@
 - `CsAugSync`, 51 — [CS] Augmentations: пакет органов и модификаторы — только при изменении (см.
 - `CuffedEmotes`, 47 — Эмоции (player-animation-lib: Emotecraft, RP Sports, Better Combat) на связанном игроке (Cuffed): анимация играет, но связанные части остаются как их держит Cuffed.
 - `CuffedSelfKey`, 29 — Cuffed: ключ работает только по другому игроку, поэтому скованный по ногам не мог снять путы сам, хотя руки свободны.
+- `DecocraftAnimations`, 27 — Decocraft 3.0.4-s5.2.
 - `EmoteConfigRetry`, 44 — Emotecraft, клиент: свои настройки клиент шлёт серверу, только когда до него дошли оба события — вход (LoggingIn) и регистрация канала.
 - `EmoteFixes`, 57 — Эмоции Emotecraft и анимации RP Sports (player-animation-lib) с Fresh Animations (Entity Model Features): обе стороны двигают модель игрока, и EMF перекладывает части поверх эмоции — персонаж садится «раком», заваливается набок (н…
 - `EmoteStale`, 106 — Emotecraft, сервер: зацикленная эмоция (лечь, сесть) считается играющей, пока от игрока не придёт «стоп».
+- `FaPlayerOffhand`, 66 — FA+Player 1.1, a_player_variables.jpm.
 - `FarmCharmSync`, 32 — farm_and_charm: сытость животного — при смене и раз в 10 с, только тем, у кого загружен его чанк.
 - `FiguraGameLogin`, 76 — Figura: вход на наш бэкенд через игровой сервер, сторона сервера (клиент — FiguraLoginClient).
 - `FiguraInventoryScissor`, 28 — Figura 0.1.5 рисует игрока в окне инвентаря сама и обрезает его рамкой (x-15, y-39)…(x+17, y+4) — это окошко творческого инвентаря (там size = 20).
@@ -94,7 +99,7 @@
 - `ZeroContactSync`, 56 — ZeroContact: последнее отправленное игроку значение выносливости и её «вкл/выкл».
 
 ### `faygolover.rpfixes.mixin`
-- `RpFixesMixinPlugin`, 66 — Вставки в чужие моды применяются, только если этот мод есть в сборке (иначе Mixin ругался бы на отсутствующие цели).
+- `RpFixesMixinPlugin`, 69 — Вставки в чужие моды применяются, только если этот мод есть в сборке (иначе Mixin ругался бы на отсутствующие цели).
 
 ### `faygolover.rpfixes.mixin.agoodplace`
 - `AGoodPlaceLoginMixin`, 25 — A Good Place 1.2.8, клиент: на входе на сервер мод разбирает свои списки блоков с тегами, а теги сервер шлёт позже.
@@ -144,8 +149,14 @@
 - `LocalPlayerPermissionMixin`, 18 — Сервер шлёт уровень прав при входе и при смене op — тогда один раз и выключаем — см.
 - `SubtitlesOptionMixin`, 22 — Субтитры у игроков без op 2 не включаются (проверка только в момент переключения) — см.
 
+### `faygolover.rpfixes.mixin.decocraft`
+- `AnimatedTileEntityMixin`, 54 — Не запускаем бесконечный idle → idle и ограничиваем рассылку настоящих переходов.
+
 ### `faygolover.rpfixes.mixin.effortless`
 - `EffortlessLogMixin`, 21 — Все сообщения Effortless Building игроку (и с клиента, и с сервера, и переводимые) идут через EffortlessBuilding.log(Player, String, boolean) — вне творческого режима глушим.
+
+### `faygolover.rpfixes.mixin.emf`
+- `OffhandMixin`, 20 — *без описания*
 
 ### `faygolover.rpfixes.mixin.emotecraft`
 - `ClientRepeatMixin`, 26 — Emotecraft, клиент: ClientEmotePlay.clientRepeatLocalEmote — когда свой игрок играет эмоцию и рядом появляется другой, клиент сам шлёт ему эмоцию, если думает, что сервер эмоции не ведёт.
@@ -170,6 +181,9 @@
 
 ### `faygolover.rpfixes.mixin.ihs`
 - `SittableEntityMixin`, 67 — industrialhellscape 0.3.6A, сиденье стульев (SittableEntity, офисные кресла): сущность ставится с поворотом 0 и поворот седока никак не держит.
+
+### `faygolover.rpfixes.mixin.journeymap`
+- `IgnSkinMixin`, 32 — В JourneyMap 6.0.6 imageRequests используется только здесь.
 
 ### `faygolover.rpfixes.mixin.mcreator`
 - `MekMapVarsSyncMixin`, 20 — Mekanism Explosives, переменные сервера: рассылка syncData только при изменении (см.
@@ -260,7 +274,7 @@
 - `PaintingsGmOnly`, 99 — Immersive Paintings: картины и граффити — инструмент ГМа.
 - `PerkLocks`, 63 — Особенности RP Perks в чужих модах (решения Алекса 06.11, RP Perks 2.8.1): «Взлом» — только он вскрывает замки отмычкой: Survivor's Arsenal (ящики, двери, навесные замки) и Cuffed (замки, двери камер и сейфы, наручники).
 - `PlayerDebugLimits`, 50 — Игрокам без op 2 на сервере — без отладочных подсказок, которые дают лишнее знание: хитбоксы (F3+B, видны и невидимые сущности), расширенные подсказки предметов (F3+H), границы чанков (F3+G), субтитры (сторона источника звука за с…
-- `S5GameAuth`, 279 — Авторизация через наш мод S5 (работает и с Offline, и с Ely.by профилем в PineconeMC/Prism).
+- `S5GameAuth`, 281 — Авторизация через наш мод S5 (работает и с Offline, и с Ely.by профилем в PineconeMC/Prism).
 - `S5LiveSkins`, 336 — Живая смена скинов S5 прямо во время сессии без перезахода на сервер.
 - `S5VisualRules`, 166 — Визуальные правила сервера S5, принудительно синхронизируемые сервером с клиентом (FixesNet.S5ClientRules): скрытие обводки служебных блоков (барьер, push_zone) в выживании/приключении, скрытие прицела (с опцией в креативе), части…
 - `TaczBane`, 150 — TaCZ, клиент: Погибель (S5 Guns, s5guns:bane) и другие ружья из tacz_bane_guns.
@@ -269,7 +283,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 1 из 133.
+Классов без описания: 2 из 138.
 
 ## 3. Подписки на события
 
@@ -339,7 +353,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 85
+- common: `FixesConfig`, вызовов define 88
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -361,7 +375,8 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (83):
+Миксины (86):
+- `decocraft.AnimatedTileEntityMixin` (mixins) → targets = "com.razz.decocraft.common.tileentities.AnimatedTileEntity", remap = false
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
 - `terralith.WorldDimensionsMixin` (mixins) → WorldDimensions.class
@@ -411,6 +426,8 @@
 - `glowsticks.CreativeGlowStickNoCollisionMixin` (mixins) → targets = "de.markusbordihn.glowsticks.block.CreativeGlowStickBlock"
 - `breaching.NoCasingMixin` (mixins) → targets = "com.victoriomods.taczballisticbreaching.ShellCasingSpawner", remap = false
 - `tacznpcs.AutoGunOperatorAimMixin` (mixins) → AutoGunOperator.class, remap = false
+- `journeymap.IgnSkinMixin` (client) → targets = "journeymap.client.texture.IgnSkin", remap = false
+- `emf.OffhandMixin` (client) → targets = "traben.entity_model_features.models.animation.math.methods.emf.NBTMethod", remap = false
 - `bendy.BendHelperMixin` (client) → BendHelper.class, remap = false
 - `bendy.AnimationApplierBendMixin` (client) → AnimationApplier.class, remap = false
 - `cuffed.PlayerModelCuffedMixin` (client) → PlayerModel.class

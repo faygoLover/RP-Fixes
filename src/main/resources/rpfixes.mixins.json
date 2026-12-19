@@ -6,6 +6,7 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "rpfixes.refmap.json",
   "mixins": [
+    "decocraft.AnimatedTileEntityMixin",
     "worldedit.WorldEditingCapabilityMixin",
     "worldedit.WeBlockStateMixin",
     "terralith.WorldDimensionsMixin",
@@ -60,6 +61,8 @@
     "defaultRequire": 1
   },
   "client": [
+    "journeymap.IgnSkinMixin",
+    "emf.OffhandMixin",
     "bendy.BendHelperMixin",
     "bendy.AnimationApplierBendMixin",
     "cuffed.PlayerModelCuffedMixin",

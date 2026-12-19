@@ -9,6 +9,9 @@ public final class FixesConfig {
     private static final ForgeConfigSpec.Builder B = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
 
+    public static final ForgeConfigSpec.BooleanValue DECOCRAFT_ANIMATION_SYNC;
+    public static final ForgeConfigSpec.BooleanValue JOURNEYMAP_SKIN_KEYS;
+    public static final ForgeConfigSpec.BooleanValue FA_PLAYER_OFFHAND;
     public static final ForgeConfigSpec.ConfigValue<String> EMF_EMOTE_MODE;
     public static final ForgeConfigSpec.BooleanValue WORLDEDIT_LAZY_STATES;
     public static final ForgeConfigSpec.BooleanValue SAFE_BENDS;
@@ -97,6 +100,13 @@ public final class FixesConfig {
 
     static {
         B.comment("Исправления чужих модов. Срабатывают, только если такой мод установлен.").push("fixes");
+        DECOCRAFT_ANIMATION_SYNC = B.comment("Decocraft, сервер: не повторять покой автомата и колеса каждый тик.",
+                        "Смены анимации видят только наблюдатели чанка. false возвращает исходную рассылку.")
+                .define("decocraft_animation_sync", true);
+        JOURNEYMAP_SKIN_KEYS = B.comment("JourneyMap: искать скины по тексту URL без DNS на потоке рендера.")
+                .define("journeymap_skin_keys", true);
+        FA_PLAYER_OFFHAND = B.comment("FA+Player: проверять щит и карту во второй руке без перевода инвентаря в строку.")
+                .define("fa_player_offhand", true);
         EMF_EMOTE_MODE = B.comment("Эмоции Emotecraft и анимации RP Sports с Fresh Animations (Entity Model Features), клиент:",
                         "vanilla — пока играет эмоция, игрок рисуется обычной моделью; pause — модель Fresh Animations, но её",
                         "анимации стоят; off — не трогать.")
