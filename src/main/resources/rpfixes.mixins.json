@@ -34,6 +34,8 @@
     "zerocontact.PlateRollbackMixin",
     "zerocontact.SimpleModuleContainerMixin",
     "vanilla.TeamRejoinMixin",
+    "vanilla.RecipeBookSaveMixin",
+    "exposure.CameraStandRotationMixin",
     "emotecraft.EmoteServerNetworkAccess",
     "saweapons.CompoundBowServerStateAccess",
     "saweapons.CompoundBowStateAccess",
@@ -94,6 +96,7 @@
     "vanilla.LivingEntityParticlesMixin",
     "vanilla.EntityInvisibilityMixin",
     "vanilla.AbstractClientPlayerSkinMixin",
+    "tacz.GunPackPreloadMixin",
     "weaponmaster.OwnGunsMixin",
     "weaponmaster.OthersGunsMixin",
     "weaponmaster.UniqueItemScreenMixin"

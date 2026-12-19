@@ -53,6 +53,8 @@ public final class RpFixesMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".simpleradio.")) return has("simpleradio");
         if (mixinClassName.contains(".weaponmaster.")) return has("weaponmaster_ydm") && has("tacz");
         if (mixinClassName.contains(".tacznpcs.")) return has("tacznpcs") && has("tacz");
+        if (mixinClassName.contains(".tacz.")) return has("tacz");
+        if (mixinClassName.contains(".exposure.")) return has("exposure");
         return true;
     }
 

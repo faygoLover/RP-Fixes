@@ -1,19 +1,19 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.14-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.15-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 138 файлов, 7500 строк Java.
+Всего: 141 файлов, 7614 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 790 |
+| `faygolover.rpfixes` | 3 | 801 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
 | `faygolover.rpfixes.fix` | 31 | 1960 |
-| `faygolover.rpfixes.mixin` | 1 | 69 |
+| `faygolover.rpfixes.mixin` | 1 | 71 |
 | `faygolover.rpfixes.mixin.agoodplace` | 1 | 25 |
 | `faygolover.rpfixes.mixin.anomaly` | 1 | 20 |
 | `faygolover.rpfixes.mixin.bendy` | 2 | 67 |
@@ -31,6 +31,7 @@
 | `faygolover.rpfixes.mixin.effortless` | 1 | 21 |
 | `faygolover.rpfixes.mixin.emf` | 1 | 20 |
 | `faygolover.rpfixes.mixin.emotecraft` | 3 | 100 |
+| `faygolover.rpfixes.mixin.exposure` | 1 | 41 |
 | `faygolover.rpfixes.mixin.farmandcharm` | 2 | 73 |
 | `faygolover.rpfixes.mixin.figura` | 4 | 86 |
 | `faygolover.rpfixes.mixin.glowsticks` | 4 | 91 |
@@ -45,10 +46,11 @@
 | `faygolover.rpfixes.mixin.scpo` | 8 | 251 |
 | `faygolover.rpfixes.mixin.securitycraft` | 3 | 101 |
 | `faygolover.rpfixes.mixin.simpleradio` | 1 | 21 |
+| `faygolover.rpfixes.mixin.tacz` | 1 | 28 |
 | `faygolover.rpfixes.mixin.tacznpcs` | 1 | 40 |
 | `faygolover.rpfixes.mixin.terralith` | 1 | 56 |
 | `faygolover.rpfixes.mixin.tips` | 1 | 35 |
-| `faygolover.rpfixes.mixin.vanilla` | 6 | 167 |
+| `faygolover.rpfixes.mixin.vanilla` | 7 | 199 |
 | `faygolover.rpfixes.mixin.walkers` | 1 | 18 |
 | `faygolover.rpfixes.mixin.weaponmaster` | 3 | 155 |
 | `faygolover.rpfixes.mixin.worldedit` | 2 | 48 |
@@ -58,7 +60,7 @@
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 356 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 367 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 276 — Свой сетевой канал RP Fixes (с 1.5.4).
 - `RpFixes`, 158 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
@@ -99,7 +101,7 @@
 - `ZeroContactSync`, 56 — ZeroContact: последнее отправленное игроку значение выносливости и её «вкл/выкл».
 
 ### `faygolover.rpfixes.mixin`
-- `RpFixesMixinPlugin`, 69 — Вставки в чужие моды применяются, только если этот мод есть в сборке (иначе Mixin ругался бы на отсутствующие цели).
+- `RpFixesMixinPlugin`, 71 — Вставки в чужие моды применяются, только если этот мод есть в сборке (иначе Mixin ругался бы на отсутствующие цели).
 
 ### `faygolover.rpfixes.mixin.agoodplace`
 - `AGoodPlaceLoginMixin`, 25 — A Good Place 1.2.8, клиент: на входе на сервер мод разбирает свои списки блоков с тегами, а теги сервер шлёт позже.
@@ -162,6 +164,9 @@
 - `ClientRepeatMixin`, 26 — Emotecraft, клиент: ClientEmotePlay.clientRepeatLocalEmote — когда свой игрок играет эмоцию и рядом появляется другой, клиент сам шлёт ему эмоцию, если думает, что сервер эмоции не ведёт.
 - `EmoteSendForPlayerMixin`, 59 — Emotecraft 2.2.7, сервер: когда один игрок начинает видеть другого, который сейчас играет эмоцию, мод шлёт ему эту эмоцию с текущего кадра.
 - `EmoteServerNetworkAccess` (interface), 15 — Emotecraft 2.2.7, сервер: разослать пакет всем, кто видит игрока (кроме него).
+
+### `faygolover.rpfixes.mixin.exposure`
+- `CameraStandRotationMixin`, 41 — Exposure 1.9.21, сервер: штатив камеры шлёт свой поворот всем игрокам сервера раз в 10 тиков (а с оператором — каждый тик), даже если не поворачивался: ~4 пакета/с на штатив на игрока, 53–84/с на живом.
 
 ### `faygolover.rpfixes.mixin.farmandcharm`
 - `PetBowlLastFoodMixin`, 39 — farm_and_charm 1.0.14, PetBowlBlock.use: мод сперва забирает корм из руки, а потом кладёт в миску «предмет из руки».
@@ -231,6 +236,9 @@
 ### `faygolover.rpfixes.mixin.simpleradio`
 - `RadioTuneMixin`, 21 — Simple Radio: «Технофоб» (RP Perks) слушает и говорит, но частоту и модуляцию рации не меняет — сервер пакет пропускает.
 
+### `faygolover.rpfixes.mixin.tacz`
+- `GunPackPreloadMixin`, 28 — TaCZ 1.2.0, клиент: при входе сервер присылает ганпак, ClientIndexManager.reload заново строит модели оружия в одном фоновом потоке, а поток рендера ждёт их все (join).
+
 ### `faygolover.rpfixes.mixin.tacznpcs`
 - `AutoGunOperatorAimMixin`, 40 — Подмена углов выстрела стрелка TacZ: NPCs (2.1.0) на выбранную зону тела цели.
 
@@ -246,6 +254,7 @@
 - `ItemStackGlintMixin`, 20 — Правила S5, клиент: скрыть перелив зачарований (заменяет ресурспак No Enchant Glint).
 - `LivingEntityParticlesMixin`, 27 — Правила S5, клиент: скрыть частицы эффектов зелий вокруг существ (заменяет RemovePotionParticles) и у невидимых.
 - `NauseaStretchMixin`, 23 — Ванилла, тошнота (Nausea): растяжение экрана слишком сильное (просьба Алекса 03.12).
+- `RecipeBookSaveMixin`, 32 — Книга рецептов в файле игрока: у нас все ~18 тыс.
 - `TeamRejoinMixin`, 29 — Ванилла: «добавить в команду» того, кто уже в ней, выводит его из команды и добавляет снова — два пакета всем игрокам.
 
 ### `faygolover.rpfixes.mixin.walkers`
@@ -283,7 +292,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 2 из 138.
+Классов без описания: 2 из 141.
 
 ## 3. Подписки на события
 
@@ -353,7 +362,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 88
+- common: `FixesConfig`, вызовов define 91
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -375,7 +384,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (86):
+Миксины (89):
 - `decocraft.AnimatedTileEntityMixin` (mixins) → targets = "com.razz.decocraft.common.tileentities.AnimatedTileEntity", remap = false
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
@@ -404,6 +413,8 @@
 - `zerocontact.PlateRollbackMixin` (mixins) → targets = "net.zerocontact.events.ArmorUnEquippedHelper", remap = false
 - `zerocontact.SimpleModuleContainerMixin` (mixins) → targets = "net.zerocontact.armor.modular.container.SimpleModuleContainer", remap = false
 - `vanilla.TeamRejoinMixin` (mixins) → Scoreboard.class
+- `vanilla.RecipeBookSaveMixin` (mixins) → ServerRecipeBook.class
+- `exposure.CameraStandRotationMixin` (mixins) → targets = "io.github.mortuusars.exposure.world.entity.CameraStandEntity", remap = false
 - `emotecraft.EmoteServerNetworkAccess` (mixins) → targets = "io.github.kosmx.emotes.forge.network.ServerNetwork", remap = false
 - `saweapons.CompoundBowServerStateAccess` (mixins) → targets = "com.ogaba.sa_combat.combat.weapon.CompoundBowServerState", remap = false
 - `saweapons.CompoundBowStateAccess` (mixins) → targets = "com.ogaba.sa_combat.combat.weapon.CompoundBowServerState$State", remap = false
@@ -459,6 +470,7 @@
 - `vanilla.LivingEntityParticlesMixin` (client) → LivingEntity.class
 - `vanilla.EntityInvisibilityMixin` (client) → Entity.class
 - `vanilla.AbstractClientPlayerSkinMixin` (client) → AbstractClientPlayer.class
+- `tacz.GunPackPreloadMixin` (client) → targets = "com.tacz.guns.client.resource.ClientIndexManager", remap = false
 - `weaponmaster.OwnGunsMixin` (client) → HumanoidItemLayer.class, remap = false
 - `weaponmaster.OthersGunsMixin` (client) → RenderHelper.class, remap = false
 - `weaponmaster.UniqueItemScreenMixin` (client) → UniqueItemSettingScreen.class, remap = false

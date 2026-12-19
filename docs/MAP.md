@@ -52,7 +52,7 @@
 | `s5` | правила и вкус сервера S5 — не исправления ошибок, а решения сервера | `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`, `LsoThermometerHud`, `TerralithIntro`, `PerkLocks`, `TaczMisfire`, `TaczNpcAim` |
 | `compat` | мягкая связь с FL Render | `FlRenderCompat` |
 | `mixin` | плагин: применять ли миксин | `RpFixesMixinPlugin` |
-| `mixin.<мод>` | миксины, сгруппированные по чужому моду: `agoodplace`, `anomaly`, `bendy`, `breaching`, `butchery`, `carryon`, `clanginghowl`, `craftedcore`, `csaug`, `cuffed`, `cufflocks`, `customnpcs`, `debuglimits`, `effortless`, `emotecraft`, `farmandcharm`, `figura`, `glowsticks`, `ihs`, `mcreator`, `remorphed`, `saflashlight`, `salocks`, `saweapons`, `sbw`, `scpo`, `securitycraft`, `simpleradio`, `tacznpcs`, `terralith`, `tips`, `vanilla`, `walkers`, `weaponmaster`, `worldedit`, `zerocontact` | имя пакета = чужой мод |
+| `mixin.<мод>` | миксины, сгруппированные по чужому моду: `agoodplace`, `anomaly`, `bendy`, `breaching`, `butchery`, `carryon`, `clanginghowl`, `craftedcore`, `csaug`, `cuffed`, `cufflocks`, `customnpcs`, `debuglimits`, `effortless`, `emotecraft`, `exposure`, `farmandcharm`, `figura`, `glowsticks`, `ihs`, `mcreator`, `remorphed`, `saflashlight`, `salocks`, `saweapons`, `sbw`, `scpo`, `securitycraft`, `simpleradio`, `tacz`, `tacznpcs`, `terralith`, `tips`, `vanilla`, `walkers`, `weaponmaster`, `worldedit`, `zerocontact` | имя пакета = чужой мод |
 
 ## 4. Хочу добавить… — рецепты
 
@@ -67,6 +67,17 @@
 Клиентские заплатки 1.7.13 (обе включены по умолчанию, цели через `@Pseudo`):
 - `journeymap_skin_keys` — `mixin/journeymap/IgnSkinMixin` меняет ключи get и обоих put в getImageFromUrl (6.0.6). Загрузка по исходному URL остаётся асинхронной.
 - `fa_player_offhand` — `mixin/emf/OffhandMixin` и `fix/FaPlayerOffhand` для ASM в EMF 3.3.7. Два выражения FA+Player 1.1 проверяют ID предмета второй руки, совпадения только в посторонних NBT-тегах игнорируются. При недоступном API сохраняется штатный путь.
+
+1.7.15 · замер живого сервера 19.12 (`Pack Audit/spark/2026-12-19-claude-live.md`), все три включены по умолчанию:
+- `recipe_book_no_save` (сервер) — `mixin/vanilla/RecipeBookSaveMixin`: `ServerRecipeBook.toNbt` пишет только настройки книги
+  и пустые `recipes`/`toBeDisplayed`. Все ~18 тыс. рецептов открывает Quark (Automatic Recipe Unlock) при каждом входе, поэтому
+  хранить их не нужно; это было 96 % объёма playerdata и тик ~1 с при каждом автосохранении. Если Quark уберут или выключат
+  модуль, а книга рецептов понадобится — выключить ключ.
+- `tacz_no_preload_wait` (клиент) — `mixin/tacz/GunPackPreloadMixin`: в `ClientIndexManager.preloadExternalModels` (TaCZ 1.2.0)
+  не ждать `join()` всех моделей после синхронизации ганпака при входе. Модели достраиваются в фоновом потоке TaCZ, рендер
+  берёт готовые через `getIfReady`. Было: зависание клиента 15–35 с после входа.
+- `exposure_stand_rotation_on_change` (сервер) — `mixin/exposure/CameraStandRotationMixin`: `CameraStandEntity.syncRotationToClientsIfNeeded`
+  (Exposure 1.9.21) шлёт поворот только при изменении. Первичный поворот — штатно в `ServerEntityMixin.addPairing` самого Exposure.
 
 | Что | Где | Образец | Не забыть |
 |---|---|---|---|
