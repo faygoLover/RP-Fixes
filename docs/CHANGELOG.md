@@ -2,12 +2,6 @@
 
 Перенесено из `MAP.md` 20.12.2026 (там было вперемешку в §4 и §7). Новое — сверху. Более раннее — `git log`.
 
-## 1.7.19 (20.12.2026)
-
-Переменные EMF для ресурспака «S5 Player Animations» (замена FA+Player + Expressions + JustExpressions): `fix/S5EmfVars`
-(`s5_main_shield`, `s5_off_shield`, `s5_main_map`, `s5_off_map`, `s5_main_spear`, `s5_off_spear`, `s5_sleeping`, `s5_flying`,
-`s5_eye1..24`, `s5_lash_v`, `s5_lash_h`), `fix/EmfPlayer` (общий доступ к текущему игроку EMF, им же пользуется `FaPlayerOffhand`).
-
 ## 1.7.18 (20.12.2026)
 
 `S5LiveSkins`: при входе новичку уходят скины только онлайн-игроков, остальным — скин новичка (раньше — все записи

@@ -1,18 +1,18 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.19-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.18-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 147 файлов, 7894 строк Java.
+Всего: 145 файлов, 7745 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 813 |
+| `faygolover.rpfixes` | 3 | 810 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
-| `faygolover.rpfixes.fix` | 34 | 2132 |
+| `faygolover.rpfixes.fix` | 32 | 1986 |
 | `faygolover.rpfixes.mixin` | 1 | 72 |
 | `faygolover.rpfixes.mixin.agoodplace` | 1 | 25 |
 | `faygolover.rpfixes.mixin.anomaly` | 1 | 20 |
@@ -63,7 +63,7 @@
 ### `faygolover.rpfixes`
 - `FixesConfig`, 375 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 276 — Свой сетевой канал RP Fixes (с 1.5.4).
-- `RpFixes`, 162 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
+- `RpFixes`, 159 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
 ### `faygolover.rpfixes.compat`
 - `FlRenderCompat`, 31 — FL Render (необязательный): светит ли сейчас настоящий свет фонаря.
@@ -79,11 +79,10 @@
 - `CuffedEmotes`, 47 — Эмоции (player-animation-lib: Emotecraft, RP Sports, Better Combat) на связанном игроке (Cuffed): анимация играет, но связанные части остаются как их держит Cuffed.
 - `CuffedSelfKey`, 29 — Cuffed: ключ работает только по другому игроку, поэтому скованный по ногам не мог снять путы сам, хотя руки свободны.
 - `DecocraftAnimations`, 27 — Decocraft 3.0.4-s5.2.
-- `EmfPlayer`, 46 — Игрок, которого EMF сейчас анимирует (EMFState.state().emfEntity()).
 - `EmoteConfigRetry`, 44 — Emotecraft, клиент: свои настройки клиент шлёт серверу, только когда до него дошли оба события — вход (LoggingIn) и регистрация канала.
 - `EmoteFixes`, 57 — Эмоции Emotecraft и анимации RP Sports (player-animation-lib) с Fresh Animations (Entity Model Features): обе стороны двигают модель игрока, и EMF перекладывает части поверх эмоции — персонаж садится «раком», заваливается набок (н…
 - `EmoteStale`, 106 — Emotecraft, сервер: зацикленная эмоция (лечь, сесть) считается играющей, пока от игрока не придёт «стоп».
-- `FaPlayerOffhand`, 27 — FA+Player 1.1, a_player_variables.jpm.
+- `FaPlayerOffhand`, 66 — FA+Player 1.1, a_player_variables.jpm.
 - `FarmCharmSync`, 32 — farm_and_charm: сытость животного — при смене и раз в 10 с, только тем, у кого загружен его чанк.
 - `FiguraGameLogin`, 76 — Figura: вход на наш бэкенд через игровой сервер, сторона сервера (клиент — FiguraLoginClient).
 - `FiguraInventoryScissor`, 28 — Figura 0.1.5 рисует игрока в окне инвентаря сама и обрезает его рамкой (x-15, y-39)…(x+17, y+4) — это окошко творческого инвентаря (там size = 20).
@@ -92,7 +91,6 @@
 - `HmiAutoExclude`, 135 — Hold My Items рисует руку и предмет в 1-м лице по-своему и спорит с модами, у которых свой вид предмета в руке (оружие TaCZ/Superb Warfare/LesRaisins, предметы GeckoLib и т.п.).
 - `LazyBends`, 9 — Часть тела, которую сейчас ставит эмоция (AnimationApplier.updatePart), — для направления сгиба в BendHelperMixin.
 - `McreatorSync`, 55 — Моды MCreator (SCP: Overtime, Mekanism Explosives): переменные игрока (syncPlayerVariables) и мира (syncData — всем игрокам сервера или измерения) процедуры шлют каждый тик, даже если ничего не поменялось.
-- `S5EmfVars`, 139 — Переменные EMF для ресурспака «S5 Player Animations» (замена FA+Player + Expressions + JustExpressions).
 - `SaBowSync`, 62 — Survivor's Arsenal 1.0.0, сервер: блочный лук (CompoundBowItem) ставит позу «натягиваю» только своему игроку и по своему клиентскому состоянию — другие видят лук у ног.
 - `SaWeaponPoses`, 62 — Survivor's Arsenal 1.0.0, клиент: поза рук с оружием мода у игроков в виде от 3-го лица.
 - `SbwSync`, 23 — Superb Warfare: положения и «свой/чужой» союзников нужны только тактической карте у того, на ком терминал.
@@ -301,7 +299,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 2 из 147.
+Классов без описания: 2 из 145.
 
 ## 3. Подписки на события
 
@@ -379,14 +377,13 @@
 
 ## 9. Связи с другими модами
 
-Проверки `isLoaded`: `a_good_place` (AGoodPlaceTags); `carryon` (RpFixes); `craftedcore` (RpFixes); `csaugmentations` (RpFixes); `cuffed` (RpFixes); `effortlessbuilding` (EffortlessKeys); `emotecraft` (RpFixes); `entity_model_features` (EmoteFixes, RpFixes); `flrender` (FlRenderCompat); `holdmyitems` (HmiAutoExclude); `legendarysurvivaloverhaul` (LsoThermometerHud, RpFixes); `mekanismexplosives` (RpFixes); `playeranimator` (EmoteFixes); `rpcore` (LsoThermometerHud, RpFixes); `rpperks` (PerkLocks); `sa_combat` (RpFixes); `scpo` (RpFixes); `securitycraft` (RpFixes); `tacz` (RpFixes); `terralith` (TerralithIntro); `tobacconistmod` (RpFixes); `walkers` (RpFixes); `worldedit` (EffortlessKeys).
+Проверки `isLoaded`: `a_good_place` (AGoodPlaceTags); `carryon` (RpFixes); `craftedcore` (RpFixes); `csaugmentations` (RpFixes); `cuffed` (RpFixes); `effortlessbuilding` (EffortlessKeys); `emotecraft` (RpFixes); `entity_model_features` (EmoteFixes); `flrender` (FlRenderCompat); `holdmyitems` (HmiAutoExclude); `legendarysurvivaloverhaul` (LsoThermometerHud, RpFixes); `mekanismexplosives` (RpFixes); `playeranimator` (EmoteFixes); `rpcore` (LsoThermometerHud, RpFixes); `rpperks` (PerkLocks); `sa_combat` (RpFixes); `scpo` (RpFixes); `securitycraft` (RpFixes); `tacz` (RpFixes); `terralith` (TerralithIntro); `tobacconistmod` (RpFixes); `walkers` (RpFixes); `worldedit` (EffortlessKeys).
 
 Отражение (`Class.forName`):
 - `AGoodPlaceTags` → `nl.enjarai.a_good_place.pack.AnimationsManager`
 - `EmoteFixes` → `dev.kosmx.playerAnim.api.IPlayer`
 - `EmoteFixes` → `dev.kosmx.playerAnim.api.layered.AnimationStack`
 - `EmoteFixes` → `traben.entity_model_features.EMFAnimationApi`
-- `S5EmfVars` → `traben.entity_model_features.EMFAnimationApi`
 - `NbtBookPrettyMixin` → `noppes.npcs.util.NBTJsonUtil`
 - `FogRendererFrameFeedMixin` → `net.geforcemods.securitycraft.entity.camera.FrameFeedHandler`
 - `FogRendererFrameFeedMixin` → `net.geforcemods.securitycraft.blockentities.FrameBlockEntity`

@@ -1,6 +1,6 @@
 # RP Fixes — карта
 
-Версия на момент написания: 1.7.19 (20.12.2026). 145 классов, 92 миксина (55 общих, 37 клиентских); факты по классам и
+Версия на момент написания: 1.7.18 (20.12.2026). 145 классов, 92 миксина (55 общих, 37 клиентских); факты по классам и
 целям миксинов — `docs/INDEX.md`, история выпусков — `docs/CHANGELOG.md`.
 
 ## 1. Что делает и чего не делает
@@ -36,9 +36,6 @@
 - **нагрузка сервера и клиента:** книга рецептов без сохранения (`vanilla/RecipeBookSaveMixin`), TaCZ без ожидания моделей
   (`tacz/GunPackPreloadMixin`), `GeoHandsSkip` (SCP: Overtime, Cybernetic System), `FaPlayerOffhand` (EMF), кеш скинов JourneyMap;
 - **анимации и эмоции:** `EmoteFixes`, `EmoteStale`, `EmoteConfigRetry`, `LazyBends`, `CuffedEmotes`, `HmiAutoExclude`;
-- **переменные EMF для пака «S5 Player Animations»** (`../S5 Player Animations`): `S5EmfVars` — руки/сон/полёт вместо `nbt()` и
-  `s5_eye1..24`/`s5_lash_v/h` (есть ли раскладка глаз на скине, скин читается из видеопамяти один раз на объект текстуры);
-  `EmfPlayer` — текущий игрок EMF. Регистрация в client setup — до разбора моделей EMF. Без них пак не разберётся;
 - **инфраструктура S5** (не заплатки; план — вынести в отдельный мод, `_notes/audit-2026-12-20-fixes-net-core.md`):
   - бэкенд Figura: `FiguraLoginClient` (клиент) + `FiguraGameLogin` (сервер) — вход без аккаунта Ely.by или Mojang через
     игровой сервер, аватары игроков с offline UUID;
