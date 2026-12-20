@@ -1,16 +1,16 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.17-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.18-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 145 файлов, 7731 строк Java.
+Всего: 145 файлов, 7745 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 809 |
+| `faygolover.rpfixes` | 3 | 810 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
 | `faygolover.rpfixes.fix` | 32 | 1986 |
 | `faygolover.rpfixes.mixin` | 1 | 72 |
@@ -56,14 +56,14 @@
 | `faygolover.rpfixes.mixin.weaponmaster` | 3 | 155 |
 | `faygolover.rpfixes.mixin.worldedit` | 2 | 48 |
 | `faygolover.rpfixes.mixin.zerocontact` | 3 | 78 |
-| `faygolover.rpfixes.s5` | 16 | 2000 |
+| `faygolover.rpfixes.s5` | 16 | 2013 |
 
 ## 2. Классы
 
 ### `faygolover.rpfixes`
 - `FixesConfig`, 375 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 276 — Свой сетевой канал RP Fixes (с 1.5.4).
-- `RpFixes`, 158 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
+- `RpFixes`, 159 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
 ### `faygolover.rpfixes.compat`
 - `FlRenderCompat`, 31 — FL Render (необязательный): светит ли сейчас настоящий свет фонаря.
@@ -291,7 +291,7 @@
 - `PerkLocks`, 63 — Особенности RP Perks в чужих модах (решения Алекса 06.11, RP Perks 2.8.1): «Взлом» — только он вскрывает замки отмычкой: Survivor's Arsenal (ящики, двери, навесные замки) и Cuffed (замки, двери камер и сейфы, наручники).
 - `PlayerDebugLimits`, 50 — Игрокам без op 2 на сервере — без отладочных подсказок, которые дают лишнее знание: хитбоксы (F3+B, видны и невидимые сущности), расширенные подсказки предметов (F3+H), границы чанков (F3+G), субтитры (сторона источника звука за с…
 - `S5GameAuth`, 281 — Авторизация через наш мод S5 (работает и с Offline, и с Ely.by профилем в PineconeMC/Prism).
-- `S5LiveSkins`, 336 — Живая смена скинов S5 прямо во время сессии без перезахода на сервер.
+- `S5LiveSkins`, 349 — Живая смена скинов S5 прямо во время сессии без перезахода на сервер.
 - `S5VisualRules`, 166 — Визуальные правила сервера S5, принудительно синхронизируемые сервером с клиентом (FixesNet.S5ClientRules): скрытие обводки служебных блоков (барьер, push_zone) в выживании/приключении, скрытие прицела (с опцией в креативе), части…
 - `TaczBane`, 150 — TaCZ, клиент: Погибель (S5 Guns, s5guns:bane) и другие ружья из tacz_bane_guns.
 - `TaczMisfire`, 109 — TaCZ: осечка и «один заряд» для ружей из списков конфига (пневматика пака S5 Guns).
@@ -323,7 +323,7 @@
 | `PlayerEvent.Clone` | `SaBowSync.onClone` |
 | `PlayerEvent.PlayerChangedDimensionEvent` | `CraftedCoreSync.onDimension`, `CsAugSync.onDimension`, `McreatorSync.onDimension`, `WalkersCooldownSync.onDimension` |
 | `PlayerEvent.PlayerLoggedInEvent` | `CraftedCoreSync.onLogin`, `S5GameAuth.onPlayerLogin`, `S5LiveSkins.onPlayerLogin`, `S5VisualRules.onPlayerLogin` |
-| `PlayerEvent.PlayerLoggedOutEvent` | `CraftedCoreSync.onLogout`, `S5GameAuth.onPlayerLogout`, `SaBowSync.onLogout` |
+| `PlayerEvent.PlayerLoggedOutEvent` | `CraftedCoreSync.onLogout`, `S5GameAuth.onPlayerLogout`, `S5LiveSkins.onPlayerLogout`, `SaBowSync.onLogout` |
 | `PlayerEvent.PlayerRespawnEvent` | `CraftedCoreSync.onRespawn` |
 | `PlayerEvent.StartTracking` | `CraftedCoreSync.onStartTracking`, `SaBowSync.onStartTracking` |
 | `PlayerInteractEvent` | `S5GameAuth.onInteract` |

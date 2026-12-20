@@ -123,12 +123,25 @@ public final class S5LiveSkins {
         );
     }
 
+    /**
+     * Вход: новичку — скины тех, кто сейчас онлайн (а не всех, кто заходил с запуска сервера); остальным — скин новичка,
+     * если он у них ещё не стоит (их не было онлайн, когда скин сменился). Записи ушедших остаются на сессию сервера.
+     */
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer sp)) return;
-        for (Map.Entry<UUID, SkinEntry> en : ACTIVE.entrySet()) {
-            SkinEntry v = en.getValue();
-            FixesNet.send(sp, new FixesNet.S5SkinUpdate(en.getKey(), v.url(), v.sha256(), v.model()));
+        if (!(e.getEntity() instanceof ServerPlayer sp) || sp.getServer() == null) return;
+        for (ServerPlayer other : sp.getServer().getPlayerList().getPlayers()) {
+            SkinEntry v = ACTIVE.get(other.getUUID());
+            if (v != null) FixesNet.send(sp, new FixesNet.S5SkinUpdate(other.getUUID(), v.url(), v.sha256(), v.model()));
         }
+        SkinEntry mine = ACTIVE.get(sp.getUUID());
+        if (mine != null) {
+            FixesNet.S5SkinUpdate pkt = new FixesNet.S5SkinUpdate(sp.getUUID(), mine.url(), mine.sha256(), mine.model());
+            for (ServerPlayer other : sp.getServer().getPlayerList().getPlayers()) if (other != sp) FixesNet.send(other, pkt);
+        }
+    }
+
+    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+        REFRESH_COOLDOWN.remove(e.getEntity().getUUID());
     }
 
     public static void applyFromPanel(MinecraftServer server, UUID uuid, String sha256, String model) {

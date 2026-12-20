@@ -39,6 +39,7 @@ public class RpFixes {
         // Живые скины S5: /skin refresh, /s5skin reload|clear и рассылка текущих скинов при входе.
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5LiveSkins::onRegisterCommands);
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5LiveSkins::onPlayerLogin);
+        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5LiveSkins::onPlayerLogout);
         // Игровая авторизация S5 (Offline + Ely.by, проверка через s5panel /api/game/verify).
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5GameAuth::onPlayerLogin);
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5GameAuth::onPlayerLogout);
