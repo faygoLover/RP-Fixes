@@ -79,6 +79,7 @@
     "figura.NetworkStuffOfflineUuidMixin",
     "figura.EntityUtilsOfflineUuidMixin",
     "figura.GeoArmorMissingBoneMixin",
+    "figura.RuntimeResourcesTimeoutMixin",
     "anomaly.PlayerCanSeeAnomalyPostEffectMixin",
     "debuglimits.DebugRendererAccess",
     "debuglimits.KeyboardDebugKeysMixin",

@@ -1,10 +1,10 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.22-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.23-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 149 файлов, 8067 строк Java.
+Всего: 150 файлов, 8110 строк Java.
 
 ## 1. Пакеты
 
@@ -34,7 +34,7 @@
 | `faygolover.rpfixes.mixin.emotecraft` | 3 | 100 |
 | `faygolover.rpfixes.mixin.exposure` | 1 | 41 |
 | `faygolover.rpfixes.mixin.farmandcharm` | 2 | 73 |
-| `faygolover.rpfixes.mixin.figura` | 5 | 118 |
+| `faygolover.rpfixes.mixin.figura` | 6 | 161 |
 | `faygolover.rpfixes.mixin.glowsticks` | 4 | 91 |
 | `faygolover.rpfixes.mixin.ihs` | 1 | 67 |
 | `faygolover.rpfixes.mixin.journeymap` | 1 | 32 |
@@ -182,6 +182,7 @@
 - `EntityUtilsOfflineUuidMixin`, 20 — Figura: игрок с offline UUID — настоящий игрок, см.
 - `GeoArmorMissingBoneMixin`, 32 — Краш Figura + броня GeckoLib без части костей (Zero Contact: повязки без armorBody/armorLeftArm, жилеты и разгрузки без костей рук).
 - `NetworkStuffOfflineUuidMixin`, 20 — Figura: запросы и подписки по offline UUID не отбрасываются, см.
+- `RuntimeResourcesTimeoutMixin`, 43 — Защита от мёртвого зависания клиента при входе (JER/JEI -> ReloadableResourceManager.createReload -> FiguraRuntimeResources.joinFuture): фоновое скачивание ассетов Figura читает HTTP-поток без таймаута, и future.join() навсегда бл…
 - `UIHelperInventoryScissorMixin`, 23 — Figura: рамка игрока в инвентаре выживания — как у ванилы — см.
 
 ### `faygolover.rpfixes.mixin.glowsticks`
@@ -303,7 +304,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 2 из 149.
+Классов без описания: 2 из 150.
 
 ## 3. Подписки на события
 
@@ -394,7 +395,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (95):
+Миксины (96):
 - `decocraft.AnimatedTileEntityMixin` (mixins) → targets = "com.razz.decocraft.common.tileentities.AnimatedTileEntity", remap = false
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
@@ -463,6 +464,7 @@
 - `figura.NetworkStuffOfflineUuidMixin` (client) → targets = "org.figuramc.figura.backend2.NetworkStuff", remap = false
 - `figura.EntityUtilsOfflineUuidMixin` (client) → targets = "org.figuramc.figura.utils.EntityUtils", remap = false
 - `figura.GeoArmorMissingBoneMixin` (client) → GeoArmorRenderer.class, remap = false
+- `figura.RuntimeResourcesTimeoutMixin` (client) → targets = "org.figuramc.figura.resources.FiguraRuntimeResources", remap = false
 - `anomaly.PlayerCanSeeAnomalyPostEffectMixin` (client) → targets = "net.mcreator.anomalyrephased.procedures.PlayerCanSeeAnomalyProcedure", remap = false
 - `debuglimits.DebugRendererAccess` (client) → DebugRenderer.class
 - `debuglimits.KeyboardDebugKeysMixin` (client) → KeyboardHandler.class
