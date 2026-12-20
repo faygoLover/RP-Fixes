@@ -209,7 +209,11 @@ public final class FixesNet {
         }
     }
 
-    /** S5GameAuth: сервер просит клиента предъявить токен или показать окно входа departmentmc.ru. */
+    // Пакеты 5–7 — прежний вход S5 в игре (до 1.7.20). Оставлены зарегистрированными, чтобы не менять протокол канала
+    // (клиенты 1.7.11–1.7.19 заходят, пока проверка не обязательна); сервер их не шлёт, входящие игнорируются.
+    // Вход теперь на этапе подключения — s5/S5LoginGate.
+
+    /** Прежний вход S5 (не используется с 1.7.20). */
     public record S5AuthChallenge(boolean required, String message) {
         static void encode(S5AuthChallenge m, FriendlyByteBuf buf) {
             buf.writeBoolean(m.required);
@@ -221,16 +225,11 @@ public final class FixesNet {
         }
 
         static void handle(S5AuthChallenge m, Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> {
-                if (FMLEnvironment.dist.isClient()) {
-                    faygolover.rpfixes.s5.S5GameAuth.Client.onChallenge(m.required, m.message);
-                }
-            });
             ctx.get().setPacketHandled(true);
         }
     }
 
-    /** S5GameAuth: клиент отправляет сохранённый токен или логин/пароль S5 на проверку серверу. */
+    /** Прежний вход S5 (не используется с 1.7.20): входящие пароли и токены игнорируются. */
     public record S5AuthSubmit(String token, String login, String password) {
         static void encode(S5AuthSubmit m, FriendlyByteBuf buf) {
             buf.writeUtf(m.token != null ? m.token : "", 256);
@@ -243,15 +242,11 @@ public final class FixesNet {
         }
 
         static void handle(S5AuthSubmit m, Supplier<NetworkEvent.Context> ctx) {
-            ServerPlayer sp = ctx.get().getSender();
-            ctx.get().enqueueWork(() -> {
-                if (sp != null) faygolover.rpfixes.s5.S5GameAuth.onSubmit(sp, m.token, m.login, m.password);
-            });
             ctx.get().setPacketHandled(true);
         }
     }
 
-    /** S5GameAuth: результат проверки входа (при успехе клиент сохраняет свежий токен). */
+    /** Прежний вход S5 (не используется с 1.7.20). */
     public record S5AuthResult(boolean ok, String token, String message) {
         static void encode(S5AuthResult m, FriendlyByteBuf buf) {
             buf.writeBoolean(m.ok);
@@ -264,11 +259,6 @@ public final class FixesNet {
         }
 
         static void handle(S5AuthResult m, Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> {
-                if (FMLEnvironment.dist.isClient()) {
-                    faygolover.rpfixes.s5.S5GameAuth.Client.onResult(m.ok, m.token, m.message);
-                }
-            });
             ctx.get().setPacketHandled(true);
         }
     }

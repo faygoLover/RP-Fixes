@@ -109,6 +109,19 @@ dependencies {
     // TacZ: NPCs — выбор точки прицеливания стрелков (09.12).
     compileOnly files('libs/tacznpcs-2.1.0-1.20.1.jar')
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // JUnit — вход S5 (S5AuthCore) против заглушки панели, без запуска игры.
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'file.encoding', 'UTF-8'
+    jvmArgs '-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8'
+    testLogging {
+        events 'passed', 'failed'
+        exceptionFormat 'full'
+    }
 }
 
 tasks.named('processResources', ProcessResources).configure {

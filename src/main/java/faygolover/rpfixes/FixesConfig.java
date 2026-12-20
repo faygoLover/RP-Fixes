@@ -365,8 +365,10 @@ public final class FixesConfig {
                 .define("s5_skin_base_url", "https://departmentmc.ru/auth/textures/");
         S5_PANEL_LOCAL_URL = B.comment("Локальный URL s5panel для сервера Minecraft (/api/internal/skins и /api/game/verify). Пусто — выключено.")
                 .define("s5_panel_local_url", "http://127.0.0.1:24581");
-        S5_AUTH_REQUIRED = B.comment("Авторизация через наш мод (S5GameAuth): требовать подтверждённый токен/логин departmentmc.ru при входе на сервер.",
-                        "Работает и с Offline, и с Ely.by профилем. На время переезда держите false, затем включите true.")
+        S5_AUTH_REQUIRED = B.comment("Вход S5 (S5LoginGate): пускать только тех, чей токен из config/s5_auth.json панель подтвердила",
+                        "(учётка и лицензия активны, ник принадлежит учётке; новый ник ждёт подтверждения администратора).",
+                        "false — проверка идёт так же (привязка ников, заявки), но отказ только пишется в лог.",
+                        "Включение посреди работы отключает онлайн-игроков без подтверждения. Пустой s5_panel_local_url при true — вход закрыт.")
                 .define("s5_auth_required", false);
         B.pop();
         SPEC = B.build();

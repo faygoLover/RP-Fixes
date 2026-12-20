@@ -41,8 +41,9 @@
     игровой сервер, аватары игроков с offline UUID;
   - живые скины `s5/S5LiveSkins` + `mixin/vanilla/AbstractClientPlayerSkinMixin`: панель s5panel по RCON зовёт
     `/s5skin reload|clear`, игрок — `/skin refresh` (опрос `/api/internal/skins`), клиент качает PNG и подменяет скин;
-  - игровая авторизация `s5/S5GameAuth` (окно `S5AuthScreen`, токен в `config/s5_auth.json`, проверка через
-    `/api/game/verify` панели); выключена ключом `s5_auth_required`;
+  - вход S5 при подключении `s5/S5LoginGate` + `s5/S5AuthCore` (миксины `vanilla/ServerLoginGateMixin`,
+    `vanilla/ClientLoginQueryMixin`): токен из `config/s5_auth.json` → `/api/game/verify` панели, игрок ничего не вводит;
+    обязательность — ключ `s5_auth_required` (с 1.7.20; прежний `S5GameAuth` с окном и заморозкой удалён);
   - визуальные правила `s5/S5VisualRules` и чистая невидимость `s5/CleanInvisibility`;
 - **вход на сервер и миры:** `AGoodPlaceTags`, `WorldEditLazyStates`;
 - **правила сервера S5** (пакет `s5`): `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`,
@@ -59,7 +60,7 @@
 |---|---|---|
 | `rpfixes` | вход, конфиг, свой канал | `RpFixes`, `FixesConfig`, `FixesNet` |
 | `fix` | логика заплаток чужих модов, по одному классу на заплатку | класс с именем чужого мода или явления |
-| `s5` | правила и вкус сервера S5 — не исправления ошибок, а решения сервера; здесь же инфраструктура S5 (авторизация, скины) | `S5GameAuth`, `S5LiveSkins`, `S5VisualRules`, `CleanInvisibility`, `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`, `LsoThermometerHud`, `TerralithIntro`, `PerkLocks`, `TaczMisfire`, `TaczNpcAim` |
+| `s5` | правила и вкус сервера S5 — не исправления ошибок, а решения сервера; здесь же инфраструктура S5 (авторизация, скины) | `S5LoginGate` + `S5AuthCore`, `S5LiveSkins`, `S5VisualRules`, `CleanInvisibility`, `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`, `LsoThermometerHud`, `TerralithIntro`, `PerkLocks`, `TaczMisfire`, `TaczNpcAim` |
 | `compat` | мягкая связь с FL Render | `FlRenderCompat` |
 | `mixin` | плагин: применять ли миксин | `RpFixesMixinPlugin` |
 | `mixin.<мод>` | миксины, сгруппированные по чужому моду: `agoodplace`, `anomaly`, `bendy`, `breaching`, `butchery`, `carryon`, `clanginghowl`, `craftedcore`, `csaug`, `cuffed`, `cufflocks`, `customnpcs`, `cybernetic`, `debuglimits`, `decocraft`, `effortless`, `emf`, `emotecraft`, `exposure`, `farmandcharm`, `figura`, `glowsticks`, `ihs`, `journeymap`, `mcreator`, `remorphed`, `saflashlight`, `salocks`, `saweapons`, `sbw`, `scpo`, `securitycraft`, `simpleradio`, `tacz`, `tacznpcs`, `terralith`, `tips`, `vanilla`, `walkers`, `weaponmaster`, `worldedit`, `zerocontact` | имя пакета = чужой мод |
@@ -80,7 +81,7 @@
 «следующий выстрел — осечка», бросается при заряжании. Состояние заплаток («что уже отправлено игроку») — в памяти,
 сбрасывается на выходе игрока.
 
-Файлы у игрока: `config/s5_auth.json` — токен авторизации S5 (`S5GameAuth`); `config/weaponmaster_ydm-common.toml`, ключ
+Файлы у игрока: `config/s5_auth.json` — токен входа S5 (кладёт панель: персональный архив сборки или `s5-link.bat`; `S5LoginGate` читает и при обмене перезаписывает поле `token`); `config/weaponmaster_ydm-common.toml`, ключ
 `uniqueitems` — личные положения стволов TaCZ на теле (`tacz:ak47,x,y,z,rx,ry,rz,размер,слот`), это и есть пресет игрока
 (`fix/WeaponMasterGuns`). В памяти сервера на сессию: текущие скины S5 (`S5LiveSkins.ACTIVE`).
 
@@ -103,7 +104,7 @@
 - визуальные правила S5 (`hide_outline_blocks`, `hide_crosshair`, `show_crosshair_in_creative`, `hide_potion_particles`,
   `hide_enchant_glint`, `clean_invisibility*`) — сервер присылает клиенту пакетом `S5ClientRules`;
 - инфраструктура S5: `figura_game_login_host` (клиент), `figura_login_bridge` (сервер), `s5_skin_base_url`,
-  `s5_panel_local_url`, `s5_auth_required` (по умолчанию false: авторизация не готова к включению, см. §9).
+  `s5_panel_local_url`, `s5_auth_required` (по умолчанию false: проверка идёт, отказы только в логе; порядок включения — §9).
 
 В каком выпуске какой ключ появился — `docs/CHANGELOG.md`.
 
@@ -120,9 +121,9 @@
 | 2 | `FiguraLoginReply` | клиенту | `FiguraGameLogin`: ответ |
 | 3 | `S5ClientRules` | клиенту | `S5VisualRules`: визуальные правила при входе и перезагрузке конфига |
 | 4 | `S5SkinUpdate` | клиенту | `S5LiveSkins`: новый скин игрока (URL, sha256, модель; пусто — сброс) |
-| 5 | `S5AuthChallenge` | клиенту | `S5GameAuth`: при входе — предъявить токен или открыть окно входа |
-| 6 | `S5AuthSubmit` | серверу | клиент: токен или логин/пароль departmentmc.ru |
-| 7 | `S5AuthResult` | клиенту | `S5GameAuth`: итог проверки панелью, свежий токен |
+| 5 | `S5AuthChallenge` | клиенту | не используется с 1.7.20 (прежний вход в игре), оставлен ради протокола `4` |
+| 6 | `S5AuthSubmit` | серверу | не используется с 1.7.20, входящие игнорируются |
+| 7 | `S5AuthResult` | клиенту | не используется с 1.7.20 |
 
 Вход в Figura: клиент берёт у бэкенда номер входа → обычный `joinServer` не прошёл → `FiguraLogin` игровому серверу → сервер
 шлёт `POST /confirm` (ник из соединения, номер) скрипту входа на 127.0.0.1 → `FiguraLoginReply` → Figura идёт за токеном.
@@ -130,10 +131,21 @@
 Скины: панель → RCON `/s5skin reload <uuid> <sha256> <model>` → `S5SkinUpdate` всем онлайн → клиент качает PNG
 (`s5_skin_base_url`), регистрирует `DynamicTexture`. При входе новичку — скины онлайн-игроков, остальным — его скин (1.7.18).
 
-Авторизация: вход → `S5AuthChallenge` → токен из `config/s5_auth.json` или окно → `S5AuthSubmit` → сервер POST
-`/api/game/verify` (`s5_panel_local_url`) → `S5AuthResult`; до успеха игрока держит на месте и отменяет взаимодействие.
+Вход S5 (1.7.20) — не через канал, а запросом этапа входа (`ClientboundCustomQueryPacket` `rpfixes:s5auth`), пока
+игрока ещё нет в мире. `ServerLoginGateMixin` отменяет `handleAcceptedLogin`, пока `S5LoginGate.hold` не решит:
+1. запрос `TX_ASK` → клиент (`ClientLoginQueryMixin`) отвечает токеном из `config/s5_auth.json`; клиент без RP Fixes
+   1.7.20 отвечает пустым пакетом (ваниль) → «обновите сборку»; нет ответа 10 с → кик;
+2. сервер POST `/api/game/verify` (`s5_panel_local_url`): токен, ник, UUID (offline — из ника), IP игрока. Панель:
+   учётка и лицензия активны, ник принадлежит учётке (новый — заявка администратору, `name_pending`), истёкший токен
+   после входа на сайте меняет на новый;
+3. новый токен уходит клиенту запросом `TX_STORE` (без ответа: ответ пришёл бы после перехода соединения в игру);
+4. отказ — кик с текстом панели (`error`); панель недоступна — пускает, если тот же ник с тем же токеном проходил
+   проверку за 12 ч (`S5AuthCore.Grace`, в памяти), иначе кик.
+Пределы: на IP 3 одновременные проверки и 30 в минуту, всего 8 одновременных (`S5AuthCore.Limits`). При
+`s5_auth_required = false` всё то же, но отказы только в логе («не прошёл бы»). Включение ключа посреди работы
+отключает онлайн-игроков, не прошедших проверку при входе. Одиночная игра и LAN — без проверки.
 
-HTTP из мода: `FiguraGameLogin` — `java.net.http.HttpClient`; `S5LiveSkins` и `S5GameAuth` — `HttpURLConnection` в общем
+HTTP из мода: `FiguraGameLogin` и `S5AuthCore.Panel` — `java.net.http.HttpClient` с таймаутами; `S5LiveSkins` — `HttpURLConnection` в общем
 пуле `CompletableFuture`.
 
 ## 9. Ловушки
@@ -150,9 +162,12 @@ HTTP из мода: `FiguraGameLogin` — `java.net.http.HttpClient`; `S5LiveSki
 - **Меню-терминал S5 чинится не здесь** (`Menu Concepts/fm/gen.py`).
 - **`defaultRequire: 1`**: миксин без явного `require = 0` при изменённой цели роняет запуск игры (у 53 из 92 так).
   Новую заплатку на чужой мод — с `require = 0`, если без неё игра работает.
-- **`s5_auth_required = true` не включать**, пока авторизация не доведена: клиент без мода висит без кика, до входа
-  открыты чат, команды, атака и контейнеры, пароль идёт по нешифрованному соединению offline-mode, у сервера нет предела
-  частоты попыток (аудит 20.12, `_notes/audit-2026-12-20-fixes-net-core.md`).
+- **Порядок включения `s5_auth_required = true`:** сначала панель с проверкой ников (S5 Packs `71aa2ec` и новее) на CT100,
+  потом сборка с RP Fixes 1.7.20+ у игроков, потом ключ. Перед включением посмотреть в логе сервера строки
+  «S5 вход (не обязателен) … не прошёл бы» и разобрать заявки на ники в панели. Клиенты старше 1.7.20 после включения
+  не войдут. Вход держится на `ServerLoginPacketListenerImpl.handleAcceptedLogin` и `handleCustomQueryPacket`
+  (Forge 47) и `ClientHandshakePacketListenerImpl.handleCustomQuery` — при обновлении Forge проверить.
+- Токен идёт по игровому соединению открыто, если не включён TLS flnettweaks. Пароль через игру не идёт вовсе.
 - **Осечка TaCZ привязана к TaCZ 1.1.8:** события `GunReloadEvent`/`GunShootEvent`/`GunFireEvent`, флаг «шарик в
   стволе» и пакет `ServerMessageSound`. Ружью из списка нужен затвор `manual_action` (повторный взвод — штатный bolt) и
   ключ `jam` в `sounds` дисплея.
@@ -164,7 +179,9 @@ HTTP из мода: `FiguraGameLogin` — `java.net.http.HttpClient`; `S5LiveSki
 
 ## 10. Тесты
 
-Игровых тестов нет. `python ../_family/family.py verify "RP Fixes"` — компиляция. Проверка — запуск сборки с
+Игровых тестов нет. JUnit (`gradlew.bat test`, идёт и в `build`): `s5/S5AuthCoreTest` — вход S5 против заглушки
+панели на `com.sun.net.httpserver`. Проверки панели — `S5 Packs/panel/test_s5auth_panel.py`.
+`python ../_family/family.py verify "RP Fixes"` — компиляция. Проверка — запуск сборки с
 нужными модами (стенды `Pack Audit`).
 
 ## 11. Документы в docs/

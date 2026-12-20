@@ -40,11 +40,13 @@ public class RpFixes {
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5LiveSkins::onRegisterCommands);
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5LiveSkins::onPlayerLogin);
         MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5LiveSkins::onPlayerLogout);
-        // Игровая авторизация S5 (Offline + Ely.by, проверка через s5panel /api/game/verify).
-        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5GameAuth::onPlayerLogin);
-        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5GameAuth::onPlayerLogout);
-        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5GameAuth::onPlayerTick);
-        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5GameAuth::onInteract);
+        // Вход S5 при подключении (токен из config/s5_auth.json → s5panel /api/game/verify); сама проверка — миксин
+        // ServerLoginGateMixin, здесь — учёт подтверждённых и включение s5_auth_required посреди работы.
+        MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5LoginGate::onPlayerLogout);
+        net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus()
+                .addListener(faygolover.rpfixes.s5.S5LoginGate::onConfigLoad);
+        net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus()
+                .addListener(faygolover.rpfixes.s5.S5LoginGate::onConfigReload);
         // SCP: Overtime / CraftedCore / Walkers: меньше пакетов и команд каждый тик (классы грузятся только при своём моде).
         var mods = net.minecraftforge.fml.ModList.get();
         // Emotecraft: эмоция с потерянным «стопом» не висит у других вечно.
@@ -148,7 +150,6 @@ public class RpFixes {
             // Правила S5: скрытие обводки служебных блоков, прицела и невидимых игроков/мобов.
             MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5VisualRules.Client::onLogout);
             MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5LiveSkins.Client::onLogout);
-            MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5GameAuth.Client::onLogout);
             MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5VisualRules.Client::onRenderBlockHighlight);
             MinecraftForge.EVENT_BUS.addListener(faygolover.rpfixes.s5.S5VisualRules.Client::onRenderGuiOverlay);
             MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.HIGHEST, false,
