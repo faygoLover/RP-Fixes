@@ -36,6 +36,7 @@ public final class RpFixesMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".emotecraft.")) return has("emotecraft");
         if (mixinClassName.contains(".agoodplace.")) return has("a_good_place");
         if (mixinClassName.contains(".scpo.")) return has("scpo");
+        if (mixinClassName.contains(".cybernetic.")) return has("cybernetic_system");
         if (mixinClassName.contains(".mcreator.Scpo")) return has("scpo");
         if (mixinClassName.contains(".mcreator.Mek")) return has("mekanismexplosives");
         if (mixinClassName.contains(".csaug.")) return has("csaugmentations");

@@ -1,19 +1,19 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.16-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.17-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 142 файлов, 7660 строк Java.
+Всего: 145 файлов, 7731 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 805 |
+| `faygolover.rpfixes` | 3 | 809 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
-| `faygolover.rpfixes.fix` | 31 | 1960 |
-| `faygolover.rpfixes.mixin` | 1 | 71 |
+| `faygolover.rpfixes.fix` | 32 | 1986 |
+| `faygolover.rpfixes.mixin` | 1 | 72 |
 | `faygolover.rpfixes.mixin.agoodplace` | 1 | 25 |
 | `faygolover.rpfixes.mixin.anomaly` | 1 | 20 |
 | `faygolover.rpfixes.mixin.bendy` | 2 | 67 |
@@ -26,6 +26,7 @@
 | `faygolover.rpfixes.mixin.cuffed` | 2 | 44 |
 | `faygolover.rpfixes.mixin.cufflocks` | 1 | 32 |
 | `faygolover.rpfixes.mixin.customnpcs` | 2 | 85 |
+| `faygolover.rpfixes.mixin.cybernetic` | 1 | 20 |
 | `faygolover.rpfixes.mixin.debuglimits` | 5 | 92 |
 | `faygolover.rpfixes.mixin.decocraft` | 1 | 54 |
 | `faygolover.rpfixes.mixin.effortless` | 1 | 21 |
@@ -43,7 +44,7 @@
 | `faygolover.rpfixes.mixin.salocks` | 2 | 70 |
 | `faygolover.rpfixes.mixin.saweapons` | 4 | 100 |
 | `faygolover.rpfixes.mixin.sbw` | 1 | 33 |
-| `faygolover.rpfixes.mixin.scpo` | 8 | 251 |
+| `faygolover.rpfixes.mixin.scpo` | 9 | 271 |
 | `faygolover.rpfixes.mixin.securitycraft` | 3 | 101 |
 | `faygolover.rpfixes.mixin.simpleradio` | 1 | 21 |
 | `faygolover.rpfixes.mixin.tacz` | 1 | 28 |
@@ -60,7 +61,7 @@
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 371 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 375 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 276 — Свой сетевой канал RP Fixes (с 1.5.4).
 - `RpFixes`, 158 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
@@ -86,6 +87,7 @@
 - `FiguraGameLogin`, 76 — Figura: вход на наш бэкенд через игровой сервер, сторона сервера (клиент — FiguraLoginClient).
 - `FiguraInventoryScissor`, 28 — Figura 0.1.5 рисует игрока в окне инвентаря сама и обрезает его рамкой (x-15, y-39)…(x+17, y+4) — это окошко творческого инвентаря (там size = 20).
 - `FiguraLoginClient`, 88 — Figura 0.1.6, клиент, только для нашего бэкенда (figura_game_login_host): вход: не прошёл через Ely.by или Mojang (офлайн-профиль) — подтвердить через игровой сервер (FiguraGameLogin); UUID версии 3: сервер S5 в offline-mode, у вс…
+- `GeoHandsSkip`, 26 — SCP: Overtime 2.1 и Cybernetic System 1.4.1, ItemAnimationFactory.animatedItems: на каждый тик игрока, в обеих фазах и на обеих сторонах, мод сначала копирует предметы обеих рук (ItemStack.copy — копия всего NBT и capabilities) и …
 - `HmiAutoExclude`, 135 — Hold My Items рисует руку и предмет в 1-м лице по-своему и спорит с модами, у которых свой вид предмета в руке (оружие TaCZ/Superb Warfare/LesRaisins, предметы GeckoLib и т.п.).
 - `LazyBends`, 9 — Часть тела, которую сейчас ставит эмоция (AnimationApplier.updatePart), — для направления сгиба в BendHelperMixin.
 - `McreatorSync`, 55 — Моды MCreator (SCP: Overtime, Mekanism Explosives): переменные игрока (syncPlayerVariables) и мира (syncData — всем игрокам сервера или измерения) процедуры шлют каждый тик, даже если ничего не поменялось.
@@ -101,7 +103,7 @@
 - `ZeroContactSync`, 56 — ZeroContact: последнее отправленное игроку значение выносливости и её «вкл/выкл».
 
 ### `faygolover.rpfixes.mixin`
-- `RpFixesMixinPlugin`, 71 — Вставки в чужие моды применяются, только если этот мод есть в сборке (иначе Mixin ругался бы на отсутствующие цели).
+- `RpFixesMixinPlugin`, 72 — Вставки в чужие моды применяются, только если этот мод есть в сборке (иначе Mixin ругался бы на отсутствующие цели).
 
 ### `faygolover.rpfixes.mixin.agoodplace`
 - `AGoodPlaceLoginMixin`, 25 — A Good Place 1.2.8, клиент: на входе на сервер мод разбирает свои списки блоков с тегами, а теги сервер шлёт позже.
@@ -143,6 +145,9 @@
 ### `faygolover.rpfixes.mixin.customnpcs`
 - `NbtBookPrettyMixin`, 60 — Custom NPCs GBPort, клиент: NBT-книжка («Редактировать NBT») открывала редактор одной строкой CompoundTag.toString().
 - `PlayerSoundMixin`, 25 — Custom NPCs, клиент: каждый звук, который играет у игрока (шаги, удары, музыка), уходил серверу SPacketPlayerSound(Plays) — ради скриптового события игрока playSound (~60 пакетов/с от каждого).
+
+### `faygolover.rpfixes.mixin.cybernetic`
+- `CyberneticHandAnimCopyMixin`, 20 — Не копировать обе руки каждый тик, если в руках нет GeoItem.
 
 ### `faygolover.rpfixes.mixin.debuglimits`
 - `DebugRendererAccess` (interface), 13 — Включены ли границы чанков (поле закрыто).
@@ -223,6 +228,7 @@
 - `ScpoChaseThemeMixin`, 24 — SCP: Overtime: музыка погони SCP-106 без N² /stopsound в тик (см.
 - `ScpoCommandCacheMixin`, 62 — SCP: Overtime: процедуры тика выполняют команды строкой (частицы, tp, team join, effect...) — разбор строки каждый тик на каждую сущность.
 - `ScpoEffectRefreshMixin`, 55 — SCP: Overtime: процедуры тика (игрок, сущность, эффект, предмет в руке/на голове) каждый тик заново дают короткий эффект — у игрока это пакет эффекта каждый тик (присед, костюм химзащиты, «Когда наступает день», ПНВ...).
+- `ScpoHandAnimCopyMixin`, 20 — Не копировать обе руки каждый тик, если в руках нет GeoItem.
 - `ScpoHunterMixin`, 24 — SCP: Overtime: «охотник во тьме» ищет только SCP-689, а не все сущности в 25 блоках (см.
 - `ScpoRemoveMalOMixin`, 22 — SCP: Overtime: выход из команды — Mal-O (команда 1471) — проверкой на Java вместо команды каждый тик (см.
 - `ScpoRemoveNVGMixin`, 22 — SCP: Overtime: выход из команды — ПНВ (команда 966) — проверкой на Java вместо команды каждый тик (см.
@@ -293,7 +299,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 2 из 142.
+Классов без описания: 2 из 145.
 
 ## 3. Подписки на события
 
@@ -363,7 +369,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 92
+- common: `FixesConfig`, вызовов define 93
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -385,7 +391,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (90):
+Миксины (92):
 - `decocraft.AnimatedTileEntityMixin` (mixins) → targets = "com.razz.decocraft.common.tileentities.AnimatedTileEntity", remap = false
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
@@ -393,6 +399,8 @@
 - `effortless.EffortlessLogMixin` (mixins) → targets = "nl.requios.effortlessbuilding.EffortlessBuilding", remap = false
 - `breaching.NightstickLightsMixin` (mixins) → targets = "com.victoriomods.taczballisticbreaching.NightstickFlashlightLightHandler", remap = false
 - `scpo.ScpoChaseThemeMixin` (mixins) → targets = "net.scpo.procedures.ChaseThemeProcedure", remap = false
+- `scpo.ScpoHandAnimCopyMixin` (mixins) → targets = "net.scpo.init.ItemAnimationFactory", remap = false
+- `cybernetic.CyberneticHandAnimCopyMixin` (mixins) → targets = "net.mcreator.techdecor.init.ItemAnimationFactory", remap = false
 - `scpo.ScpoRemoveTeam178Mixin` (mixins) → targets = "net.scpo.procedures.RemoveTeam178Procedure", remap = false
 - `scpo.ScpoRemoveNVGMixin` (mixins) → targets = "net.scpo.procedures.RemoveNVGProcedure", remap = false
 - `scpo.ScpoRemoveMalOMixin` (mixins) → targets = "net.scpo.procedures.RemoveMalOProcedure", remap = false

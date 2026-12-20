@@ -86,6 +86,12 @@
   зовёт refresh без условия (`respawned || shouldGenerateLootOnMark`), а refresh делает setChanged, обновление блока и прямой пакет
   всем в 64 блоках. Перекладка предметов игроком идёт через setChanged самого ящика и не затронута.
 
+1.7.17 · рендер и тики игроков (аудит NBT 18.12, `Pack Audit/NBT-render-2026-12-18.md`):
+- `geo_hands_skip` (обе стороны) — `mixin/scpo/ScpoHandAnimCopyMixin`, `mixin/cybernetic/CyberneticHandAnimCopyMixin`, логика
+  `fix/GeoHandsSkip`: `ItemAnimationFactory.animatedItems` (SCP: Overtime 2.1, Cybernetic System 1.4.1) отменяется в начале,
+  если фаза не START или ни в одной руке нет `GeoItem`. Мод копировал обе руки (`ItemStack.copy`) до этой проверки: до 80 копий
+  в секунду на игрока на сторону, тяжело с книгой. С `GeoItem` в руке в START обработчик работает как был.
+
 | Что | Где | Образец | Не забыть |
 |---|---|---|---|
 | заплатку чужого мода | 1) миксин в `mixin/<мод>/` (новый мод — новый пакет); 2) логика в `fix/<Имя>`; 3) выключатель в `FixesConfig`; 4) строка в `rpfixes.mixins.json`; 5) **ветка в `RpFixesMixinPlugin`** для нового пакета; 6) jar чужого мода в `libs/` и `compileOnly` в `build.gradle` | `mixin/farmandcharm` + `fix/FarmCharmSync` | чужой класс — `remap = false`; по возможности `require = 0`, чтобы обновление чужого мода не роняло запуск; проверить на версии мода из сборки |

@@ -16,6 +16,7 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.BooleanValue EXPOSURE_STAND_ROTATION_ON_CHANGE;
     public static final ForgeConfigSpec.BooleanValue SA_LOOT_REFRESH_DEDUP;
     public static final ForgeConfigSpec.BooleanValue FA_PLAYER_OFFHAND;
+    public static final ForgeConfigSpec.BooleanValue GEO_HANDS_SKIP;
     public static final ForgeConfigSpec.ConfigValue<String> EMF_EMOTE_MODE;
     public static final ForgeConfigSpec.BooleanValue WORLDEDIT_LAZY_STATES;
     public static final ForgeConfigSpec.BooleanValue SAFE_BENDS;
@@ -122,6 +123,9 @@ public final class FixesConfig {
                 .define("sa_loot_refresh_dedup", true);
         FA_PLAYER_OFFHAND = B.comment("FA+Player: проверять щит и карту во второй руке без перевода инвентаря в строку.")
                 .define("fa_player_offhand", true);
+        GEO_HANDS_SKIP = B.comment("SCP: Overtime и Cybernetic System: не копировать предметы обеих рук каждый тик, если в руках нет",
+                        "анимированного предмета GeckoLib (с книгой в руке было до 80 копий в секунду на игрока).")
+                .define("geo_hands_skip", true);
         EMF_EMOTE_MODE = B.comment("Эмоции Emotecraft и анимации RP Sports с Fresh Animations (Entity Model Features), клиент:",
                         "vanilla — пока играет эмоция, игрок рисуется обычной моделью; pause — модель Fresh Animations, но её",
                         "анимации стоят; off — не трогать.")

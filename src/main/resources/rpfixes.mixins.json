@@ -13,6 +13,8 @@
     "effortless.EffortlessLogMixin",
     "breaching.NightstickLightsMixin",
     "scpo.ScpoChaseThemeMixin",
+    "scpo.ScpoHandAnimCopyMixin",
+    "cybernetic.CyberneticHandAnimCopyMixin",
     "scpo.ScpoRemoveTeam178Mixin",
     "scpo.ScpoRemoveNVGMixin",
     "scpo.ScpoRemoveMalOMixin",
