@@ -1,6 +1,7 @@
 # RP Fixes — карта
 
-Версия на момент написания: 1.5.10 (26.11.2026). Факты по 107 классам и всем миксинам с их целями — `docs/INDEX.md`.
+Версия на момент написания: 1.7.18 (20.12.2026). 145 классов, 92 миксина (55 общих, 37 клиентских); факты по классам и
+целям миксинов — `docs/INDEX.md`, история выпусков — `docs/CHANGELOG.md`.
 
 ## 1. Что делает и чего не делает
 
@@ -30,10 +31,19 @@
 
 **Группы заплаток** (подробно — по описанию класса в `docs/INDEX.md`):
 - **трафик «только при изменении»:** `McreatorSync`, `ScpoTicks` (SCP: Overtime), `CraftedCoreSync`, `CsAugSync`,
-  `SbwSync`, `ZeroContactSync`, `FarmCharmSync`, `WalkersCooldownSync`, `BlockSyncOnChange`;
+  `SbwSync`, `ZeroContactSync`, `FarmCharmSync`, `WalkersCooldownSync`, `BlockSyncOnChange`, `DecocraftAnimations`,
+  SA Decor (`salocks/SaLootRefreshDedupMixin`), Exposure (`exposure/CameraStandRotationMixin`);
+- **нагрузка сервера и клиента:** книга рецептов без сохранения (`vanilla/RecipeBookSaveMixin`), TaCZ без ожидания моделей
+  (`tacz/GunPackPreloadMixin`), `GeoHandsSkip` (SCP: Overtime, Cybernetic System), `FaPlayerOffhand` (EMF), кеш скинов JourneyMap;
 - **анимации и эмоции:** `EmoteFixes`, `EmoteStale`, `EmoteConfigRetry`, `LazyBends`, `CuffedEmotes`, `HmiAutoExclude`;
-- **бэкенд Figura S5:** `FiguraLoginClient` (клиент) + `FiguraGameLogin` (сервер): вход без аккаунта Ely.by или Mojang через
-  игровой сервер, аватары игроков с offline UUID;
+- **инфраструктура S5** (не заплатки; план — вынести в отдельный мод, `_notes/audit-2026-12-20-fixes-net-core.md`):
+  - бэкенд Figura: `FiguraLoginClient` (клиент) + `FiguraGameLogin` (сервер) — вход без аккаунта Ely.by или Mojang через
+    игровой сервер, аватары игроков с offline UUID;
+  - живые скины `s5/S5LiveSkins` + `mixin/vanilla/AbstractClientPlayerSkinMixin`: панель s5panel по RCON зовёт
+    `/s5skin reload|clear`, игрок — `/skin refresh` (опрос `/api/internal/skins`), клиент качает PNG и подменяет скин;
+  - игровая авторизация `s5/S5GameAuth` (окно `S5AuthScreen`, токен в `config/s5_auth.json`, проверка через
+    `/api/game/verify` панели); выключена ключом `s5_auth_required`;
+  - визуальные правила `s5/S5VisualRules` и чистая невидимость `s5/CleanInvisibility`;
 - **вход на сервер и миры:** `AGoodPlaceTags`, `WorldEditLazyStates`;
 - **правила сервера S5** (пакет `s5`): `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`,
   `PerkLocks`, `LsoThermometerHud`, `TerralithIntro`, `TaczMisfire` (осечка и «один заряд» у ружей TaCZ из списков
@@ -48,51 +58,13 @@
 | Пакет | За что отвечает | С чего начать читать |
 |---|---|---|
 | `rpfixes` | вход, конфиг, свой канал | `RpFixes`, `FixesConfig`, `FixesNet` |
-| `fix` | логика заплаток чужих модов (27 классов), по одному классу на заплатку | класс с именем чужого мода или явления |
-| `s5` | правила и вкус сервера S5 — не исправления ошибок, а решения сервера | `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`, `LsoThermometerHud`, `TerralithIntro`, `PerkLocks`, `TaczMisfire`, `TaczNpcAim` |
+| `fix` | логика заплаток чужих модов, по одному классу на заплатку | класс с именем чужого мода или явления |
+| `s5` | правила и вкус сервера S5 — не исправления ошибок, а решения сервера; здесь же инфраструктура S5 (авторизация, скины) | `S5GameAuth`, `S5LiveSkins`, `S5VisualRules`, `CleanInvisibility`, `PaintingsGmOnly`, `EffortlessQuiet` (+ `EffortlessKeys`), `PlayerDebugLimits`, `LsoThermometerHud`, `TerralithIntro`, `PerkLocks`, `TaczMisfire`, `TaczNpcAim` |
 | `compat` | мягкая связь с FL Render | `FlRenderCompat` |
 | `mixin` | плагин: применять ли миксин | `RpFixesMixinPlugin` |
-| `mixin.<мод>` | миксины, сгруппированные по чужому моду: `agoodplace`, `anomaly`, `bendy`, `breaching`, `butchery`, `carryon`, `clanginghowl`, `craftedcore`, `csaug`, `cuffed`, `cufflocks`, `customnpcs`, `debuglimits`, `effortless`, `emotecraft`, `exposure`, `farmandcharm`, `figura`, `glowsticks`, `ihs`, `mcreator`, `remorphed`, `saflashlight`, `salocks`, `saweapons`, `sbw`, `scpo`, `securitycraft`, `simpleradio`, `tacz`, `tacznpcs`, `terralith`, `tips`, `vanilla`, `walkers`, `weaponmaster`, `worldedit`, `zerocontact` | имя пакета = чужой мод |
+| `mixin.<мод>` | миксины, сгруппированные по чужому моду: `agoodplace`, `anomaly`, `bendy`, `breaching`, `butchery`, `carryon`, `clanginghowl`, `craftedcore`, `csaug`, `cuffed`, `cufflocks`, `customnpcs`, `cybernetic`, `debuglimits`, `decocraft`, `effortless`, `emf`, `emotecraft`, `exposure`, `farmandcharm`, `figura`, `glowsticks`, `ihs`, `journeymap`, `mcreator`, `remorphed`, `saflashlight`, `salocks`, `saweapons`, `sbw`, `scpo`, `securitycraft`, `simpleradio`, `tacz`, `tacznpcs`, `terralith`, `tips`, `vanilla`, `walkers`, `weaponmaster`, `worldedit`, `zerocontact` | имя пакета = чужой мод |
 
 ## 4. Хочу добавить… — рецепты
-
-1.7.14 · Decocraft 3.0.4-s5.2. Ключ `fixes.decocraft_animation_sync` в `rpfixes-common.toml` включён по умолчанию.
-Общий миксин `mixin/decocraft/AnimatedTileEntityMixin` на сервере пропускает tick в двух состояниях покоя
-автомата и колеса. При смене анимации сверяет итоговое имя после выбора any/any_other с предыдущим.
-`fix/DecocraftAnimations` отправляет штатный пакет наблюдателям уже загруженного чанка. До привязки к миру
-пакетов нет, первичный animName приходит в update tag. Клиентские часы и формат пакета сохранены.
-При обновлении Decocraft проверить items.json, длины и правила animation_end обеих моделей, а также
-точку вызова SimpleChannel.send. При выключенной настройке остаются обычный tick и исходный получатель ALL.
-
-Клиентские заплатки 1.7.13 (обе включены по умолчанию, цели через `@Pseudo`):
-- `journeymap_skin_keys` — `mixin/journeymap/IgnSkinMixin` меняет ключи get и обоих put в getImageFromUrl (6.0.6). Загрузка по исходному URL остаётся асинхронной.
-- `fa_player_offhand` — `mixin/emf/OffhandMixin` и `fix/FaPlayerOffhand` для ASM в EMF 3.3.7. Два выражения FA+Player 1.1 проверяют ID предмета второй руки, совпадения только в посторонних NBT-тегах игнорируются. При недоступном API сохраняется штатный путь.
-
-1.7.15 · замер живого сервера 19.12 (`Pack Audit/spark/2026-12-19-claude-live.md`), все три включены по умолчанию:
-- `recipe_book_no_save` (сервер) — `mixin/vanilla/RecipeBookSaveMixin`: `ServerRecipeBook.toNbt` пишет только настройки книги
-  и пустые `recipes`/`toBeDisplayed`. Все ~18 тыс. рецептов открывает Quark (Automatic Recipe Unlock) при каждом входе, поэтому
-  хранить их не нужно; это было 96 % объёма playerdata и тик ~1 с при каждом автосохранении. Если Quark уберут или выключат
-  модуль, а книга рецептов понадобится — выключить ключ.
-- `tacz_no_preload_wait` (клиент) — `mixin/tacz/GunPackPreloadMixin`: в `ClientIndexManager.preloadExternalModels` (TaCZ 1.2.0)
-  не ждать `join()` всех моделей после синхронизации ганпака при входе. Модели достраиваются в фоновом потоке TaCZ, рендер
-  берёт готовые через `getIfReady`. Было: зависание клиента 15–35 с после входа.
-- `exposure_stand_rotation_on_change` (сервер) — `mixin/exposure/CameraStandRotationMixin`: `CameraStandEntity.syncRotationToClientsIfNeeded`
-  (Exposure 1.9.21) шлёт поворот только при изменении. Первичный поворот — штатно в `ServerEntityMixin.addPairing` самого Exposure.
-
-1.7.16 · трафик блочных сущностей 18.12 (окно B: SA Decor 5 325 из 6 324 обновлений, ~4 МБ/мин):
-- `sa_loot_refresh_dedup` (сервер) — `mixin/salocks/SaLootRefreshDedupMixin`: `DecorLootVisualRefresh.refresh` (SA Decor 1.0.3)
-  пропускается, если хэш `getUpdateTag` + состояния блока тот же, что при прошлом вызове для этой блочной сущности.
-  Причина: `DecorLootLockSyncEvents.tickNearbyLootRespawns` раз в 100 тиков на игрока для «видимых» лут-ящиков в радиусе 20
-  зовёт refresh без условия (`respawned || shouldGenerateLootOnMark`), а refresh делает setChanged, обновление блока и прямой пакет
-  всем в 64 блоках. Перекладка предметов игроком идёт через setChanged самого ящика и не затронута.
-
-1.7.17 · рендер и тики игроков (аудит NBT 18.12, `Pack Audit/NBT-render-2026-12-18.md`):
-- `geo_hands_skip` (обе стороны) — `mixin/scpo/ScpoHandAnimCopyMixin`, `mixin/cybernetic/CyberneticHandAnimCopyMixin`, логика
-  `fix/GeoHandsSkip`: `ItemAnimationFactory.animatedItems` (SCP: Overtime 2.1, Cybernetic System 1.4.1) отменяется в начале,
-  если фаза не START или ни в одной руке нет `GeoItem`. Мод копировал обе руки (`ItemStack.copy`) до этой проверки: до 80 копий
-  в секунду на игрока на сторону, тяжело с книгой. С `GeoItem` в руке в START обработчик работает как был.
-
-1.7.18 · `S5LiveSkins`: при входе новичку уходят скины только тех, кто онлайн, а остальным — скин новичка (раньше — все записи с запуска сервера); кулдаун `/skin refresh` чистится при выходе.
 
 | Что | Где | Образец | Не забыть |
 |---|---|---|---|
@@ -108,6 +80,10 @@
 «следующий выстрел — осечка», бросается при заряжании. Состояние заплаток («что уже отправлено игроку») — в памяти,
 сбрасывается на выходе игрока.
 
+Файлы у игрока: `config/s5_auth.json` — токен авторизации S5 (`S5GameAuth`); `config/weaponmaster_ydm-common.toml`, ключ
+`uniqueitems` — личные положения стволов TaCZ на теле (`tacz:ak47,x,y,z,rx,ry,rz,размер,слот`), это и есть пресет игрока
+(`fix/WeaponMasterGuns`). В памяти сервера на сессию: текущие скины S5 (`S5LiveSkins.ACTIVE`).
+
 ## 6. Связи
 
 - От модов семейства не зависит. FL Render — мягко (`compat/FlRenderCompat`). RP Perks — по чертам
@@ -121,39 +97,44 @@
 и клиент (свой файл), поэтому значения по умолчанию совпадают с сервером S5. На живом
 сервере действует файл сервера плюс слой S5 Packs; ключи не переименовывать.
 
-- 1.7.0: Погибель — `tacz_bane_guns`, `tacz_bane_recoil_start`, `tacz_bane_yell`, `tacz_bane_yell_distance`,
-  `tacz_bane_yell_volume` (все клиентские). Разгон точности — не здесь, а «нагрев» самого ружья в паке S5 Guns
-  (`heat` + Lua `s5guns:bane_logic`); число выстрелов до нормы отдачи берётся оттуда же (`heat.max / heat.per_shot`).
-  Голос — `assets/rpfixes/bane/{yell,reload,unequip,draw}_N.wav` в jar: фразы Погибели из Borderlands 2
-  (`Play_VOCT_AnnoyingGun_Fire/Reloading/Unequip`, достаёт `S5 Guns/tools/bl2_bane_sounds.py`); `draw` в BL2 нет.
-- 1.7.2: голос Погибели слышит только тот, кто её держит (чужие — обычные звуки MP5 от TaCZ). Ор мимо громкости игры,
-  фразы перезарядки/убрал — с громкостью игры (общая × «Игроки», как ружья TaCZ). Ключ `tacz_bane_yell_distance` убран.
-- 1.7.3: ор Погибели — до 4 наложенных слоёв без пауз (`BaneYell.spawnLayer`). Встроенный клиентский ресурспак
-  `resources/resourcepacks/rpfixes_models` (3D-модель сигареты Tobacconist), подключается в `RpFixes`, если мод стоит.
-- 1.7.4: `farm_and_charm_pet_bowl_last_food` — последняя порция корма не пропадает в миске (миксин `farmandcharm/PetBowlLastFoodMixin`).
-  Сигарета во рту: вид `fixed` моделей `rpfixes_models` — фильтр (z = 16 модели) у рта, огонёк наружу; им же рисует рот
-  Tobacconist (`MouthCurioLayer`) и рамка для предметов.
-- 1.7.5: `weaponmaster_tacz_guns` (клиент) — стволы TaCZ из хотбара на теле через Weapon Master (`fix/WeaponMasterGuns`,
-  миксины `mixin/weaponmaster`). Начало — положения авторов ружейных паков (`hotbar_show`, `offhand_show`), поверх — окно
-  Weapon Master. Личные настройки по id ствола лежат у игрока в `config/weaponmaster_ydm-common.toml`, ключ `uniqueitems`:
-  `tacz:ak47,x,y,z,rx,ry,rz,размер,слот` (сотые блока, градусы, проценты). Этот файл и есть пресет игрока.
-- 1.7.6: `figura_game_login_host` (клиент: для какого бэкенда, пусто — выключено), `figura_login_bridge` (сервер: адрес скрипта
-  входа `S5 Packs/panel/sculptor/s5figura_auth.py`, пусто — выключено).
-- 1.7.7: `zerocontact_plate_rollback` — безопасный возврат бронеплиты/маски при снятии плитника/шлема (`fix/ZeroContactPlateRollback`, `mixin/zerocontact/PlateRollbackMixin`), убирает дюп при полном инвентаре.
-- 1.7.8: `tacz_npc_body_aim`, `tacz_npc_aim_head`, `tacz_npc_aim_chest`, `tacz_npc_aim_abdomen`, `tacz_npc_aim_legs` — стрелки `TacZ: NPCs` целятся по частям тела на каждую очередь с проверкой укрытий (`s5/TaczNpcAim`, миксин `mixin/tacznpcs/AutoGunOperatorAimMixin`).
-- 1.7.9: `zerocontact_concurrent_modules` (`mixin/zerocontact/SimpleModuleContainerMixin` — `HashMap` → `ConcurrentHashMap`, фикс CME в Netty), `securitycraft_bookshelf_strip_items` (`mixin/securitycraft/BookshelfSyncMixin` — убирает `Items` из `getUpdateTag()` укреплённой книжной полки), `securitycraft_reinforced_warning` (`fix/SecurityCraftTooltip` — красное предупреждение в лоре укреплённых блоков SecurityCraft).
-- 1.7.10: серверные визуальные правила S5 (`s5/S5VisualRules`, пакет #3 `S5ClientRules`, протокол `FixesNet` поднят до `2`): `hide_outline_blocks` (по умолчанию `minecraft:barrier`, `push_zone:push_zone` — обводка скрыта в выживании/приключении), `hide_crosshair`, `show_crosshair_in_creative`, `hide_potion_particles` (`mixin/vanilla/LivingEntityParticlesMixin`), `hide_enchant_glint` (`mixin/vanilla/ItemStackGlintMixin`). Чистая замена `Better Invisibility` (`s5/CleanInvisibility`, `mixin/vanilla/EntityInvisibilityMixin`): `clean_invisibility`, `clean_invisibility_hide_mob_equipment` — полное скрытие невидимых игроков от обычных игроков (модель, броня, оружие, Curios, тень, ник, частицы), без агра мобов и без слёта эффекта; другие ГМы (`op 2` / креатив / наблюдатель) и сам игрок в F5 видят невидимого игрока полупрозрачным.
-- 1.5.11: `tacz_no_casing_guns` (ружья без гильз TaCZ Tactical Breaching, миксин `breaching/NoCasingMixin`).
-  Коллизия ХИС (`glowsticks.*NoCollisionMixin`) перенесена из клиентских миксинов в общие: на сервере коллизия была,
-  игрока дёргало и замедляло.
+Ключи сгруппированы по заплаткам (имя ключа = имя заплатки, по умолчанию «как нужно серверу S5»). Отдельные группы:
+- TaCZ: осечка (`tacz_misfire*`, `tacz_single_load_guns`), Погибель (`tacz_bane_*`, клиент), ружья без гильз
+  (`tacz_no_casing_guns`), прицел NPC (`tacz_npc_body_aim`, `tacz_npc_aim_*`);
+- визуальные правила S5 (`hide_outline_blocks`, `hide_crosshair`, `show_crosshair_in_creative`, `hide_potion_particles`,
+  `hide_enchant_glint`, `clean_invisibility*`) — сервер присылает клиенту пакетом `S5ClientRules`;
+- инфраструктура S5: `figura_game_login_host` (клиент), `figura_login_bridge` (сервер), `s5_skin_base_url`,
+  `s5_panel_local_url`, `s5_auth_required` (по умолчанию false: авторизация не готова к включению, см. §9).
+
+В каком выпуске какой ключ появился — `docs/CHANGELOG.md`.
 
 ## 8. Сеть
 
-Свой канал `FixesNet` (с 1.5.4, протокол `2` с 1.7.10) — для заплаток, которым нужно сообщение между клиентом и сервером.
-Пакеты: 0 `BowPose` (клиенту), 1 `FiguraLogin` (серверу), 2 `FiguraLoginReply` (клиенту), 3 `S5ClientRules` (клиенту).
+Свой канал `rpfixes:main` (`FixesNet`, с 1.5.4; протокол `4` с 1.7.11). Необязательный: клиент без мода заходит, сервер шлёт
+только тем, у кого канал есть (`FixesNet.send`). Новый пакет — только в конец, номер = порядок регистрации; смена состава —
+поднять `VERSION`.
+
+| № | Пакет | Куда | Кто шлёт и зачем |
+|---|---|---|---|
+| 0 | `BowPose` | клиенту | `SaBowSync`: игрок натягивает блочный лук Survivor's Arsenal |
+| 1 | `FiguraLogin` | серверу | `FiguraLoginClient`: подтвердить вход на бэкенд Figura |
+| 2 | `FiguraLoginReply` | клиенту | `FiguraGameLogin`: ответ |
+| 3 | `S5ClientRules` | клиенту | `S5VisualRules`: визуальные правила при входе и перезагрузке конфига |
+| 4 | `S5SkinUpdate` | клиенту | `S5LiveSkins`: новый скин игрока (URL, sha256, модель; пусто — сброс) |
+| 5 | `S5AuthChallenge` | клиенту | `S5GameAuth`: при входе — предъявить токен или открыть окно входа |
+| 6 | `S5AuthSubmit` | серверу | клиент: токен или логин/пароль departmentmc.ru |
+| 7 | `S5AuthResult` | клиенту | `S5GameAuth`: итог проверки панелью, свежий токен |
 
 Вход в Figura: клиент берёт у бэкенда номер входа → обычный `joinServer` не прошёл → `FiguraLogin` игровому серверу → сервер
 шлёт `POST /confirm` (ник из соединения, номер) скрипту входа на 127.0.0.1 → `FiguraLoginReply` → Figura идёт за токеном.
+
+Скины: панель → RCON `/s5skin reload <uuid> <sha256> <model>` → `S5SkinUpdate` всем онлайн → клиент качает PNG
+(`s5_skin_base_url`), регистрирует `DynamicTexture`. При входе новичку — скины онлайн-игроков, остальным — его скин (1.7.18).
+
+Авторизация: вход → `S5AuthChallenge` → токен из `config/s5_auth.json` или окно → `S5AuthSubmit` → сервер POST
+`/api/game/verify` (`s5_panel_local_url`) → `S5AuthResult`; до успеха игрока держит на месте и отменяет взаимодействие.
+
+HTTP из мода: `FiguraGameLogin` — `java.net.http.HttpClient`; `S5LiveSkins` и `S5GameAuth` — `HttpURLConnection` в общем
+пуле `CompletableFuture`.
 
 ## 9. Ловушки
 
@@ -167,6 +148,11 @@
   Там же две проверки `UUID.version() != 4` (`NetworkStuff.checkUUID`, `EntityUtils.checkInvalidPlayer`): без заплатки чужие
   аватары на offline-сервере не запрашиваются вообще.
 - **Меню-терминал S5 чинится не здесь** (`Menu Concepts/fm/gen.py`).
+- **`defaultRequire: 1`**: миксин без явного `require = 0` при изменённой цели роняет запуск игры (у 53 из 92 так).
+  Новую заплатку на чужой мод — с `require = 0`, если без неё игра работает.
+- **`s5_auth_required = true` не включать**, пока авторизация не доведена: клиент без мода висит без кика, до входа
+  открыты чат, команды, атака и контейнеры, пароль идёт по нешифрованному соединению offline-mode, у сервера нет предела
+  частоты попыток (аудит 20.12, `_notes/audit-2026-12-20-fixes-net-core.md`).
 - **Осечка TaCZ привязана к TaCZ 1.1.8:** события `GunReloadEvent`/`GunShootEvent`/`GunFireEvent`, флаг «шарик в
   стволе» и пакет `ServerMessageSound`. Ружью из списка нужен затвор `manual_action` (повторный взвод — штатный bolt) и
   ключ `jam` в `sounds` дисплея.
@@ -186,6 +172,7 @@
 | Файл | Состояние |
 |---|---|
 | `MAP.md`, `INDEX.md` | действуют |
+| `CHANGELOG.md` | действует: что менялось по выпускам (с 1.5.10; раньше — история Git) |
 | `scpo_ticks_2026-10-26.md` | действует: разбор процедур SCP: Overtime и что именно заглушено |
 
 Замеры трафика и находки по сборке — `Pack Audit/` в рабочей папке.
