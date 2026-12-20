@@ -100,6 +100,9 @@ public class RpFixes {
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
             var modBus = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
             modBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(faygolover.rpfixes.fix.EmoteFixes::init));
+            // Переменные EMF для ресурспака S5 Player Animations (руки/сон/полёт без nbt(), раскладки глаз по скину).
+            if (mods.isLoaded("entity_model_features"))
+                modBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(faygolover.rpfixes.fix.S5EmfVars::init));
             // LSO: термометр — элемент общего HUD RP Core (/rphud). Класс грузится только при обоих модах.
             modBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) -> {
                 if (net.minecraftforge.fml.ModList.get().isLoaded("rpcore") && net.minecraftforge.fml.ModList.get().isLoaded("legendarysurvivaloverhaul"))
