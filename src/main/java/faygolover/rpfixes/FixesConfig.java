@@ -14,6 +14,7 @@ public final class FixesConfig {
     public static final ForgeConfigSpec.BooleanValue RECIPE_BOOK_NO_SAVE;
     public static final ForgeConfigSpec.BooleanValue TACZ_NO_PRELOAD_WAIT;
     public static final ForgeConfigSpec.BooleanValue EXPOSURE_STAND_ROTATION_ON_CHANGE;
+    public static final ForgeConfigSpec.BooleanValue SA_LOOT_REFRESH_DEDUP;
     public static final ForgeConfigSpec.BooleanValue FA_PLAYER_OFFHAND;
     public static final ForgeConfigSpec.ConfigValue<String> EMF_EMOTE_MODE;
     public static final ForgeConfigSpec.BooleanValue WORLDEDIT_LAZY_STATES;
@@ -116,6 +117,9 @@ public final class FixesConfig {
                 .define("tacz_no_preload_wait", true);
         EXPOSURE_STAND_ROTATION_ON_CHANGE = B.comment("Exposure, сервер: штатив камеры шлёт поворот только когда повернулся (было: всем игрокам раз в 0,5 с).")
                 .define("exposure_stand_rotation_on_change", true);
+        SA_LOOT_REFRESH_DEDUP = B.comment("SA Decor, сервер: лут-ящики с видимым содержимым не рассылают себя каждые 5 с, если ничего не изменилось",
+                        "(было ~4 МБ в минуту на живом).")
+                .define("sa_loot_refresh_dedup", true);
         FA_PLAYER_OFFHAND = B.comment("FA+Player: проверять щит и карту во второй руке без перевода инвентаря в строку.")
                 .define("fa_player_offhand", true);
         EMF_EMOTE_MODE = B.comment("Эмоции Emotecraft и анимации RP Sports с Fresh Animations (Entity Model Features), клиент:",

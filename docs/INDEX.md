@@ -1,16 +1,16 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.15-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.16-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 141 файлов, 7614 строк Java.
+Всего: 142 файлов, 7660 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpfixes` | 3 | 801 |
+| `faygolover.rpfixes` | 3 | 805 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
 | `faygolover.rpfixes.fix` | 31 | 1960 |
 | `faygolover.rpfixes.mixin` | 1 | 71 |
@@ -40,7 +40,7 @@
 | `faygolover.rpfixes.mixin.mcreator` | 6 | 129 |
 | `faygolover.rpfixes.mixin.remorphed` | 1 | 23 |
 | `faygolover.rpfixes.mixin.saflashlight` | 3 | 130 |
-| `faygolover.rpfixes.mixin.salocks` | 1 | 28 |
+| `faygolover.rpfixes.mixin.salocks` | 2 | 70 |
 | `faygolover.rpfixes.mixin.saweapons` | 4 | 100 |
 | `faygolover.rpfixes.mixin.sbw` | 1 | 33 |
 | `faygolover.rpfixes.mixin.scpo` | 8 | 251 |
@@ -60,7 +60,7 @@
 ## 2. Классы
 
 ### `faygolover.rpfixes`
-- `FixesConfig`, 367 — Конфиг RP Fixes: config/rpfixes-common.toml.
+- `FixesConfig`, 371 — Конфиг RP Fixes: config/rpfixes-common.toml.
 - `FixesNet`, 276 — Свой сетевой канал RP Fixes (с 1.5.4).
 - `RpFixes`, 158 — RP Fixes — заплатки чужих модов сборки (ревью 11.10, п.
 
@@ -208,6 +208,7 @@
 
 ### `faygolover.rpfixes.mixin.salocks`
 - `SaLockpickMixin`, 28 — Survivor's Arsenal: взлом замка отмычкой (ящик с лутом, дверь, навесной замок) — только с особенностью «Взлом».
+- `SaLootRefreshDedupMixin`, 42 — SA Decor 1.0.3, сервер: каждые 5 с на каждого игрока мод перебирает лут-ящики в радиусе 20 блоков, и для «видимых» ящиков (полки, многоблочные контейнеры) зовёт refresh всегда: условие respawned || shouldGenerateLootOnMark истинно…
 
 ### `faygolover.rpfixes.mixin.saweapons`
 - `CompoundBowServerStateAccess` (interface), 17 — Survivor's Arsenal: таблица состояний блочного лука по игрокам (значения — CompoundBowStateAccess).
@@ -292,7 +293,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 2 из 141.
+Классов без описания: 2 из 142.
 
 ## 3. Подписки на события
 
@@ -362,7 +363,7 @@
 
 ## 7. Конфиги
 
-- common: `FixesConfig`, вызовов define 91
+- common: `FixesConfig`, вызовов define 92
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -384,7 +385,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (89):
+Миксины (90):
 - `decocraft.AnimatedTileEntityMixin` (mixins) → targets = "com.razz.decocraft.common.tileentities.AnimatedTileEntity", remap = false
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
@@ -431,6 +432,7 @@
 - `farmandcharm.PetBowlLastFoodMixin` (mixins) → PetBowlBlock.class, remap = false
 - `carryon.LostPassengerMixin` (mixins) → PlacementHandler.class, remap = false
 - `salocks.SaLockpickMixin` (mixins) → targets = "com.ogaba.sa_decor.common.loot.DecorLockpickManager", remap = false
+- `salocks.SaLootRefreshDedupMixin` (mixins) → targets = "com.ogaba.sa_decor.common.loot.DecorLootVisualRefresh", remap = false
 - `cufflocks.CuffedLockpickMixin` (mixins) → CuffedAPI.Networking.class, remap = false
 - `simpleradio.RadioTuneMixin` (mixins) → targets = "com.codinglitch.simpleradio.core.networking.SimpleRadioNetworking", remap = false
 - `glowsticks.GlowStickNoCollisionMixin` (mixins) → targets = "de.markusbordihn.glowsticks.block.GlowStickBlock"

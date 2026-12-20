@@ -52,6 +52,7 @@
     "farmandcharm.PetBowlLastFoodMixin",
     "carryon.LostPassengerMixin",
     "salocks.SaLockpickMixin",
+    "salocks.SaLootRefreshDedupMixin",
     "cufflocks.CuffedLockpickMixin",
     "simpleradio.RadioTuneMixin",
     "glowsticks.GlowStickNoCollisionMixin",

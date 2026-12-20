@@ -79,6 +79,13 @@
 - `exposure_stand_rotation_on_change` (сервер) — `mixin/exposure/CameraStandRotationMixin`: `CameraStandEntity.syncRotationToClientsIfNeeded`
   (Exposure 1.9.21) шлёт поворот только при изменении. Первичный поворот — штатно в `ServerEntityMixin.addPairing` самого Exposure.
 
+1.7.16 · трафик блочных сущностей 18.12 (окно B: SA Decor 5 325 из 6 324 обновлений, ~4 МБ/мин):
+- `sa_loot_refresh_dedup` (сервер) — `mixin/salocks/SaLootRefreshDedupMixin`: `DecorLootVisualRefresh.refresh` (SA Decor 1.0.3)
+  пропускается, если хэш `getUpdateTag` + состояния блока тот же, что при прошлом вызове для этой блочной сущности.
+  Причина: `DecorLootLockSyncEvents.tickNearbyLootRespawns` раз в 100 тиков на игрока для «видимых» лут-ящиков в радиусе 20
+  зовёт refresh без условия (`respawned || shouldGenerateLootOnMark`), а refresh делает setChanged, обновление блока и прямой пакет
+  всем в 64 блоках. Перекладка предметов игроком идёт через setChanged самого ящика и не затронута.
+
 | Что | Где | Образец | Не забыть |
 |---|---|---|---|
 | заплатку чужого мода | 1) миксин в `mixin/<мод>/` (новый мод — новый пакет); 2) логика в `fix/<Имя>`; 3) выключатель в `FixesConfig`; 4) строка в `rpfixes.mixins.json`; 5) **ветка в `RpFixesMixinPlugin`** для нового пакета; 6) jar чужого мода в `libs/` и `compileOnly` в `build.gradle` | `mixin/farmandcharm` + `fix/FarmCharmSync` | чужой класс — `remap = false`; по возможности `require = 0`, чтобы обновление чужого мода не роняло запуск; проверить на версии мода из сборки |
