@@ -1,10 +1,10 @@
 # RP Fixes — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 1.7.20-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 1.7.22-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 148 файлов, 7994 строк Java.
+Всего: 149 файлов, 8067 строк Java.
 
 ## 1. Пакеты
 
@@ -13,7 +13,7 @@
 | `faygolover.rpfixes` | 3 | 803 |
 | `faygolover.rpfixes.compat` | 1 | 31 |
 | `faygolover.rpfixes.fix` | 32 | 1986 |
-| `faygolover.rpfixes.mixin` | 1 | 72 |
+| `faygolover.rpfixes.mixin` | 1 | 73 |
 | `faygolover.rpfixes.mixin.agoodplace` | 1 | 25 |
 | `faygolover.rpfixes.mixin.anomaly` | 1 | 20 |
 | `faygolover.rpfixes.mixin.bendy` | 2 | 67 |
@@ -34,7 +34,7 @@
 | `faygolover.rpfixes.mixin.emotecraft` | 3 | 100 |
 | `faygolover.rpfixes.mixin.exposure` | 1 | 41 |
 | `faygolover.rpfixes.mixin.farmandcharm` | 2 | 73 |
-| `faygolover.rpfixes.mixin.figura` | 4 | 86 |
+| `faygolover.rpfixes.mixin.figura` | 5 | 118 |
 | `faygolover.rpfixes.mixin.glowsticks` | 4 | 91 |
 | `faygolover.rpfixes.mixin.ihs` | 1 | 67 |
 | `faygolover.rpfixes.mixin.journeymap` | 1 | 32 |
@@ -56,7 +56,7 @@
 | `faygolover.rpfixes.mixin.weaponmaster` | 3 | 155 |
 | `faygolover.rpfixes.mixin.worldedit` | 2 | 48 |
 | `faygolover.rpfixes.mixin.zerocontact` | 3 | 78 |
-| `faygolover.rpfixes.s5` | 17 | 2203 |
+| `faygolover.rpfixes.s5` | 17 | 2243 |
 
 ## 2. Классы
 
@@ -103,7 +103,7 @@
 - `ZeroContactSync`, 56 — ZeroContact: последнее отправленное игроку значение выносливости и её «вкл/выкл».
 
 ### `faygolover.rpfixes.mixin`
-- `RpFixesMixinPlugin`, 72 — Вставки в чужие моды применяются, только если этот мод есть в сборке (иначе Mixin ругался бы на отсутствующие цели).
+- `RpFixesMixinPlugin`, 73 — Вставки в чужие моды применяются, только если этот мод есть в сборке (иначе Mixin ругался бы на отсутствующие цели).
 
 ### `faygolover.rpfixes.mixin.agoodplace`
 - `AGoodPlaceLoginMixin`, 25 — A Good Place 1.2.8, клиент: на входе на сервер мод разбирает свои списки блоков с тегами, а теги сервер шлёт позже.
@@ -180,6 +180,7 @@
 ### `faygolover.rpfixes.mixin.figura`
 - `AuthHandlerGameLoginMixin`, 23 — Figura: вход без аккаунта Ely.by или Mojang — через игровой сервер, см.
 - `EntityUtilsOfflineUuidMixin`, 20 — Figura: игрок с offline UUID — настоящий игрок, см.
+- `GeoArmorMissingBoneMixin`, 32 — Краш Figura + броня GeckoLib без части костей (Zero Contact: повязки без armorBody/armorLeftArm, жилеты и разгрузки без костей рук).
 - `NetworkStuffOfflineUuidMixin`, 20 — Figura: запросы и подписки по offline UUID не отбрасываются, см.
 - `UIHelperInventoryScissorMixin`, 23 — Figura: рамка игрока в инвентаре выживания — как у ванилы — см.
 
@@ -293,7 +294,7 @@
 - `PerkLocks`, 63 — Особенности RP Perks в чужих модах (решения Алекса 06.11, RP Perks 2.8.1): «Взлом» — только он вскрывает замки отмычкой: Survivor's Arsenal (ящики, двери, навесные замки) и Cuffed (замки, двери камер и сейфы, наручники).
 - `PlayerDebugLimits`, 50 — Игрокам без op 2 на сервере — без отладочных подсказок, которые дают лишнее знание: хитбоксы (F3+B, видны и невидимые сущности), расширенные подсказки предметов (F3+H), границы чанков (F3+G), субтитры (сторона источника звука за с…
 - `S5AuthCore`, 169 — Вход S5 без классов Minecraft (проверяется JUnit с заглушкой панели): запрос к /api/game/verify, пределы частоты и «запас» на случай недоступной панели.
-- `S5LiveSkins`, 349 — Живая смена скинов S5 прямо во время сессии без перезахода на сервер.
+- `S5LiveSkins`, 389 — Живая смена скинов S5 прямо во время сессии без перезахода на сервер.
 - `S5LoginGate`, 302 — Вход S5 при подключении (с 1.7.20, заменил окно входа и заморозку S5GameAuth).
 - `S5VisualRules`, 166 — Визуальные правила сервера S5, принудительно синхронизируемые сервером с клиентом (FixesNet.S5ClientRules): скрытие обводки служебных блоков (барьер, push_zone) в выживании/приключении, скрытие прицела (с опцией в креативе), части…
 - `TaczBane`, 150 — TaCZ, клиент: Погибель (S5 Guns, s5guns:bane) и другие ружья из tacz_bane_guns.
@@ -302,7 +303,7 @@
 - `TerralithIntro`, 29 — Terralith при первом запуске мира пишет всем в чат рекламу (Discord, хостинг): функция terralith:setup из тега minecraft:load ставит terralith:toast, если у %USED в tr.first меньше 2.
 - `package-info` (?), 8 — *без описания*
 
-Классов без описания: 2 из 148.
+Классов без описания: 2 из 149.
 
 ## 3. Подписки на события
 
@@ -393,7 +394,7 @@
 
 Пакеты других модов семейства в коде: `flrender` — 1 файлов; `rpcore` — 2 файлов.
 
-Миксины (94):
+Миксины (95):
 - `decocraft.AnimatedTileEntityMixin` (mixins) → targets = "com.razz.decocraft.common.tileentities.AnimatedTileEntity", remap = false
 - `worldedit.WorldEditingCapabilityMixin` (mixins) → targets = "com.sk89q.worldedit.extension.platform.Capability$4", remap = false
 - `worldedit.WeBlockStateMixin` (mixins) → BlockState.class, remap = false
@@ -461,6 +462,7 @@
 - `figura.AuthHandlerGameLoginMixin` (client) → targets = "org.figuramc.figura.backend2.AuthHandler", remap = false
 - `figura.NetworkStuffOfflineUuidMixin` (client) → targets = "org.figuramc.figura.backend2.NetworkStuff", remap = false
 - `figura.EntityUtilsOfflineUuidMixin` (client) → targets = "org.figuramc.figura.utils.EntityUtils", remap = false
+- `figura.GeoArmorMissingBoneMixin` (client) → GeoArmorRenderer.class, remap = false
 - `anomaly.PlayerCanSeeAnomalyPostEffectMixin` (client) → targets = "net.mcreator.anomalyrephased.procedures.PlayerCanSeeAnomalyProcedure", remap = false
 - `debuglimits.DebugRendererAccess` (client) → DebugRenderer.class
 - `debuglimits.KeyboardDebugKeysMixin` (client) → KeyboardHandler.class

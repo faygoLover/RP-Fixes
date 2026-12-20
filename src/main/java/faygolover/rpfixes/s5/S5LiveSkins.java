@@ -138,6 +138,46 @@ public final class S5LiveSkins {
             FixesNet.S5SkinUpdate pkt = new FixesNet.S5SkinUpdate(sp.getUUID(), mine.url(), mine.sha256(), mine.model());
             for (ServerPlayer other : sp.getServer().getPlayerList().getPlayers()) if (other != sp) FixesNet.send(other, pkt);
         }
+        // Всегда актуализируем скин вошедшего игрока с локальной панели (после перезапуска сервера ACTIVE пуста).
+        fetchPlayerSkin(sp.getServer(), sp.getUUID());
+    }
+
+    /** Асинхронно запрашивает активный скин одного игрока с локального s5panel и рассылает всем при отличии. */
+    private static void fetchPlayerSkin(MinecraftServer server, UUID uuid) {
+        if (server == null || uuid == null) return;
+        String panelUrl = FixesConfig.S5_PANEL_LOCAL_URL.get();
+        String base = FixesConfig.S5_SKIN_BASE_URL.get();
+        if (panelUrl == null || panelUrl.isBlank() || base == null || base.isBlank()) return;
+        String queryUrl = (panelUrl.endsWith("/") ? panelUrl.substring(0, panelUrl.length() - 1) : panelUrl)
+                + "/api/internal/skins?uuids=" + uuid;
+        CompletableFuture.runAsync(() -> {
+            try {
+                HttpURLConnection conn = (HttpURLConnection) URI.create(queryUrl).toURL().openConnection();
+                conn.setConnectTimeout(3000);
+                conn.setReadTimeout(4000);
+                if (conn.getResponseCode() != 200) {
+                    conn.disconnect();
+                    return;
+                }
+                String body;
+                try (InputStream in = conn.getInputStream()) {
+                    body = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+                } finally {
+                    conn.disconnect();
+                }
+                JsonObject root = JsonParser.parseString(body).getAsJsonObject();
+                JsonObject skinsObj = root.has("skins") && root.get("skins").isJsonObject()
+                        ? root.getAsJsonObject("skins") : null;
+                if (skinsObj == null || !skinsObj.has(uuid.toString())) return;
+                JsonObject info = skinsObj.getAsJsonObject(uuid.toString());
+                String sha = info.get("sha256").getAsString().toLowerCase();
+                String mdl = "slim".equalsIgnoreCase(info.get("model").getAsString()) ? "slim" : "default";
+                if (!SHA256_RE.matcher(sha).matches()) return;
+                server.execute(() -> applyFromPanel(server, uuid, sha, mdl));
+            } catch (Exception ex) {
+                RpFixes.LOGGER.warn("S5LiveSkins: не удалось получить скин {} при входе: {}", uuid, ex.getMessage());
+            }
+        });
     }
 
     public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent e) {
